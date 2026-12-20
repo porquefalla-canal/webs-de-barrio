@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Restaurant JM · propuesta</title>
+<meta name="claude:search" content="Maqueta de propuesta de web para un restaurante tradicional de barrio en Valencia, preparada por un diseñador para enseñársela a los dueños. Muestra la fachada ilustrada con su rótulo verde y dorado, el menú del día con primeros, segundos y postres, almuerzos, reservas para grupos, horario y ubicación. Estilo clásico y elegante en verde botella, dorado y madera oscura con letras con serifa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Pinyon+Script&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0c1f18);--ink:light-dark(#1c2a24,#f2ecd9);
+--green:#1e5a44;--deep:#123a2c;--gold:#c9ab62;--goldl:#e3cf96;
+--soft:light-dark(#f4f1e8,#132b22);--line:light-dark(#1c2a2422,#f2ecd922);--acc:light-dark(#1e5a44,#e3cf96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:640px){html{scroll-padding-top:124px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .45em}
+h1{font-size:clamp(40px,6vw,60px)}
+h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:22px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+svg{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:4px;font:700 16px "Source Sans 3",sans-serif;text-decoration:none;border:2px solid var(--goldl);background:transparent;color:var(--goldl);cursor:pointer}
+.btn.solid{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rule{display:flex;align-items:center;gap:14px;color:var(--gold);font-weight:600;margin:0 0 14px}
+.rule::after{content:"";height:1px;background:currentColor;width:60px}
+
+.pitch{background:#0b1a14;color:#f2ecd9;font-size:14px;padding:10px max(5vw,16px)}
+.pitch .wrap{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between}
+.pitch b{color:var(--goldl)}
+
+header{position:sticky;top:0;z-index:5;background:var(--green);color:#f2ecd9;padding:8px max(5vw,16px);border-bottom:3px solid var(--gold)}
+header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.oval{display:inline-grid;place-items:center;width:64px;height:38px;border:2px solid var(--goldl);border-radius:50%;font:700 20px "Playfair Display",serif;color:var(--goldl);vertical-align:middle}
+.logo .script{font-size:30px;color:#f2ecd9;line-height:1}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:4px}
+nav a:hover{background:#ffffff14}
+nav a.cta{background:var(--gold);color:var(--deep)}
+@media(max-width:640px){nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+
+.hero{background:var(--green);color:#f2ecd9;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero .txt{padding-bottom:clamp(32px,6vw,80px)}
+.hero .script{font-size:clamp(34px,4vw,46px);color:var(--goldl);display:block;margin-bottom:6px}
+.hero p{font-size:19px;opacity:.92}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}}
+
+.mdd{background:var(--soft)}
+.mdd .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.mdd .wrap{grid-template-columns:minmax(0,1fr)}}
+.prices{display:grid;gap:14px;margin-top:20px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:14px}
+.price b{font:700 clamp(36px,5vw,48px)/1 "Playfair Display",serif;color:var(--acc);white-space:nowrap}
+.price span{font-weight:600}
+.price small{display:block;font-weight:400;opacity:.8;font-size:15px}
+.sheet{background:#fffdf7;color:#1c2a24;border-radius:4px;box-shadow:0 18px 40px #0000001f;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:40px minmax(0,1fr);gap:clamp(14px,3vw,32px);border:1px solid #e9e2cf}
+.side{display:flex;flex-direction:column;align-items:center;gap:6px}
+.side b{font:600 30px/1.15 "Playfair Display",serif;display:flex;flex-direction:column;align-items:center}
+.side i{flex:1;width:1px;background:#1c2a24;min-height:40px;margin:10px 0}
+.side>span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:15px;white-space:nowrap}
+.sheet .script{font-size:40px;line-height:1;margin-bottom:10px}
+.sheet h3{font-size:19px;margin:18px 0 6px}
+.sheet ul{list-style:none;margin:0;padding:0;font:17px/1.55 "Playfair Display",Georgia,serif}
+.note{font-size:13px;opacity:.75;margin-top:14px}
+
+.alm .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:820px){.alm .wrap{grid-template-columns:minmax(0,1fr)}}
+.combo{background:var(--green);color:#f2ecd9;border-radius:4px;padding:22px 24px;margin-top:18px;border:1px solid var(--gold)}
+.combo .pr{font:700 44px/1 "Playfair Display",serif;color:var(--goldl);margin:6px 0}
+.combo ul{margin:8px 0 0;padding-left:20px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:4px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#f2ecd9}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px dotted var(--ink)}
+.item b{font:600 19px "Playfair Display",serif}
+.item .pr{font:700 19px "Playfair Display",serif;color:var(--acc);white-space:nowrap}
+.item span:not(.pr){grid-column:1/-1;font-size:15px;opacity:.8}
+
+.grp{background:var(--deep);color:#f2ecd9}
+.grp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:820px){.grp .wrap{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--bg);color:var(--ink);border-radius:4px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;border-top:4px solid var(--gold)}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px "Source Sans 3",sans-serif;padding:12px 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:80px;resize:vertical}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.three{grid-template-columns:minmax(0,1fr)}}
+form .btn{width:100%;background:var(--green);border-color:var(--green);color:#f2ecd9}
+#ok{display:none;background:var(--soft);padding:14px 16px;border-radius:4px;border-left:4px solid var(--gold)}
+
+.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,5vw,64px)}
+table{width:100%;border-collapse:collapse;font-size:17px}
+td{padding:11px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:700}
+tr.today td{color:var(--acc)}
+.visit .btn{border-color:var(--green);background:var(--green);color:#f2ecd9}
+footer{background:var(--green);color:#f2ecd9;border-top:3px solid var(--gold)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center;font-size:15px}
+footer p{margin:0}
+</style>
+</head>
+<body>
+
+<div class="pitch"><div class="wrap"><span><b>Propuesta de web para Restaurant JM</b>, preparada por Webs de Barrio</span><span>Almuerzos, horario y teléfono son de ejemplo</span></div></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><span class="oval">JM</span><span class="script">Restaurant</span></a>
+    <nav aria-label="Principal">
+      <a href="#menu">Menú del día</a>
+      <a href="#almuerzo">Almuerzos</a>
+      <a href="#visitanos">Horario</a>
+      <a class="cta" href="#grupos">Reservar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div class="txt">
+      <span class="script">Restaurant JM</span>
+      <h1>Cocina tradicional en el corazón de Monteolivete</h1>
+      <p>Menú del día casero, almuerzos y comidas de toda la vida. Para comer aquí o para llevar.</p>
+      <div class="btns">
+        <a class="btn solid" href="#menu">Ver el menú de hoy</a>
+        <a class="btn" href="#grupos">Reservar mesa</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 600 440" role="img" aria-label="Fachada del Restaurant JM: rótulos verdes con letras doradas, puertas de madera, balcón de hierro, pizarra con el menú y un barril rojo">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efdc"/><stop offset="1" stop-color="#e8dcbc"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9cfc6"/><stop offset="1" stop-color="#5d7a70"/></linearGradient>
+        <linearGradient id="barrel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f1d16"/><stop offset=".45" stop-color="#d23b2c"/><stop offset="1" stop-color="#7a1711"/></linearGradient>
+        <linearGradient id="sign" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26704f"/><stop offset="1" stop-color="#174a36"/></linearGradient>
+      </defs>
+      <rect x="0" y="40" width="600" height="400" fill="url(#wall)"/>
+      <g fill="#2f6b45"><ellipse cx="40" cy="30" rx="130" ry="64"/><ellipse cx="170" cy="0" rx="100" ry="44"/></g>
+      <rect x="20" y="120" width="560" height="16" fill="#e0cf9e"/>
+      <path d="M30 136h540l-20 22H50z" fill="#d8c48d"/>
+      <g stroke="#1d1d1b" stroke-width="3" fill="none">
+        <path d="M30 60h540M30 118h540"/>
+        <path d="M60 60v58M100 60v58M140 60v58M180 60v58M220 60v58M260 60v58M300 60v58M340 60v58M380 60v58M420 60v58M460 60v58M500 60v58M540 60v58"/>
+      </g>
+      <g fill="none" stroke="#1d1d1b" stroke-width="2.5"><circle cx="80" cy="89" r="9"/><circle cx="160" cy="89" r="9"/><circle cx="240" cy="89" r="9"/><circle cx="320" cy="89" r="9"/><circle cx="400" cy="89" r="9"/><circle cx="480" cy="89" r="9"/><circle cx="560" cy="89" r="9"/></g>
+      <g fill="#d8c48d"><path d="M70 158h40v22H76z"/><path d="M490 158h40l-6 22h-34z"/></g>
+      <g fill="#3d7f52"><ellipse cx="90" cy="60" rx="16" ry="6" transform="rotate(30 90 60)"/><ellipse cx="130" cy="78" rx="16" ry="6" transform="rotate(-20 130 78)"/><ellipse cx="60" cy="90" rx="14" ry="5" transform="rotate(50 60 90)"/></g>
+      <rect x="0" y="390" width="600" height="50" fill="#4a2a1c"/>
+      <rect x="0" y="300" width="600" height="8" fill="#4a2a1c"/>
+      <rect x="44" y="196" width="140" height="200" fill="#4a2a1c"/>
+      <rect x="58" y="252" width="112" height="134" fill="url(#glass)"/>
+      <path d="M114 252v134" stroke="#4a2a1c" stroke-width="5"/>
+      <rect x="40" y="196" width="148" height="46" fill="url(#sign)" stroke="#0f3325" stroke-width="2"/>
+      <ellipse cx="114" cy="219" rx="44" ry="17" fill="none" stroke="#e3cf96" stroke-width="3"/>
+      <text x="114" y="228" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="24" fill="#e3cf96">JM</text>
+      <rect x="236" y="196" width="300" height="200" fill="#4a2a1c"/>
+      <rect x="230" y="196" width="312" height="52" fill="url(#sign)" stroke="#0f3325" stroke-width="2"/>
+      <text x="330" y="232" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="26" fill="#f6efdc">Restaurant</text>
+      <ellipse cx="465" cy="222" rx="50" ry="19" fill="none" stroke="#e3cf96" stroke-width="3"/>
+      <text x="465" y="232" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="26" fill="#e3cf96">JM</text>
+      <rect x="262" y="262" width="74" height="128" fill="url(#glass)"/>
+      <rect x="342" y="262" width="74" height="128" fill="url(#glass)"/>
+      <path d="M262 340q12-8 24 0t24 0 26 0M342 340q12-8 24 0t24 0 26 0" stroke="#f6efdc" stroke-width="3" fill="none"/>
+      <path d="M332 300q-6 18 4 30" stroke="#1d1d1b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="426" y="262" width="96" height="60" fill="#f6efdc" opacity=".9"/>
+      <rect x="436" y="272" width="34" height="40" fill="#fff"/><rect x="478" y="272" width="34" height="26" fill="#cfd9e6"/>
+      <rect x="0" y="420" width="600" height="20" fill="#2e3a40"/>
+      <ellipse cx="482" cy="424" rx="44" ry="8" fill="#000" opacity=".35"/>
+      <path d="M442 330h80q8 46 0 92h-80q-8-46 0-92z" fill="url(#barrel)"/>
+      <ellipse cx="482" cy="330" rx="40" ry="8" fill="#a8291f"/>
+      <path d="M440 354h84M438 398h88" stroke="#6b130e" stroke-width="3"/>
+      <g transform="translate(150 318) rotate(-6)">
+        <path d="M10 0L-14 112M60 0l22 112" stroke="#a0703f" stroke-width="5"/>
+        <rect x="0" y="0" width="72" height="92" rx="3" fill="#a0703f"/>
+        <rect x="6" y="6" width="60" height="80" fill="#1f2422"/>
+        <g stroke="#f6efdc" stroke-width="2" opacity=".85" stroke-linecap="round"><path d="M14 18h40M14 30h34M14 40h42M14 50h30M14 60h38M14 70h28"/></g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band mdd" id="menu">
+  <div class="wrap">
+    <div>
+      <p class="rule">Cada día, a mediodía</p>
+      <h2>Menú del día</h2>
+      <p>Cocina casera que cambia cada día. Para comer aquí o para llevar a casa o al trabajo.</p>
+      <div class="prices">
+        <div class="price"><span>En el restaurante<small>Ensalada, primero, segundo, postre o café</small></span><b>14 €</b></div>
+        <div class="price"><span>Para llevar<small>Primero, segundo y postre</small></span><b>13 €</b></div>
+      </div>
+      <p class="note">Bebida no incluida.</p>
+    </div>
+    <article class="sheet" aria-label="Menú del 16 de octubre">
+      <div class="side"><b><span>M</span><span>E</span><span>N</span><span>Ú</span></b><i></i><span>16 de octubre</span><i></i></div>
+      <div>
+        <div class="script">Restaurant JM</div>
+        <div id="courses"></div>
+        <p class="note">Menú del 16 de octubre, como ejemplo. En la web se actualiza cada día.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band alm" id="almuerzo">
+  <div class="wrap">
+    <div>
+      <p class="rule">Por la mañana</p>
+      <h2>Almuerzos</h2>
+      <p>Bocadillos recién hechos, cacaus, olivas y cremaet, como manda la tradición.</p>
+      <div class="combo">
+        <b>Almuerzo completo</b>
+        <div class="pr">6,50 €</div>
+        <ul><li>Bocadillo a elegir</li><li>Cacaus y olivas</li><li>Bebida</li><li>Cremaet o café</li></ul>
+      </div>
+    </div>
+    <div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Carta del almuerzo"></div>
+      <div id="items" role="tabpanel"></div>
+      <p class="note">Bocadillos y precios de ejemplo para la propuesta. Se cambian por los vuestros.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band grp" id="grupos">
+  <div class="wrap">
+    <div>
+      <p class="rule">Comidas y celebraciones</p>
+      <h2>Reserva tu mesa</h2>
+      <p>Comidas de empresa, celebraciones familiares o la comida de la falla. Os preparamos una mesa larga o un menú cerrado para el grupo.</p>
+      <p>La reserva llega directamente al WhatsApp del restaurante, ya escrita con todos los datos.</p>
+    </div>
+    <form id="f">
+      <div class="three">
+        <label>Personas<input id="pax" type="number" min="1" max="60" value="4"></label>
+        <label>Día<input id="dia" type="date" required></label>
+        <label>Para<select id="tipo"><option>Comida</option><option>Almuerzo</option></select></label>
+      </div>
+      <label>Nombre<input id="nombre" required autocomplete="name"></label>
+      <label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label>
+      <label>Comentarios<textarea id="com" placeholder="Celebración, alergias, trona…"></textarea></label>
+      <button class="btn" type="submit">Enviar reserva por WhatsApp</button>
+      <div id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band visit" id="visitanos">
+  <div class="wrap">
+    <div>
+      <h2>Horario</h2>
+      <table id="hours"><tbody></tbody></table>
+      <p class="note">Horario de ejemplo.</p>
+    </div>
+    <div>
+      <h2>Dónde estamos</h2>
+      <p style="font-size:19px">Calle Pedro Aleixandre, 38<br>Monteolivete, Valencia</p>
+      <p>Teléfono: 555 000 000 (de ejemplo)</p>
+      <a class="btn" href="#grupos">Reservar mesa</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <p><span class="oval" style="width:52px;height:30px;font-size:16px">JM</span>&nbsp; Restaurant JM · Monteolivete, Valencia</p>
+    <p>Propuesta de diseño de Webs de Barrio · WhatsApp +34 627 264 723</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const M=[["Primeros",["Meloso de costillas","Crema de guisantes","Ensalada César","Tallarines a la marinera"]],["Segundos",["Revuelto de bacalao y espárragos","Pechuga de pollo rebozada con salsa de setas","Calamarcitos con ajos tiernos","Chuleta de pierna de cordero a la brasa"]],["Postres",["Piña natural","Helado de contesa","Pan de calatrava","Flan de frutas"]]];
+$('courses').innerHTML=M.map(([t,l])=>`<h3>${t}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+
+const C={
+ "Bocadillos":[["Blanco y negro","Longaniza, morcilla y habas","4,50"],["Chivito","Lomo, bacon, queso, lechuga y tomate","5,50"],["Tortilla de patatas","Con o sin cebolla, recién hecha","4,00"],["Brascada","Ternera, cebolla y jamón","5,50"],["Pepito de ternera","Con pimientos verdes","5,00"]],
+ "Para acompañar":[["Cacaus del collaret","Cacahuetes tostados","1,50"],["Olivas partidas","Aliñadas en casa","1,50"]],
+ "Bebidas":[["Cremaet","Ron, café, azúcar, canela y limón","2,50"],["Café o cortado","","1,40"],["Caña","","1,80"],["Vermut","","2,50"]]
+};
+const K=Object.keys(C);let cur=K[0];
+const draw=()=>{
+ $('tabs').innerHTML=K.map(k=>`<button type="button" role="tab" aria-selected="${k===cur}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+ $('items').innerHTML=C[cur].map(([n,d,p])=>`<div class="item"><b>${esc(n)}</b><span class="pr">${p} €</span>${d?`<span>${esc(d)}</span>`:''}</div>`).join('');
+};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;draw()}});
+$('tabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=K.indexOf(cur)+(e.key==='ArrowRight'?1:-1);if(i<0||i>=K.length)return;cur=K[i];draw();$('tabs').querySelector(`[data-k="${CSS.escape(cur)}"]`).focus()});
+draw();
+addEventListener("claude:export",e=>e.detail.setRows("#items",K.flatMap(k=>C[k].map(([n,d,p])=>({Sección:k,Plato:n,Descripción:d,Precio:p+" €"})))));
+
+const now=new Date(),wd=now.getDay();
+const H=[["Lunes","7:00 – 17:00"],["Martes","7:00 – 17:00"],["Miércoles","7:00 – 17:00"],["Jueves","7:00 – 17:00"],["Viernes","7:00 – 17:00"],["Sábado","8:00 – 13:00"],["Domingo","Cerrado"]];
+const di=(wd+6)%7;
+$('hours').querySelector('tbody').innerHTML=H.map((r,i)=>`<tr class="${i===di?'today':''}"><td>${r[0]}${i===di?' (hoy)':''}</td><td>${r[1]}</td></tr>`).join('');
+
+const pad=n=>String(n).padStart(2,'0');$('dia').min=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ $('ok').textContent=`En la web real, este botón abriría WhatsApp con el mensaje ya escrito: «Reserva para ${$('pax').value} personas, ${$('tipo').value.toLowerCase()} el ${$('dia').value.split('-').reverse().join('/')}, a nombre de ${$('nombre').value.trim()}». Al restaurante le llega directamente.`;
+ $('ok').style.display='block';
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
