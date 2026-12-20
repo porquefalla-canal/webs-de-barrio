@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webs de Barrio</title>
+<meta name="description" content="Diseño de páginas web para tiendas y negocios locales en Monteolivete y Valencia. Webs rápidas, pensadas para el móvil, con reservas, carta o encargos. Precio cerrado y no pagas hasta que te guste.">
+<meta property="og:title" content="Webs de Barrio · Webs para negocios de Valencia">
+<meta property="og:description" content="Webs sencillas y bonitas para tiendas y negocios de barrio. No pagas hasta que te guste.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231240e0'/%3E%3Cpath d='M8 15l8-7 8 7v9H8z' fill='white'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Web de portafolio de un diseñador de páginas web para tiendas locales y negocios que empiezan. Presenta el servicio, tres demos de ejemplo (panadería, peluquería y restaurante), paquetes con precios, el proceso de trabajo, preguntas frecuentes y un formulario para pedir presupuesto. Estilo limpio en azul cobalto, blanco y negro con maquetas de navegador y móvil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#eef1fb);
+--co:#1240e0;--pale:light-dark(#eef2ff,#121a33);--line:light-dark(#0b0b0f1f,#eef1fb22);--sub:light-dark(#4a4f60,#aab2c8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:640px){html{scroll-padding-top:124px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:22px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.lead{font-size:18px;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;font:600 16px "Space Grotesk",sans-serif;text-decoration:none;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.btn.solid{background:var(--co);border-color:var(--co);color:#fff}
+.btn.white{background:#fff;border-color:#fff;color:var(--co)}
+:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font:700 22px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--co);display:grid;place-items:center}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px}
+nav a:hover{background:var(--pale)}
+nav a.cta{background:var(--co);color:#fff;font-weight:700}
+@media(max-width:640px){nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px}
+.checks li{display:flex;gap:10px;align-items:center}
+.checks li::before{content:"";width:20px;height:20px;flex:none;border-radius:6px;background:var(--co) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E") center/16px no-repeat}
+
+/* devices */
+.stage{position:relative;background:var(--co);border-radius:24px;padding:clamp(18px,3vw,36px) clamp(18px,3vw,36px) 0;overflow:hidden;aspect-ratio:6/5}
+.browser{background:#fff;border-radius:12px 12px 0 0;box-shadow:0 20px 50px #0004;overflow:hidden;height:100%;display:flex;flex-direction:column}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#e8ebf3}
+.bar i{width:10px;height:10px;border-radius:50%;background:#c6cbd8}
+.bar span{flex:1;margin-left:10px;height:20px;border-radius:6px;background:#fff;font:12px Inter,sans-serif;color:#667;display:flex;align-items:center;padding-left:10px;overflow:hidden;white-space:nowrap}
+.phone{position:absolute;right:clamp(12px,3vw,28px);bottom:-20px;width:32%;aspect-ratio:9/18;background:#0b0b0f;border-radius:26px;padding:8px;box-shadow:0 20px 50px #0006}
+.phone .scr{width:100%;height:100%;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+/* mini site blocks */
+.m{flex:1;display:flex;flex-direction:column}
+.m .h{padding:8% 7%;display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
+.m .t{height:10px;border-radius:4px;margin-bottom:6px}
+.m .t.s{width:60%}
+.m .pill{width:40%;height:12px;border-radius:99px;margin-top:10px}
+.m .pic{aspect-ratio:1;border-radius:50%}
+.m .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding:6% 7%;background:#fff;flex:1}
+.m .row div{border-radius:8px;min-height:24px;box-shadow:inset 0 0 0 1px #0000000f}
+.phone .m .h{grid-template-columns:1fr}
+.phone .m .pic{width:70%;margin:auto}
+.phone .m .row{grid-template-columns:1fr 1fr}
+
+/* demos */
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.demo{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.demo .shot{aspect-ratio:16/10;display:flex;flex-direction:column}
+.demo .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.demo .kind{font:600 14px "Space Grotesk",sans-serif;color:var(--co)}
+.demo h3{margin:0}
+.demo p{margin:0;color:var(--sub);font-size:15px}
+.demo ul{margin:0;padding-left:18px;font-size:15px}
+.demo .btn{margin-top:auto;align-self:flex-start}
+
+/* packages */
+.pk{background:var(--pale)}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;align-items:stretch}
+.pack{background:var(--bg);border-radius:20px;padding:26px;display:flex;flex-direction:column;border:2px solid transparent}
+.pack.hot{border-color:var(--co)}
+.pack .flag{align-self:flex-start;background:var(--co);color:#fff;font:600 13px "Space Grotesk",sans-serif;padding:4px 10px;border-radius:6px;margin-bottom:12px}
+.pack .price{font:700 48px/1 "Space Grotesk",sans-serif;margin:8px 0 4px}
+.pack .price small{font-size:16px;font-weight:500;color:var(--sub)}
+.pack ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px;flex:1}
+.pack li{display:flex;gap:10px;font-size:15px}
+.pack li::before{content:"";width:8px;height:8px;margin-top:8px;border-radius:2px;background:var(--co);flex:none}
+.extra{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.extra div{background:var(--bg);border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.extra b{font-family:"Space Grotesk",sans-serif;white-space:nowrap}
+.note{font-size:13px;color:var(--sub);margin-top:16px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:3px solid var(--ink)}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.st{padding:20px 20px 20px 0}
+.st .wk{font:600 14px "Space Grotesk",sans-serif;color:var(--co);margin-bottom:6px}
+.st p{font-size:15px;color:var(--sub);margin:0}
+.tl{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:24px}
+.tl span{display:block}
+.tlk{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:6px}
+
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font:600 18px "Space Grotesk",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--co)}
+details[open] summary::after{content:"–"}
+details p{color:var(--sub);margin:0 0 18px}
+
+/* contact */
+.ct{background:var(--co);color:#fff}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:820px){.ct .wrap{grid-template-columns:minmax(0,1fr)}}
+.ct p{opacity:.92}
+form{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:100px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+#ok{display:none;background:var(--pale);padding:14px 16px;border-radius:12px}
+.direct{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.direct a{background:#fff;color:var(--co);border-color:#fff}
+.direct small{width:100%;opacity:.85}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;color:var(--sub);font-size:15px}
+footer p{margin:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7l6-5 6 5v7H2z" fill="#fff"/></svg></i>Webs de Barrio</a>
+    <nav aria-label="Principal">
+      <a href="#trabajos">Trabajos</a>
+      <a href="#precios">Precios</a>
+      <a href="#proceso">Cómo trabajo</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="cta" href="#contacto">Pedir presupuesto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Webs para tiendas y negocios de barrio en Valencia</h1>
+      <p class="lead">Diseño páginas web sencillas, rápidas y bonitas para comercios de Monteolivete, Valencia y alrededores, y para negocios que empiezan. Para que tus clientes te encuentren, vean lo que ofreces y te reserven o te hagan un pedido desde el móvil.</p>
+      <ul class="checks">
+        <li>Lista en unas dos semanas</li>
+        <li>Precio cerrado y no pagas hasta que te guste</li>
+        <li>Pensada primero para el móvil</li>
+        <li>Te la mantengo yo si quieres</li>
+      </ul>
+      <div class="btns">
+        <a class="btn solid" href="#contacto">Pedir presupuesto</a>
+        <a class="btn" href="#trabajos">Ver ejemplos</a>
+      </div>
+    </div>
+    <div class="stage" role="img" aria-label="Maqueta de una web de peluquería en un navegador y de una panadería en un móvil">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span>estudiotijera.es</span></div>
+        <div class="m" id="mb"></div>
+      </div>
+      <div class="phone"><div class="scr"><div class="m" id="mp"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="trabajos">
+  <div class="wrap">
+    <h2>Ejemplos de trabajo</h2>
+    <p class="lead">Tres webs de demostración para negocios ficticios, una por sector. Ábrelas en el móvil: así las verán tus clientes.</p>
+    <div class="demos" id="demos"></div>
+  </div>
+</section>
+
+<section class="band pk" id="precios">
+  <div class="wrap">
+    <h2>Precios claros</h2>
+    <p class="lead">Pago único por el diseño y la puesta en marcha, y solo cuando la web está publicada y te gusta. El mantenimiento es opcional y se puede dejar cuando quieras.</p>
+    <div class="packs" id="packs"></div>
+    <div class="extra" id="extra"></div>
+    <p class="note">IVA no incluido. El dominio (.es o .com) cuesta aparte, unos 10–15 € al año, y queda a tu nombre.</p>
+  </div>
+</section>
+
+<section class="band" id="proceso">
+  <div class="wrap">
+    <h2>Cómo trabajo</h2>
+    <p class="lead">De la primera charla a tener la web publicada, en unas dos semanas.</p>
+    <div class="tl" aria-hidden="true">
+      <span style="flex:1;background:#9db1f5"></span><span style="flex:4;background:#5c7cec"></span><span style="flex:7;background:var(--co)"></span><span style="flex:2;background:#0b0b0f"></span>
+    </div>
+    <div class="tlk"><span>Día 1</span><span>Día 14</span></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="preguntas" style="background:var(--pale)">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<section class="band ct" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Cuéntame tu negocio</h2>
+      <p>Te respondo en 24 horas con una idea de cómo quedaría tu web y un presupuesto cerrado. Sin compromiso.</p>
+      <p>Si tu negocio está en Monteolivete o alrededores, me paso por tu local y lo vemos juntos.</p>
+      <div class="direct" id="direct"></div>
+    </div>
+    <form id="f">
+      <div class="two">
+        <label>Tu nombre<input id="nombre" required autocomplete="name"></label>
+        <label>Nombre del negocio<input id="negocio" required autocomplete="organization"></label>
+      </div>
+      <div class="two">
+        <label>Teléfono o correo<input id="contacto-dato" required></label>
+        <label>Tipo de negocio<select id="tipo"><option>Tienda</option><option>Restaurante o bar</option><option>Peluquería o estética</option><option>Servicios (taller, academia, clínica…)</option><option>Otro</option></select></label>
+      </div>
+      <label>Paquete que te interesa<select id="paquete"></select></label>
+      <label>¿Qué necesitas?<textarea id="mensaje" placeholder="¿Ya tienes logo, fotos, dominio? ¿Quieres reservas, carta, tienda online?"></textarea></label>
+      <button class="btn solid" type="submit">Enviar por WhatsApp</button>
+      <div id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <p><strong style="color:var(--ink);font-family:'Space Grotesk',sans-serif">Webs de Barrio</strong> · Diseño web para negocios locales</p>
+    <p>© 2026 Webs de Barrio · Valencia</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// mini-maquetas
+const mini=(c)=>`<div class="h" style="background:${c.a}"><div><div class="t" style="background:${c.ink}"></div><div class="t s" style="background:${c.ink}"></div><div class="pill" style="background:${c.acc}"></div></div><div class="pic" style="background:${c.pic}"></div></div><div class="row"><div style="background:${c.b}"></div><div style="background:${c.c}"></div><div style="background:${c.b}"></div></div>`;
+const PAL={
+ pan:{a:"#f2b705",ink:"#2b1a10",acc:"#e63b2e",pic:"#b0601c",b:"#fdf3d6",c:"#ffc3b8"},
+ pel:{a:"#5b1a2b",ink:"#f7d6cf",acc:"#2f5bff",pic:"#ff9f8e",b:"#fdf1ee",c:"#f7d6cf"},
+ res:{a:"#0f3d5c",ink:"#ffffff",acc:"#e8553a",pic:"#dfe8ee",b:"#e6f1f7",c:"#ffd84a"}
+};
+$('mb').innerHTML=mini(PAL.pel);
+$('mp').innerHTML=mini(PAL.pan);
+
+const DEMOS=[
+ {k:"Panadería",n:"La Espiga",p:PAL.pan,u:"demos/panaderia/",d:"Una panadería de barrio que quiere vender más por encargo.",f:["Carta de productos con filtros","Horario con «abierto ahora»","Formulario de encargos"]},
+ {k:"Peluquería",n:"Estudio Tijera",p:PAL.pel,u:"demos/peluqueria/",d:"Un salón que quiere dejar de coger el teléfono para dar citas.",f:["Reserva online con huecos libres","Elegir servicio y profesional","Tarifas y equipo"]},
+ {k:"Restaurante",n:"Taberna Marea",p:PAL.res,u:"demos/restaurante/",d:"Un restaurante que quiere mostrar su carta y llenar mesas.",f:["Carta con alérgenos y filtros","Menú del día","Reserva de mesa"]}
+];
+$('demos').innerHTML=DEMOS.map(x=>`<article class="demo"><div class="shot m">${mini(x.p)}</div><div class="body"><span class="kind">${esc(x.k)}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><ul>${x.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><a class="btn" href="${x.u}">Ver la demo</a></div></article>`).join('');
+
+const PK=[
+ {n:"Esencial",p:390,d:"Para estar en internet con buena imagen.",f:["Web de una página, adaptada al móvil","Hasta 5 secciones: inicio, servicios, horario, ubicación y contacto","Botones de llamar y WhatsApp","Ficha de Google Maps revisada","Publicación con tu dominio"]},
+ {n:"Con reservas o pedidos",p:590,hot:1,d:"Para que te reserven o pidan sin llamar.",f:["Todo lo de Esencial","Reservas de cita o mesa conectadas a tu agenda","O formulario de encargos que te llega por correo o WhatsApp","Carta o catálogo con precios","Una ronda extra de cambios"]},
+ {n:"Completa",p:890,d:"Para negocios con más contenido.",f:["Todo lo anterior","Varias páginas (servicios, equipo, galería, blog…)","Versión en otro idioma","Textos redactados por mí","Formación de una hora para que la actualices tú"]}
+];
+$('packs').innerHTML=PK.map(x=>`<div class="pack${x.hot?' hot':''}">${x.hot?'<span class="flag">El más pedido</span>':''}<h3>${x.n}</h3><p style="color:var(--sub);margin:0">${x.d}</p><div class="price">${x.p} €<small> pago único</small></div><ul>${x.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><a class="btn${x.hot?' solid':''}" href="#contacto" data-pk="${x.n}">Lo quiero</a></div>`).join('');
+$('extra').innerHTML=[["Mantenimiento (hosting, copias, cambios pequeños)","19 €/mes"],["Cambio puntual sin mantenimiento","30 €"],["Sesión de fotos básica del local","desde 120 €"]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+$('paquete').innerHTML=PK.map(x=>`<option>${x.n} (${x.p} €)</option>`).join('')+'<option>Aún no lo sé</option>';
+$('packs').addEventListener('click',e=>{const a=e.target.closest('[data-pk]');if(a){const i=PK.findIndex(x=>x.n===a.dataset.pk);$('paquete').selectedIndex=i}});
+
+const ST=[
+ ["Día 1","Charla","Vemos tu negocio, qué quieres conseguir y qué tienes ya: logo, fotos, textos."],
+ ["Días 2–5","Propuesta","Te enseño un primer diseño en el móvil. Lo ajustamos juntos."],
+ ["Días 6–12","Construcción","Monto la web con tu contenido, reservas o carta, y la pruebo en varios móviles."],
+ ["Días 13–14","Publicación","La publico con tu dominio, reviso tu ficha de Google y te explico cómo va."]
+];
+$('steps').innerHTML=ST.map(([w,n,d])=>`<div class="st"><div class="wk">${w}</div><h3>${n}</h3><p>${d}</p></div>`).join('');
+
+const FAQ=[
+ ["¿Necesito tener dominio y hosting?","No. Si no tienes, te ayudo a comprar el dominio a tu nombre. El alojamiento va incluido en el mantenimiento, o te explico cómo hacerlo gratis si prefieres llevarla tú."],
+ ["¿La web será mía?","Sí. El dominio está a tu nombre y te entrego todos los archivos. Si un día quieres cambiar de proveedor, te la llevas."],
+ ["¿Puedo cambiar cosas yo mismo?","Con el paquete Completa te enseño a hacerlo. En los demás, los cambios pequeños entran en el mantenimiento o se cobran sueltos."],
+ ["¿Y si no tengo fotos ni textos?","Te ayudo a redactarlos a partir de una charla. Para fotos, podemos usar las tuyas del móvil bien elegidas o hacer una sesión básica en el local."],
+ ["¿Las reservas funcionan de verdad?","Sí. Conecto la web a una herramienta de reservas o a tu Google Calendar, y te llegan avisos al móvil. Algunas herramientas tienen cuota propia; te lo digo antes de empezar."],
+ ["¿Cómo se paga?","No pagas nada al empezar. Pagas el total cuando la web está publicada y te gusta. Si antes decides no seguir, no pagas nada."]
+];
+$('faq').innerHTML=FAQ.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+// ==== TUS DATOS DE CONTACTO: cámbialos aquí ====
+const CONTACTO={whatsapp:"",telefono:"",email:""}; // whatsapp con prefijo, sin + ni espacios: "34600123456"
+const wa=t=>`https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(t)}`;
+const links=[];
+if(CONTACTO.whatsapp)links.push(`<a class="btn" href="${wa('Hola, me interesa una web para mi negocio.')}">WhatsApp</a>`);
+if(CONTACTO.telefono)links.push(`<a class="btn" href="tel:${CONTACTO.telefono.replace(/\s/g,'')}">Llamar: ${esc(CONTACTO.telefono)}</a>`);
+if(CONTACTO.email)links.push(`<a class="btn" href="mailto:${esc(CONTACTO.email)}">${esc(CONTACTO.email)}</a>`);
+$('direct').innerHTML=links.join('');
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=i=>$(i).value.trim();
+ const t=`Hola, soy ${v('nombre')} de ${v('negocio')} (${v('tipo')}).\nMe interesa: ${v('paquete')}.\nContacto: ${v('contacto-dato')}${v('mensaje')?`\n\n${v('mensaje')}`:''}`;
+ if(CONTACTO.whatsapp){location.href=wa(t);return}
+ if(CONTACTO.email){location.href=`mailto:${CONTACTO.email}?subject=${encodeURIComponent('Web para '+v('negocio'))}&body=${encodeURIComponent(t)}`;return}
+ $('ok').textContent='Gracias. Todavía no hay datos de contacto configurados en esta web.';$('ok').style.display='block';
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
