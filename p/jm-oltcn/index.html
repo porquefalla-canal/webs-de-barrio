@@ -275,5 +275,41 @@ $('f').addEventListener('submit',e=>{
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<!-- menu-lateral -->
+<style>
+.sm-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;margin-left:8px;border:1.5px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:600 15px/1 system-ui,sans-serif;cursor:pointer}
+.sm-btn svg{width:20px;height:20px}
+.sm-on .sm-btn{display:inline-flex}
+.sm-veil{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:opacity .25s;z-index:1000}
+.sm-panel{position:fixed;top:0;right:0;bottom:0;width:min(82vw,340px);background:#fff;color:#141414;z-index:1001;transform:translateX(100%);transition:transform .28s ease;display:flex;flex-direction:column;box-shadow:-12px 0 40px #0003;font-family:system-ui,sans-serif}
+.sm-open .sm-veil{opacity:1;pointer-events:auto}.sm-open .sm-panel{transform:none}
+.sm-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 14px 22px;border-bottom:1px solid #0001;font-weight:700;font-size:17px}
+.sm-x{width:44px;height:44px;border:0;border-radius:8px;background:#f2f2f2;color:#141414;font-size:26px;line-height:1;cursor:pointer}
+.sm-links{display:flex;flex-direction:column;padding:8px 0;overflow:auto}
+.sm-links a{display:flex;align-items:center;min-height:56px;padding:0 22px;color:#141414;text-decoration:none;font-size:18px;font-weight:500;border-bottom:1px solid #0000000d}
+.sm-links a:active{background:#f4f4f4}
+.sm-cta{margin:16px 22px;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.sm-veil,.sm-panel{transition:none}}
+</style>
+<script>
+(()=>{const nav=document.querySelector('header nav');if(!nav)return;
+const all=[...nav.querySelectorAll('a')];const cta=all.find(a=>a.matches('.cta,.btn,.cart'));const links=all.filter(a=>a!==cta);if(!links.length)return;
+const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');
+btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
+const veil=document.createElement('div');veil.className='sm-veil';
+const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.setAttribute('aria-hidden','true');p.inert=true;
+const title=document.title.split(' · ')[0].trim()||'Menú';
+p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';
+p.querySelector('.sm-head span').textContent=title;
+const box=p.querySelector('.sm-links');links.forEach(a=>{const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();box.appendChild(c)});
+if(cta&&cta.tagName==='A'){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');c.textContent=cta.textContent.trim().replace(/\s+\d+$/,'');const bg=getComputedStyle(cta).backgroundColor;c.style.background=(bg&&bg!=='rgba(0, 0, 0, 0)')?bg:'#141414';c.style.color=getComputedStyle(cta).color;p.appendChild(c)}
+document.body.append(veil,p);const root=document.documentElement;
+const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.setAttribute('aria-hidden',!o);p.inert=!o;document.body.style.overflow=o?'hidden':'';if(o)p.querySelector('.sm-x').focus();else btn.focus({preventScroll:true})};
+btn.onclick=()=>set(true);veil.onclick=()=>set(false);p.querySelector('.sm-x').onclick=()=>set(false);
+p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});
+const chk=()=>{const hidden=getComputedStyle(links[0]).display==='none';root.classList.toggle('sm-on',hidden);if(!hidden&&root.classList.contains('sm-open'))set(false)};
+chk();addEventListener('resize',chk);})();
+</script>
 </body>
 </html>
