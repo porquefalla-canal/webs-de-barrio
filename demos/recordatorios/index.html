@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recordatorios de cita automáticos · demo</title>
+<meta name="claude:search" content="Demo interactiva de un sistema de recordatorios de cita automáticos para una peluquería ficticia, Estudio Tijera. Simula la agenda de mañana, el envío de recordatorios por mensaje, las respuestas de los clientes (confirmar, cambiar, cancelar), el aviso al salón y el reparto automático de huecos libres a la lista de espera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf7f5,#151012);--ink:light-dark(#241a1c,#f1e9e6);--mut:light-dark(#6f6265,#b3a6a9);--card:light-dark(#fff,#1d1719);
+--wine:#5e2232;--acc:light-dark(#5e2232,#d9a3b0);--soft:light-dark(#f4efec,#1d1719);--line:light-dark(#241a1c1c,#f1e9e622);
+--ok:light-dark(#1f6b45,#7fd1a6);--okbg:light-dark(#e5f2ea,#16281f);--warn:light-dark(#8a5a00,#f0c066);--warnbg:light-dark(#fbf0d9,#2b2212);
+--bad:light-dark(#9b1c2c,#f08a96);--badbg:light-dark(#f8e3e6,#2c1519);--chat:light-dark(#efe9e4,#0f0c0d);--me:light-dark(#dcefe1,#1f3326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5vw,58px)}h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 1em;max-width:64ch}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:auto}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.lead{font-size:19px;color:var(--mut)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500}
+.btn.solid{background:var(--wine);border-color:var(--wine);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+header{border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font:400 22px "DM Serif Display",serif}
+.tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:4px 8px;color:var(--mut)}
+.sim{margin-left:auto;font-size:13px;color:var(--mut)}
+
+/* control bar */
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 18px}
+.clock{display:flex;align-items:center;gap:10px;padding:0 16px;min-height:46px;border-radius:4px;background:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}
+.clock small{font-weight:500;color:var(--mut)}
+.ctl .reset{margin-left:auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;background:var(--card);margin-bottom:18px}
+.stats div{padding:14px 18px;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}
+.stats b{display:block;font:400 30px/1 "DM Serif Display",serif}
+.stats span{font-size:13px;color:var(--mut)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+.demo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr);gap:24px;align-items:start}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px}
+.panel>.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.panel>.hd h3{margin:0}
+.panel>.hd span{font-size:13px;color:var(--mut)}
+.appt{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit}
+.appt:last-child{border-bottom:0}
+.appt:hover{background:var(--soft)}
+.appt.sel{background:var(--soft);box-shadow:inset 3px 0 0 var(--acc)}
+.appt .t{font-weight:700;font-variant-numeric:tabular-nums;font-size:17px}
+.appt .who{font-weight:500}
+.appt .what{font-size:13px;color:var(--mut)}
+.chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:3px;white-space:nowrap;background:var(--soft);color:var(--mut)}
+.chip.sent{background:var(--warnbg);color:var(--warn)}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.chip.bad{background:var(--badbg);color:var(--bad)}
+.chip.free{background:transparent;border:1px dashed var(--bad);color:var(--bad)}
+.chip.new{background:var(--okbg);color:var(--ok)}
+.appt.freed .who{color:var(--mut);font-style:italic}
+
+.wait{padding:14px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.wait b{color:var(--ink)}
+.log{margin-top:18px}
+.log ol{list-style:none;margin:0;padding:6px 0;max-height:240px;overflow:auto}
+.log li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:8px 18px;font-size:14px}
+.log li time{color:var(--mut);font-variant-numeric:tabular-nums}
+.log li.empty{display:block;color:var(--mut)}
+
+/* phone */
+.phone{border:10px solid light-dark(#241a1c,#2a2326);border-radius:34px;overflow:hidden;background:var(--chat);max-width:380px;width:100%;margin-inline:auto;box-shadow:0 20px 40px -24px #0006}
+.ph-top{background:var(--wine);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.av{width:36px;height:36px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font:400 16px "DM Serif Display",serif;flex:none}
+.ph-top b{display:block;font-size:15px;line-height:1.2}
+.ph-top small{font-size:12px;opacity:.8}
+.who-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px;background:var(--card);border-bottom:1px solid var(--line);scrollbar-width:thin}
+.who-tabs button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px;position:relative}
+.who-tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.who-tabs button.unread::after{content:"";position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#d23b4f}
+.msgs{height:380px;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.ph-hint{margin:auto;text-align:center;color:var(--mut);font-size:14px;max-width:240px}
+.b{max-width:84%;padding:8px 11px 6px;border-radius:10px;font-size:14.5px;line-height:1.4;background:var(--card);align-self:flex-start;box-shadow:0 1px 0 #0000000f;white-space:pre-line}
+.b.me{align-self:flex-end;background:var(--me)}
+.b small{display:block;text-align:right;font-size:11px;color:var(--mut);margin-top:2px}
+.b .auto{display:block;font-size:11px;font-weight:700;color:var(--acc);margin-bottom:2px;letter-spacing:.02em}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 14px;background:var(--chat);border-top:1px solid var(--line);min-height:58px}
+.quick button{flex:1 1 auto;min-height:40px;border-radius:999px;border:1px solid var(--acc);background:var(--card);color:var(--acc);font-weight:700;font-size:14px;padding:0 14px}
+.quick span{color:var(--mut);font-size:13px;align-self:center;padding-left:4px}
+@media(prefers-reduced-motion:no-preference){.b{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:translateY(6px)}}}
+
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:24px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{padding:22px 22px 6px 0;counter-increment:s}
+.step::before{content:counter(s,decimal-leading-zero);display:block;font:400 30px "DM Serif Display",serif;color:var(--acc);margin-bottom:6px}
+.step p{color:var(--mut);font-size:15px}
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:860px){.needs{grid-template-columns:minmax(0,1fr)}}
+.need{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+.need p{margin:0;color:var(--mut);font-size:15px}
+.alt{background:var(--soft);border-block:1px solid var(--line)}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><span>Demo de automatización hecha por Webs de Barrio</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">← Volver a Webs de Barrio</a></div>
+<header>
+  <div class="wrap">
+    <span class="logo">Estudio Tijera</span>
+    <span class="tag">Demo · Recordatorios automáticos</span>
+    <span class="sim">Simulación: no se envía ningún mensaje real</span>
+  </div>
+</header>
+
+<section class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="kicker">Automatización para tu salón</span>
+    <h1>Menos citas perdidas, sin coger el teléfono</h1>
+    <p class="lead">Cada tarde, el sistema escribe a los clientes que tienen cita al día siguiente. Confirman, cambian o cancelan con un toque, el salón recibe el aviso y los huecos libres se ofrecen solos a la lista de espera.</p>
+
+    <div class="ctl">
+      <div class="clock" aria-live="polite"><span id="clock">Hoy · 19:55</span><small id="clockSub">Aún no se ha enviado nada</small></div>
+      <button class="btn solid" id="send">Enviar recordatorios de las 20:00</button>
+      <button class="btn" id="morning" disabled>Avanzar a mañana, 9:00</button>
+      <button class="btn reset" id="reset">Empezar de nuevo</button>
+    </div>
+
+    <div class="stats" aria-live="polite">
+      <div><b id="sOk">0</b><span>Confirmadas</span></div>
+      <div><b id="sWait">0</b><span>Sin respuesta</span></div>
+      <div><b id="sBad">0</b><span>Canceladas o cambiadas</span></div>
+      <div><b id="sNew">0</b><span>Huecos recuperados</span></div>
+    </div>
+
+    <div class="demo">
+      <div>
+        <div class="panel">
+          <div class="hd"><h3 id="agTitle">Agenda de mañana</h3><span id="tomorrow"></span></div>
+          <div id="agenda"></div>
+          <div class="wait">Lista de espera: <b>Paula</b> (prefiere mañana) y <b>Raúl</b> (cualquier hora de tarde)</div>
+        </div>
+        <div class="panel log">
+          <div class="hd"><h3>Avisos para el salón</h3><span>Lo que recibe el dueño</span></div>
+          <ol id="log"></ol>
+        </div>
+      </div>
+
+      <div>
+        <div class="phone" aria-label="Móvil del cliente">
+          <div class="ph-top"><span class="av">T</span><div><b>Estudio Tijera</b><small>Mensajes automáticos</small></div></div>
+          <div class="who-tabs" role="tablist" aria-label="Ver el móvil de" id="tabs"></div>
+          <div class="msgs" id="msgs" aria-live="polite"></div>
+          <div class="quick" id="quick"></div>
+        </div>
+        <p class="note" style="text-align:center">Toca una cita de la agenda, o un nombre de arriba, para ver el móvil de ese cliente y responder por él.</p>
+      </div>
+    </div>
+    <p class="note">Clientes, servicios y horarios inventados para la demo.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <span class="kicker">Cómo funciona</span>
+    <h2>Cuatro pasos, todos automáticos</h2>
+    <div class="steps">
+      <div class="step"><h3>Lee la agenda</h3><p>Cada tarde mira las citas del día siguiente en la agenda del salón.</p></div>
+      <div class="step"><h3>Escribe a cada cliente</h3><p>Un mensaje con su nombre, la hora, el servicio y tres botones: confirmar, cambiar o cancelar.</p></div>
+      <div class="step"><h3>Actualiza y avisa</h3><p>Marca cada cita en la agenda y avisa al salón de cancelaciones y de quién no ha contestado.</p></div>
+      <div class="step"><h3>Rellena los huecos</h3><p>Si alguien cancela, ofrece esa hora a la lista de espera. El primero que acepta se la queda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <span class="kicker">Qué necesita el salón</span>
+    <h2>Nada que no tengas ya</h2>
+    <div class="needs">
+      <div class="need"><h3>Una agenda online</h3><p>La de la web de reservas, o un calendario de Google donde apuntáis las citas.</p></div>
+      <div class="need"><h3>Un número para los mensajes</h3><p>Una cuenta de empresa de mensajería. Nosotros la configuramos.</p></div>
+      <div class="need"><h3>Cinco minutos al día</h3><p>Solo para mirar los avisos. Todo lo demás se hace solo.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Estudio Tijera es un negocio ficticio. Demo de automatización de Webs de Barrio.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const tm=new Date();tm.setDate(tm.getDate()+1);const TMW=DL[tm.getDay()];const tm2=new Date(tm);tm2.setDate(tm2.getDate()+1);const NEXT=DL[tm2.getDay()];
+$('tomorrow').textContent=`${TMW[0].toUpperCase()+TMW.slice(1)} ${tm.getDate()}`;
+
+const BASE=[
+ {id:'marta',t:'10:00',n:'Marta',svc:'Corte y peinado',pro:'Lucía'},
+ {id:'javier',t:'11:00',n:'Javier',svc:'Corte de caballero',pro:'Andrés'},
+ {id:'elena',t:'12:30',n:'Elena',svc:'Color',pro:'Lucía'},
+ {id:'sofia',t:'17:00',n:'Sofía',svc:'Mechas',pro:'Lucía'},
+ {id:'carlos',t:'18:30',n:'Carlos',svc:'Arreglo de barba',pro:'Andrés'}];
+const WAIT=[{id:'paula',n:'Paula',when:'am'},{id:'raul',n:'Raúl',when:'pm'}];
+let S;
+const tick=()=>{S.min+=2;const h=S.phase===2?9:20;S.now=`${h}:${String(S.min).padStart(2,'0')}`};
+const init=()=>{S={phase:0,min:0,now:'19:55',sel:'marta',appts:BASE.map(a=>({...a,st:'none'})),chats:{},quick:{},unread:{},log:[],offers:{},waitUsed:{},recovered:0}};
+const chat=id=>S.chats[id]||(S.chats[id]=[]);
+const bot=(id,txt,q)=>{chat(id).push({me:false,txt,at:S.now});S.quick[id]=q||null;if(id!==S.sel)S.unread[id]=1};
+const me=(id,txt)=>{chat(id).push({me:true,txt,at:S.now});S.quick[id]=null};
+const log=txt=>S.log.unshift({at:S.now,txt});
+const A=id=>S.appts.find(a=>a.id===id);
+
+function send(){
+ S.phase=1;S.now='20:00';
+ S.appts.forEach(a=>{a.st='sent';
+  bot(a.id,`Hola, ${a.n}. Te recordamos tu cita en Estudio Tijera mañana, ${TMW}, a las ${a.t}: ${a.svc.toLowerCase()} con ${a.pro}.\n¿Nos confirmas que vienes?`,[['ok','Confirmo'],['move','Cambiar la hora'],['cancel','Cancelar']])});
+ log(`Enviados ${S.appts.length} recordatorios para mañana.`);draw();
+}
+function offerSlot(slot){
+ const am=parseInt(slot.t)<14;
+ const w=WAIT.find(x=>!S.waitUsed[x.id]&&(x.when===(am?'am':'pm')))||WAIT.find(x=>!S.waitUsed[x.id]);
+ if(!w){log(`Hueco libre a las ${slot.t}. La lista de espera está vacía.`);return}
+ S.waitUsed[w.id]=1;S.offers[w.id]=slot.t;
+ bot(w.id,`Hola, ${w.n}. Se ha liberado un hueco mañana, ${TMW}, a las ${slot.t} en Estudio Tijera.\n¿Lo quieres? El primero que responda se lo queda.`,[['take','Lo quiero'],['pass','Esta vez no']]);
+ log(`Hueco de las ${slot.t} ofrecido a ${w.n} (lista de espera).`);
+}
+function reply(id,act){
+ tick();const a=A(id);
+ if(act==='ok'){me(id,'Confirmo');a.st='ok';bot(id,`Perfecto, ${a.n}. Te esperamos mañana a las ${a.t}. Si te surge algo, escríbenos por aquí.`);log(`${a.n} ha confirmado la cita de las ${a.t}.`)}
+ else if(act==='cancel'){me(id,'Cancelar');a.st='bad';a.note='Cancelada';bot(id,`Cita cancelada. Gracias por avisar, ${a.n}. Cuando quieras volver, reserva desde la web.`);log(`${a.n} ha cancelado las ${a.t}. El hueco queda libre.`);free(a)}
+ else if(act==='move'){me(id,'Cambiar la hora');bot(id,`Sin problema. Estas son las horas libres más cercanas:`,[['m1',`${NEXT} 11:30`],['m2',`${NEXT} 16:00`],['cancel','Mejor cancelo']])}
+ else if(act==='m1'||act==='m2'){const nt=act==='m1'?'11:30':'16:00';me(id,`${NEXT} ${nt}`);a.st='bad';a.note=`Cambiada al ${NEXT} ${nt}`;bot(id,`Hecho, ${a.n}. Tu cita pasa al ${NEXT} a las ${nt}. ¡Hasta entonces!`);log(`${a.n} ha cambiado su cita al ${NEXT} ${nt}. Las ${a.t} de mañana quedan libres.`);free(a)}
+ else if(act==='take'){const t=S.offers[id];const w=WAIT.find(x=>x.id===id);me(id,'Lo quiero');const slot=S.appts.find(x=>x.freed&&x.t===t);
+  if(slot&&!slot.taken){slot.taken=1;slot.n2=w.n;slot.st='new';S.recovered++;bot(id,`Es tuyo, ${w.n}. Te esperamos mañana a las ${t}.`);log(`${w.n} se queda el hueco de las ${t}. Agenda actualizada.`)}
+  else bot(id,'Lo sentimos, ese hueco ya está ocupado. Te avisaremos del próximo.');delete S.offers[id]}
+ else if(act==='pass'){const t=S.offers[id];const w=WAIT.find(x=>x.id===id);me(id,'Esta vez no');bot(id,'Entendido. Te avisaremos del próximo hueco.');log(`${w.n} no quiere el hueco de las ${t}.`);delete S.offers[id];const slot=S.appts.find(x=>x.freed&&x.t===t&&!x.taken);if(slot)offerSlot(slot)}
+ draw();
+}
+function free(a){a.freed=1;setTimeout(()=>{offerSlot(a);draw()},700)}
+function morning(){
+ S.phase=2;S.min=0;S.now='9:00';
+ const pend=S.appts.filter(a=>a.st==='sent');
+ pend.forEach(a=>bot(a.id,`Buenos días, ${a.n}. Te esperamos hoy a las ${a.t}. ¿Confirmas?`,[['ok','Confirmo'],['cancel','No puedo ir']]));
+ log(pend.length?`Segundo recordatorio a ${pend.length} ${pend.length>1?'clientes':'cliente'} sin respuesta: ${pend.map(a=>a.n).join(', ')}. Si siguen sin contestar, conviene llamarles.`:'Todas las citas de hoy están respondidas.');
+ draw();
+}
+
+function draw(){
+ $('clock').textContent=(S.phase===2?`Mañana · ${S.now}`:`Hoy · ${S.now}`);
+ $('clockSub').textContent=S.phase===0?'Aún no se ha enviado nada':S.phase===1?'Recordatorios enviados':'Segundo aviso enviado';
+ $('agTitle').textContent=S.phase===2?'Agenda de hoy':'Agenda de mañana';
+ $('send').disabled=S.phase>0;$('morning').disabled=S.phase!==1;
+ const c=k=>S.appts.filter(a=>a.st===k).length;
+ $('sOk').textContent=c('ok');$('sWait').textContent=c('sent');$('sBad').textContent=S.appts.filter(a=>a.note).length;$('sNew').textContent=S.recovered;
+ const CH={none:['','Pendiente de enviar'],sent:['sent','Esperando respuesta'],ok:['ok','Confirmada']};
+ $('agenda').innerHTML=S.appts.map(a=>{
+  let chip,who=`${esc(a.n)}`,what=`${esc(a.svc)} · ${esc(a.pro)}`,cls='';
+  if(a.st==='new'){chip=['new','Recuperada'];who=`${esc(a.n2)}`;what=`Desde la lista de espera · ${esc(a.pro)}`}
+  else if(a.freed){chip=['free','Hueco libre'];who='Hueco libre';what=`${esc(a.n)}: ${esc(a.note.toLowerCase())}`;cls=' freed'}
+  else chip=CH[a.st];
+  return `<button type="button" class="appt${cls}${S.sel===a.id?' sel':''}" data-id="${a.id}"><span class="t">${a.t}</span><span><span class="who">${who}</span><br><span class="what">${what}</span></span><span class="chip ${chip[0]}">${chip[1]}</span></button>`}).join('');
+ $('log').innerHTML=S.log.length?S.log.map(l=>`<li><time>${esc(l.at)}</time><span>${esc(l.txt)}</span></li>`).join(''):'<li class="empty">Aquí aparecerán las confirmaciones, cancelaciones y huecos recuperados.</li>';
+ const people=[...BASE.map(a=>({id:a.id,n:a.n})),...WAIT.filter(w=>S.chats[w.id]).map(w=>({id:w.id,n:w.n+' · espera'}))];
+ $('tabs').innerHTML=people.map(p=>`<button type="button" role="tab" aria-selected="${S.sel===p.id}" class="${S.unread[p.id]?'unread':''}" data-id="${p.id}">${esc(p.n)}</button>`).join('');
+ const m=S.chats[S.sel]||[];
+ $('msgs').innerHTML=m.length?m.map(x=>`<div class="b${x.me?' me':''}">${x.me?'':'<span class="auto">Mensaje automático</span>'}${esc(x.txt)}<small>${esc(x.at)}</small></div>`).join(''):`<p class="ph-hint">${S.phase===0?'Todavía no hay mensajes. Pulsa «Enviar recordatorios de las 20:00».':'Sin mensajes para este cliente.'}</p>`;
+ $('msgs').scrollTop=1e6;
+ const q=S.quick[S.sel];
+ $('quick').innerHTML=q?q.map(([k,l])=>`<button type="button" data-act="${k}">${esc(l)}</button>`).join(''):`<span>${m.length?'Sin respuestas pendientes':''}</span>`;
+}
+const pick=id=>{S.sel=id;delete S.unread[id];draw()};
+$('agenda').addEventListener('click',e=>{const b=e.target.closest('.appt');if(!b)return;pick(b.dataset.id);if(innerWidth<900)document.querySelector('.phone').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)});
+$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)reply(S.sel,b.dataset.act)});
+$('send').onclick=send;$('morning').onclick=morning;$('reset').onclick=()=>{init();draw()};
+init();draw();
+}
+</script>
+</body>
+</html>
