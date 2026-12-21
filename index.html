@@ -166,6 +166,10 @@ footer p{margin:0}
 .mosaic a:hover img{transform:scale(1.04)}
 .mosaic span{position:absolute;left:10px;bottom:10px;background:#fff;color:#111;font-weight:600;font-size:14px;padding:5px 10px;border-radius:999px}
 @media(max-width:640px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic a{aspect-ratio:1/1;border-radius:12px}.mosaic a:nth-child(n+3){border-radius:12px 12px 0 0}}
+.cap{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;flex:1;min-height:0}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
+.shot{height:auto;aspect-ratio:960/600;border-bottom:1px solid var(--line)}
+.shot:hover img{transform:scale(1.03)}
 </style>
 </head>
 <body>
@@ -206,12 +210,12 @@ footer p{margin:0}
         <a class="btn" href="#trabajos">Ver ejemplos</a>
       </div>
     </div>
-    <div class="stage" role="img" aria-label="Maqueta de una web de peluquería en un navegador y de una panadería en un móvil">
+    <div class="stage" role="img" aria-label="Captura de la demo de peluquería en un navegador y de la panadería en un móvil">
       <div class="browser">
         <div class="bar"><i></i><i></i><i></i><span>estudiotijera.es</span></div>
-        <div class="m" id="mb"></div>
+        <img class="cap" src="img/capturas/peluqueria.jpg" alt="" width="960" height="645">
       </div>
-      <div class="phone"><div class="scr"><div class="m" id="mp"></div></div></div>
+      <div class="phone"><div class="scr"><img class="cap" src="img/capturas/panaderia-movil.jpg" alt="" width="390" height="780"></div></div>
     </div>
   </div>
 </section>
@@ -302,16 +306,14 @@ const PAL={
  res:{a:"#f7f6f2",ink:"#10283a",acc:"#a8432c",pic:"#10283a",b:"#eeede7",c:"#d9dee3"},
  of:{a:"#15191e",ink:"#f7f6f3",acc:"#b8642a",pic:"#2a3036",b:"#f7f6f3",c:"#ecd9cb"}
 };
-$('mb').innerHTML=mini(PAL.pel);
-$('mp').innerHTML=mini(PAL.pan);
 
 const DEMOS=[
- {k:"Panadería",n:"La Espiga",p:PAL.pan,u:"demos/panaderia/",d:"Una panadería de barrio que quiere vender más por encargo.",f:["Carta de productos con filtros","Horario con «abierto ahora»","Formulario de encargos"]},
- {k:"Peluquería",n:"Estudio Tijera",p:PAL.pel,u:"demos/peluqueria/",d:"Un salón que quiere dejar de coger el teléfono para dar citas.",f:["Reserva online con huecos libres","Elegir servicio y profesional","Tarifas y equipo"]},
- {k:"Restaurante",n:"Taberna Marea",p:PAL.res,u:"demos/restaurante/",d:"Un restaurante que quiere mostrar su carta y llenar mesas.",f:["Carta con alérgenos y filtros","Menú del día","Reserva de mesa"]},
- {k:"Fontanería y electricidad",n:"Llave Fija",p:PAL.of,u:"demos/oficios/",d:"Un fontanero y electricista que quiere más avisos y menos llamadas para pedir precio.",f:["Botones fijos de llamar y WhatsApp","Calculadora de precio orientativo","Zona de trabajo y presupuesto con foto"]}
+ {k:"Panadería",n:"La Espiga",p:PAL.pan,u:"demos/panaderia/",i:"panaderia",d:"Una panadería de barrio que quiere vender más por encargo.",f:["Carta de productos con filtros","Horario con «abierto ahora»","Formulario de encargos"]},
+ {k:"Peluquería",n:"Estudio Tijera",p:PAL.pel,u:"demos/peluqueria/",i:"peluqueria",d:"Un salón que quiere dejar de coger el teléfono para dar citas.",f:["Reserva online con huecos libres","Elegir servicio y profesional","Tarifas y equipo"]},
+ {k:"Restaurante",n:"Taberna Marea",p:PAL.res,u:"demos/restaurante/",i:"restaurante",d:"Un restaurante que quiere mostrar su carta y llenar mesas.",f:["Carta con alérgenos y filtros","Menú del día","Reserva de mesa"]},
+ {k:"Fontanería y electricidad",n:"Llave Fija",p:PAL.of,u:"demos/oficios/",i:"oficios",d:"Un fontanero y electricista que quiere más avisos y menos llamadas para pedir precio.",f:["Botones fijos de llamar y WhatsApp","Calculadora de precio orientativo","Zona de trabajo y presupuesto con foto"]}
 ];
-$('demos').innerHTML=DEMOS.map(x=>`<article class="demo"><div class="shot m">${mini(x.p)}</div><div class="body"><span class="kind">${esc(x.k)}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><ul>${x.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><a class="btn" href="${x.u}">Ver la demo</a></div></article>`).join('');
+$('demos').innerHTML=DEMOS.map(x=>`<article class="demo"><a class="shot" href="${x.u}" aria-label="Abrir la demo de ${esc(x.n)}"><img src="img/capturas/${x.i}.jpg" alt="Captura de la web de ${esc(x.n)}" loading="lazy" width="960" height="645"></a><div class="body"><span class="kind">${esc(x.k)}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><ul>${x.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><a class="btn" href="${x.u}">Ver la demo</a></div></article>`).join('');
 
 const PK=[
  {n:"Esencial",p:390,d:"Para estar en internet con buena imagen.",f:["Web de una página, adaptada al móvil","Hasta 5 secciones: inicio, servicios, horario, ubicación y contacto","Botones de llamar y WhatsApp","Ficha de Google Maps revisada","Publicación con tu dominio"]},
