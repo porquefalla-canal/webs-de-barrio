@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=DM+Serif+Display&family=Allura&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#fff,#1d2024);--ink:light-dark(#24282c,#f3ecdc);
 --slate:#2f353b;--ivory:#efe6cf;--mauve:#7d5c6b;--gold:#c8a45a;
 --soft:light-dark(#f7f2ea,#262a2f);--line:light-dark(#24282c22,#f3ecdc22);--acc:light-dark(#7d5c6b,#d9b9c6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -108,6 +108,21 @@ tr.today td{color:var(--acc)}
 footer{background:var(--slate);color:var(--ivory);border-top:3px solid var(--gold)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center;font-size:15px}
 footer p{margin:0}
+
+.phband{position:relative;margin:0;height:clamp(230px,40vw,520px);overflow:hidden;background:#e9e4dc}
+.phband img{width:100%;height:100%;object-fit:cover;display:block}
+.phband figcaption,.heroph figcaption{position:absolute;right:12px;bottom:12px;background:#fffffff2;color:#1a1a1a;font:500 12.5px/1.3 system-ui,sans-serif;padding:6px 10px;border-radius:6px;max-width:calc(100% - 24px)}
+.phband+.band,.phband+section{padding-top:clamp(28px,4vw,56px)}
+header{background:#fffdf8f2;color:var(--ink);border-bottom:3px solid var(--gold);backdrop-filter:blur(8px)}
+header .btn{border-color:var(--mauve);background:var(--mauve);color:#fff}
+.hero{background:linear-gradient(180deg,#f7efe1,#f1e4d0);color:var(--ink)}
+.hero .script{color:#9a7633}
+.hero .btn{border-color:var(--slate);color:var(--slate)}
+.hero .btn.solid{background:var(--mauve);border-color:var(--mauve);color:#fff}
+.heroph{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 22px 44px -24px #0007}
+.heroph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .pic{width:96px;height:auto;flex:none;aspect-ratio:4/3;border-radius:10px;overflow:hidden;display:block;margin:0;border:0}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -140,55 +155,7 @@ footer p{margin:0}
       </div>
       <div class="open"><span class="dot" id="dot"></span><span id="status">Horario</span></div>
     </div>
-    <svg viewBox="0 0 600 440" role="img" aria-label="Milhojas recién montada con azúcar glas sobre una bandeja dorada, encima del papel de envolver de Montesol con su árbol en flor">
-      <defs>
-        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d58f"/><stop offset=".5" stop-color="#c8a45a"/><stop offset="1" stop-color="#8d6a2b"/></linearGradient>
-        <linearGradient id="pastry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3a25a"/><stop offset="1" stop-color="#a5622a"/></linearGradient>
-        <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a1"/><stop offset="1" stop-color="#ecc964"/></linearGradient>
-        <clipPath id="paper"><path d="M20 40L560 0l40 440H0z"/></clipPath>
-      </defs>
-      <!-- wrapping paper -->
-      <path d="M20 40L560 0l40 440H0z" fill="#f6f2ee"/>
-      <g clip-path="url(#paper)">
-        <rect x="0" y="0" width="600" height="440" fill="#7d5c6b" opacity=".78"/>
-        <g stroke="#f6f2ee" stroke-width="14" fill="none" stroke-linecap="round" opacity=".9">
-          <path d="M60 440Q90 300 70 200T120 20"/><path d="M80 260Q160 230 220 150"/><path d="M90 140Q40 110 10 60"/>
-          <path d="M520 440Q500 320 540 220T500 10"/><path d="M530 250Q450 210 420 120"/><path d="M520 120Q580 90 600 40"/>
-        </g>
-        <g stroke="#5b3e4b" stroke-width="7" fill="none" stroke-linecap="round">
-          <path d="M60 440Q90 300 70 200T120 20"/><path d="M80 260Q160 230 220 150"/><path d="M520 440Q500 320 540 220T500 10"/><path d="M530 250Q450 210 420 120"/>
-        </g>
-        <g fill="#f6f2ee">
-          <circle cx="220" cy="148" r="20"/><circle cx="196" cy="168" r="14"/><circle cx="240" cy="126" r="12"/><circle cx="120" cy="22" r="18"/><circle cx="98" cy="44" r="12"/><circle cx="12" cy="58" r="16"/><circle cx="160" cy="214" r="12"/>
-          <circle cx="420" cy="118" r="20"/><circle cx="444" cy="96" r="13"/><circle cx="398" cy="140" r="12"/><circle cx="500" cy="14" r="18"/><circle cx="598" cy="40" r="16"/><circle cx="470" cy="226" r="12"/><circle cx="560" cy="300" r="14"/>
-        </g>
-      </g>
-      <!-- label like the wrapper -->
-      <g transform="rotate(-6 300 92)">
-        <rect x="170" y="52" width="260" height="84" fill="#f6f2ee"/>
-        <text x="300" y="76" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="17" fill="#24282c">PASTELERIA</text>
-        <path d="M206 82h188" stroke="#24282c" stroke-width="1.5"/>
-        <text x="300" y="112" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="32" fill="#f6f2ee" stroke="#24282c" stroke-width="1.6">MONTESOL</text>
-        <text x="300" y="130" text-anchor="middle" font-family="Allura, cursive" font-size="17" fill="#24282c">Escultor José Capuz, 16</text>
-      </g>
-      <!-- gold tray -->
-      <path d="M110 300l300-60 90 110-300 70z" fill="#4a3a1e" opacity=".35" transform="translate(10 14)"/>
-      <path d="M110 300l300-60 90 110-300 70z" fill="url(#gold)"/>
-      <path d="M130 304l272-54 78 96-272 62z" fill="none" stroke="#f6e3a8" stroke-width="3" opacity=".7"/>
-      <!-- milhojas -->
-      <g transform="rotate(-11 300 300)">
-        <rect x="170" y="318" width="270" height="28" rx="6" fill="url(#pastry)"/>
-        <rect x="174" y="300" width="262" height="20" rx="4" fill="url(#cream)"/>
-        <rect x="168" y="274" width="274" height="28" rx="6" fill="url(#pastry)"/>
-        <rect x="168" y="270" width="274" height="10" rx="5" fill="#fbf7f0"/>
-        <g fill="#fff" opacity=".85"><circle cx="200" cy="274" r="3"/><circle cx="250" cy="272" r="2.5"/><circle cx="310" cy="275" r="3"/><circle cx="380" cy="272" r="2.5"/><circle cx="420" cy="276" r="2"/></g>
-        <path d="M176 288h258M176 334h258" stroke="#8a4f1f" stroke-width="2" opacity=".5"/>
-      </g>
-      <!-- bollo -->
-      <ellipse cx="500" cy="388" rx="70" ry="14" fill="#3b2a12" opacity=".3"/>
-      <path d="M432 380q0-52 66-56q66 4 68 56z" fill="url(#pastry)"/>
-      <path d="M444 360q50-36 110 0" stroke="#fbf7f0" stroke-width="16" stroke-linecap="round" fill="none" opacity=".9"/>
-    </svg>
+    <figure class="heroph"><img src="img/cabecera.jpg" alt="Vitrina de pastelería con dulces" width="1600" height="1200" fetchpriority="high"><figcaption>Foto de ejemplo · aquí irá una de vuestro local</figcaption></figure>
   </div>
 </section>
 
@@ -292,7 +259,7 @@ const P=[
  {p:"bol",n:"Bollería",d:"Bollos recién hechos cada mañana, con su azúcar glas."},
  {p:"pan",n:"Pan y salado",d:"Barras del día y bocadillos para llevar."}
 ];
-$('cards').innerHTML=P.map(x=>`<article class="card"><div class="pic"><svg viewBox="0 0 160 110" width="62%" aria-hidden="true">${pic[x.p]}</svg></div><div class="body">${x.star?`<span class="star">${esc(x.star)}</span>`:''}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p></div></article>`).join('');
+$('cards').innerHTML=P.map(x=>`<article class="card"><div class="pic"><img src="img/${x.p}.jpg" alt="${x.n}" loading="lazy" width="640" height="440"></div><div class="body">${x.star?`<span class="star">${esc(x.star)}</span>`:''}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p></div></article>`).join('');
 
 // Horario (Google Maps). Índice 0 = lunes.
 const H=[["Lunes",8,20],["Martes",8,20],["Miércoles",8,20],["Jueves",8,20],["Viernes",8,20],["Sábado",8.5,14.5],["Domingo",8.5,15]];

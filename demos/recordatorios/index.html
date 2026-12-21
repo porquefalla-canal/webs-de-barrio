@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#faf7f5,#151012);--ink:light-dark(#241a1c,#f1e9e6);--mut:light-dark(#6f6265,#b3a6a9);--card:light-dark(#fff,#1d1719);
 --wine:#5e2232;--acc:light-dark(#5e2232,#d9a3b0);--soft:light-dark(#f4efec,#1d1719);--line:light-dark(#241a1c1c,#f1e9e622);
 --ok:light-dark(#1f6b45,#7fd1a6);--okbg:light-dark(#e5f2ea,#16281f);--warn:light-dark(#8a5a00,#f0c066);--warnbg:light-dark(#fbf0d9,#2b2212);
 --bad:light-dark(#9b1c2c,#f08a96);--badbg:light-dark(#f8e3e6,#2c1519);--chat:light-dark(#efe9e4,#0f0c0d);--me:light-dark(#dcefe1,#1f3326)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em;letter-spacing:-.01em}
@@ -109,6 +109,13 @@ header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .need p{margin:0;color:var(--mut);font-size:15px}
 .alt{background:var(--soft);border-block:1px solid var(--line)}
 footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+
+.phband{position:relative;margin:0;height:clamp(230px,40vw,520px);overflow:hidden;background:#e9e4dc}
+.phband img{width:100%;height:100%;object-fit:cover;display:block}
+.phband figcaption,.heroph figcaption{position:absolute;right:12px;bottom:12px;background:#fffffff2;color:#1a1a1a;font:500 12.5px/1.3 system-ui,sans-serif;padding:6px 10px;border-radius:6px;max-width:calc(100% - 24px)}
+.phband+.band,.phband+section{padding-top:clamp(28px,4vw,56px)}
+.heroph{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 22px 44px -24px #0007}
+.heroph img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -120,6 +127,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
     <span class="sim">Simulación: no se envía ningún mensaje real</span>
   </div>
 </header>
+<figure class="phband"><img src="img/cabecera.jpg" alt="Salón de peluquería luminoso con sillones rosas" width="1600" height="1067" fetchpriority="high"></figure>
 
 <section class="band" style="padding-bottom:0">
   <div class="wrap">
