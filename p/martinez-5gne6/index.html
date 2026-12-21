@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horno Pastelería Martínez · propuesta</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Maqueta de propuesta de renovación de la web de un horno y pastelería de barrio en Valencia, preparada por un diseñador para enseñársela a los dueños. Portada con foto propia, horario visible, productos con precio y compra online, temporada, opiniones, horario y ubicación. Estilo cálido y sobrio en crema, tostado y chocolate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f4ee,#16110f);--card:light-dark(#fff,#201916);--ink:light-dark(#2a2220,#f2ebe4);--mut:light-dark(#6e625c,#b5a89f);
+--acc:light-dark(#8c4f2e,#e2a27c);--accbg:#8c4f2e;--soft:light-dark(#efe7dd,#201916);--line:light-dark(#2a22201c,#f2ebe422);--dark:#2a2220}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.4vw,62px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:auto}
+.kicker{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.lead{font-size:19px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:4px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.solid{background:var(--accbg);border-color:var(--accbg);color:#fff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+.pitch{background:#000;color:#e9e2da;font-size:14px;padding:10px max(5vw,16px)}
+.pitch .wrap{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between}
+.pitch b{color:#fff}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:16px}
+.logo{text-decoration:none;line-height:1.05;white-space:nowrap}
+.logo b{display:block;font:600 21px Fraunces,serif}
+.logo small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+nav a{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:4px;font-size:15px;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+.cart{display:inline-flex;align-items:center;gap:8px;margin-left:8px;background:var(--accbg);color:#fff!important;font-weight:600;white-space:nowrap}
+.cart span{background:#fff;color:var(--dark);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;padding:0 6px}
+@media(max-width:820px){nav a:not(.cart){display:none}}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;border-top:1px solid var(--line)}
+.facts div{padding:16px 16px 0 0}
+.facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.facts dd{margin:4px 0 0;font-weight:600}
+.facts .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2f8a57;margin-right:6px;vertical-align:1px}
+.facts .dot.off{background:#b04a3a}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}}
+.photo{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:var(--soft)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:14px;bottom:14px;background:color-mix(in srgb,var(--dark) 85%,transparent);color:#fff;font-size:13px;padding:6px 10px;border-radius:3px}
+
+.strip{background:var(--dark);color:#efe7dd;padding:18px max(5vw,16px)}
+.strip ul{list-style:none;margin:0 auto;padding:0;max-width:1200px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;font-weight:500}
+.strip li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#e2a27c;margin-right:10px;vertical-align:middle}
+
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:26px}
+.head p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.prod img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+.prod .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h3{margin:0;font-size:19px}
+.prod .cat{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.prod p{margin:0;color:var(--mut);font-size:15px}
+.prod .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:10px}
+.prod .pr{font:600 21px Fraunces,serif;white-space:nowrap}
+.prod .pr small{font:500 13px Inter,sans-serif;color:var(--mut);margin-left:4px}
+.add{min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--acc);background:transparent;color:var(--acc);font:600 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.add.done{background:var(--accbg);border-color:var(--accbg);color:#fff}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+
+.season{background:var(--soft);border-block:1px solid var(--line)}
+.season .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:900px){.season .wrap{grid-template-columns:minmax(0,1fr)}}
+.season .photo{aspect-ratio:3/4;max-height:560px}
+.list{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list li span:last-child{color:var(--mut);font-size:15px;text-align:right}
+
+.reviews .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:900px){.reviews .wrap{grid-template-columns:minmax(0,1fr)}}
+.score{font:600 72px/1 Fraunces,serif}
+.stars{color:#c98a00;letter-spacing:3px;font-size:20px}
+blockquote{margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:4px;padding:20px 22px}
+blockquote p{margin:0 0 8px;font:500 20px/1.4 Fraunces,serif}
+blockquote cite{font-style:normal;font-size:14px;color:var(--mut)}
+
+.visit{background:var(--dark);color:#efe7dd}
+.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(32px,5vw,72px)}
+.visit .muted,.visit .note{color:#b5a89f}
+table{width:100%;border-collapse:collapse}
+td{padding:12px 0;border-bottom:1px solid #ffffff22}td:last-child{text-align:right;font-weight:600}
+tr.today td{color:#e2a27c}
+.visit .btn{background:transparent;color:#efe7dd;border-color:#efe7dd66}
+.visit .btn.solid{background:var(--accbg);border-color:var(--accbg);color:#fff}
+footer{background:#000;color:#b5a89f;font-size:14px;padding:24px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--dark);color:#fff;padding:12px 18px;border-radius:4px;font-size:15px;transition:.25s;pointer-events:none;z-index:9;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="pitch"><div class="wrap"><span><b>Propuesta de renovación para Horno Pastelería Martínez</b>, preparada por Webs de Barrio</span><span>Fotos y precios de vuestra web; horario y algunos textos de ejemplo</span></div></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><b>Horno Martínez</b><small>Pastelería · València</small></a>
+    <nav aria-label="Principal">
+      <a href="#obrador">Obrador</a>
+      <a href="#productos">Productos</a>
+      <a href="#temporada">Navidad</a>
+      <a href="#visitanos">Horario</a>
+      <a class="cart" href="#productos">Cesta <span id="count">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Horno familiar · Eixample</span>
+      <h1>Pan y pastelería de siempre, hechos cada madrugada</h1>
+      <p class="lead">Amasamos, formamos y horneamos cada día en nuestro propio obrador: panes tiernos, bizcochos, croissants hojaldrados y dulces típicos valencianos.</p>
+      <div class="btns">
+        <a class="btn solid" href="#productos">Comprar online</a>
+        <a class="btn" href="#visitanos">Horario y cómo llegar</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Hoy</dt><dd id="today"><span class="dot"></span>Abierto</dd></div>
+        <div><dt>Google</dt><dd>4,7 <span class="stars" style="font-size:14px;letter-spacing:1px" aria-hidden="true">★★★★★</span><br><span style="font-weight:400;color:var(--mut);font-size:14px">353 opiniones</span></dd></div>
+        <div><dt>Dónde</dt><dd>Carrer de Císcar, 29</dd></div>
+      </dl>
+    </div>
+    <figure class="photo" style="margin:0"><img src="img/pistacho.jpg" alt="Bollo con glaseado y pistacho sobre una tabla de madera" width="594" height="790"><figcaption>Foto de vuestro obrador</figcaption></figure>
+  </div>
+</section>
+
+<div class="strip" id="obrador"><ul>
+  <li>Obrador propio</li>
+  <li>Sin precocinados ni congelados</li>
+  <li>Horneado cada día</li>
+  <li>Dulces típicos valencianos</li>
+</ul></div>
+
+<section class="band" id="productos">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kicker">Tienda online</span><h2 style="margin:0">Pide hoy, recoge mañana</h2></div>
+      <p class="lead">Elige en la web y pásate a recogerlo, o pídelo para llevar a casa.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Fotos, productos y precios sacados de vuestra tienda online actual. Descripciones de ejemplo. Aquí se muestran 6 de vuestros 15 productos.</p>
+  </div>
+</section>
+
+<section class="band season" id="temporada">
+  <div class="wrap">
+    <figure class="photo" style="margin:0"><img src="img/caja.jpg" alt="Caja de bollos rellenos con distintas coberturas" width="595" height="790" loading="lazy"><figcaption>Foto de vuestro obrador</figcaption></figure>
+    <div>
+      <span class="kicker">Temporada</span>
+      <h2>Especialidades de Navidad</h2>
+      <p class="lead">Cada temporada tiene sus dulces. En la web se anuncian con tiempo y se pueden reservar, para que nadie se quede sin ellos.</p>
+      <ul class="list">
+        <li><span>Roscón de Reyes</span><span>Reserva desde el 26 de diciembre</span></li>
+        <li><span>Turrones y mantecados caseros</span><span>Hasta fin de existencias</span></li>
+        <li><span>Caja surtida para regalar</span><span>Bollos rellenos variados</span></li>
+      </ul>
+      <p class="note">Productos de temporada de ejemplo. Se ponen los vuestros.</p>
+      <a class="btn solid" href="#productos" style="margin-top:10px">Ver productos</a>
+    </div>
+  </div>
+</section>
+
+<section class="band reviews">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Opiniones en Google</span>
+      <div class="score">4,7</div>
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <p class="lead" style="margin-top:10px">353 opiniones de vecinos y clientes.</p>
+    </div>
+    <div>
+      <blockquote><p>«Buen horno. Y muy buen trato. Productos de calidad, como los de toda la vida.»</p><cite>Rafael C., en Google</cite></blockquote>
+      <blockquote><p>«Un horno que hace su pan y con mil cosas, todas buenísimas.»</p><cite>Teresa M., en Google</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="band visit" id="visitanos">
+  <div class="wrap">
+    <div>
+      <h2>Horario</h2>
+      <table id="hours"><tbody></tbody></table>
+      <p class="note">Horario de ejemplo. Lo importante es que esté siempre a la vista: es lo que más busca la gente.</p>
+    </div>
+    <div>
+      <h2>Cómo llegar</h2>
+      <p style="font-size:19px">Carrer de Císcar, 29<br>Eixample, 46005 València</p>
+      <p class="muted">A pocos minutos a pie de la Gran Vía Marqués del Turia y de los Jardines del Turia.</p>
+      <p>Teléfono: <a href="tel:+34963335676">963 335 676</a></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+        <a class="btn solid" href="#productos">Comprar online</a>
+        <a class="btn" href="tel:+34963335676">Llamar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Horno Pastelería Martínez · Carrer de Císcar, 29 · València</span><span>Propuesta de diseño de Webs de Barrio · WhatsApp +34 627 264 723</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=[
+ ["coca","Coca de llanda","Bollería dulce","El bizcocho esponjoso de toda la vida en Valencia, con azúcar por encima.","2,40 €","½ kilo"],
+ ["croissant","Croissant de chocolate y pistacho","Bollería dulce","Hojaldrado, relleno de crema de chocolate y pistacho.","1,00 €","unidad"],
+ ["boniato","Pastelitos de boniato","Bollería dulce","Receta tradicional valenciana, rellenos de dulce de boniato.","15,00 €",""],
+ ["ensaimada","Ensaimada rellena","Bollería dulce","Masa suave y esponjosa con relleno cremoso. Para compartir.","19,00 €",""],
+ ["bizcochos","Bandeja de bizcochos","Bollería dulce","Surtido de bizcochos caseros para el desayuno o la merienda.","12,00 €",""],
+ ["calabaza","Calabaza asada","Temporada","Asada en el horno, dulce y con un toque ahumado.","3,38 €","½ kilo"]];
+$('grid').innerHTML=P.map(([k,n,c,d,p,u])=>`<article class="prod"><img src="img/${k}.jpg" alt="${esc(n)}" width="206" height="193" loading="lazy"><div class="in"><span class="cat">${esc(c)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="row"><span class="pr">${esc(p)}${u?`<small>${esc(u)}</small>`:''}</span><button type="button" class="add" data-n="${esc(n)}">Añadir</button></div></div></article>`).join('');
+let n=0,tt;
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;n++;$('count').textContent=n;b.classList.add('done');b.textContent='Añadido ✓';
+ $('toast').textContent=`${b.dataset.n} en la cesta. En la web real, aquí se paga y se elige la hora de recogida.`;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)});
+const H=[["Lunes","7:30 – 14:00 · 17:00 – 20:30",[[7.5,14],[17,20.5]]],["Martes","7:30 – 14:00 · 17:00 – 20:30",[[7.5,14],[17,20.5]]],["Miércoles","7:30 – 14:00 · 17:00 – 20:30",[[7.5,14],[17,20.5]]],["Jueves","7:30 – 14:00 · 17:00 – 20:30",[[7.5,14],[17,20.5]]],["Viernes","7:30 – 14:00 · 17:00 – 20:30",[[7.5,14],[17,20.5]]],["Sábado","8:00 – 14:30",[[8,14.5]]],["Domingo","8:00 – 14:00",[[8,14]]]];
+const now=new Date(),di=(now.getDay()+6)%7,h=now.getHours()+now.getMinutes()/60;
+const open=H[di][2].some(([a,b])=>h>=a&&h<b);
+$('today').innerHTML=`<span class="dot${open?'':' off'}"></span>${open?'Abierto ahora':'Cerrado ahora'}<br><span style="font-weight:400;color:var(--mut);font-size:14px">${esc(H[di][1])}</span>`;
+$('hours').querySelector('tbody').innerHTML=H.map((r,i)=>`<tr class="${i===di?'today':''}"><td>${r[0]}${i===di?' (hoy)':''}</td><td>${r[1]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
