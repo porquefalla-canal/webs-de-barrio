@@ -48,7 +48,7 @@ nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;align-items:center}
 nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:4px}
 nav a:hover{background:#ffffff14}
 nav a.cta{background:var(--gold);color:var(--deep)}
-@media(max-width:640px){nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+@media(max-width:760px){header .wrap{flex-wrap:nowrap}nav a:not(.cta){display:none}nav a{flex:none}}
 
 .hero{background:var(--green);color:#f2ecd9;padding-bottom:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:end}
@@ -62,7 +62,7 @@ nav a.cta{background:var(--gold);color:var(--deep)}
 .mdd .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,64px);align-items:start}
 @media(max-width:860px){.mdd .wrap{grid-template-columns:minmax(0,1fr)}}
 .prices{display:grid;gap:14px;margin-top:20px}
-.price{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:14px}
+.price{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;border-top:1px solid var(--line);padding-top:14px}
 .price b{font:700 clamp(36px,5vw,48px)/1 "Playfair Display",serif;color:var(--acc);white-space:nowrap}
 .price span{font-weight:600}
 .price small{display:block;font-weight:400;opacity:.8;font-size:15px}
@@ -81,7 +81,7 @@ nav a.cta{background:var(--gold);color:var(--deep)}
 .combo{background:var(--green);color:#f2ecd9;border-radius:4px;padding:22px 24px;margin-top:18px;border:1px solid var(--gold)}
 .combo .pr{font:700 44px/1 "Playfair Display",serif;color:var(--goldl);margin:6px 0}
 .combo ul{margin:8px 0 0;padding-left:20px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:6px;margin-bottom:10px}
 .tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:4px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#f2ecd9}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px dotted var(--ink)}
