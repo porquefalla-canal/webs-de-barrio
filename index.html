@@ -105,6 +105,11 @@ nav a.cta{background:var(--co);color:#fff;font-weight:700}
 .extra div{background:var(--bg);border-radius:8px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .extra b{font-family:"Space Grotesk",sans-serif;white-space:nowrap;flex:none}
 .extra div span{flex:1 1 auto}
+.autom{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;border:2px solid var(--co);border-radius:8px;padding:22px 24px;background:var(--bg)}
+.autom .new{display:inline-block;font:600 12px "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--co);color:#fff;border-radius:4px;padding:3px 8px;margin-bottom:8px}
+.autom h3{margin:0 0 6px}.autom p{margin:0;max-width:68ch}
+.autom .side{display:grid;gap:8px;justify-items:end;text-align:right}.autom .side b{font-family:"Space Grotesk",sans-serif}
+@media(max-width:700px){.autom{grid-template-columns:minmax(0,1fr)}.autom .side{justify-items:start;text-align:left}}
 .note{font-size:13px;color:var(--sub);margin-top:16px}
 
 /* process */
@@ -201,6 +206,10 @@ footer p{margin:0}
     <p class="lead">Pago único por el diseño y la puesta en marcha, y solo cuando la web está publicada y te gusta. El mantenimiento es opcional y se puede dejar cuando quieras.</p>
     <div class="packs" id="packs"></div>
     <div class="extra" id="extra"></div>
+    <div class="autom">
+      <div><span class="new">Extra · Automatización</span><h3>Recordatorios de cita automáticos</h3><p>Para peluquerías, clínicas, talleres y cualquier negocio con citas. La tarde antes, cada cliente recibe un recordatorio y confirma, cambia o cancela con un toque. Si alguien cancela, la hora se ofrece sola a tu lista de espera.</p></div>
+      <div class="side"><b>Precio según tu negocio</b><a class="btn solid" href="demos/recordatorios/">Probar la demo</a></div>
+    </div>
     <p class="note">IVA no incluido. El dominio (.es o .com) cuesta aparte, unos 10–15 € al año, y queda a tu nombre.</p>
   </div>
 </section>
@@ -287,7 +296,7 @@ const PK=[
 ];
 $('packs').innerHTML=PK.map(x=>`<div class="pack${x.hot?' hot':''}">${x.hot?'<span class="flag">El más pedido</span>':''}<h3>${x.n}</h3><p style="color:var(--sub);margin:0">${x.d}</p><div class="price">${x.p} €<small> pago único</small></div><ul>${x.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><a class="btn${x.hot?' solid':''}" href="#contacto" data-pk="${x.n}">Lo quiero</a></div>`).join('');
 $('extra').innerHTML=[["Mantenimiento (hosting, copias, cambios pequeños)","19 €/mes"],["Cambio puntual sin mantenimiento","30 €"],["Sesión de fotos básica del local","desde 120 €"]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
-$('paquete').innerHTML=PK.map(x=>`<option>${x.n} (${x.p} €)</option>`).join('')+'<option>Aún no lo sé</option>';
+$('paquete').innerHTML=PK.map(x=>`<option>${x.n} (${x.p} €)</option>`).join('')+'<option>Recordatorios de cita automáticos</option><option>Aún no lo sé</option>';
 $('packs').addEventListener('click',e=>{const a=e.target.closest('[data-pk]');if(a){const i=PK.findIndex(x=>x.n===a.dataset.pk);$('paquete').selectedIndex=i}});
 
 const ST=[
