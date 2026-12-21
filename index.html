@@ -309,7 +309,7 @@ const FAQ=[
 $('faq').innerHTML=FAQ.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 // ==== TUS DATOS DE CONTACTO: cámbialos aquí ====
-const CONTACTO={whatsapp:"34627264723",telefono:"+34 627 264 723",email:"gerardplanellas@gmail.com"}; // whatsapp con prefijo, sin + ni espacios: "34600123456"
+const CONTACTO={whatsapp:"34627264723",telefono:"+34 627 264 723",email:"debarrioweb@gmail.com"}; // whatsapp con prefijo, sin + ni espacios: "34600123456"
 const wa=t=>`https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(t)}`;
 const links=[];
 if(CONTACTO.whatsapp)links.push(`<a class="btn" href="${wa('Hola, me interesa una web para mi negocio.')}">WhatsApp</a>`);
