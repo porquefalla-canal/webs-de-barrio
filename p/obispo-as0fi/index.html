@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Obispo · propuesta</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Maqueta de propuesta de web para un pub de barrio en Valencia con billar y juegos de mesa, preparada por un diseñador para enseñársela a los dueños. Muestra si está abierto ahora, la agenda de la semana, las cervezas, el billar y los juegos, la reserva para grupos, el horario y la ubicación. Estilo nocturno con acentos de neón rojo y verde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1110;--bg2:#161a18;--card:#1b201e;--ink:#eef1ec;--mut:#9aa39d;--line:#ffffff1c;--red:#ff3b4f;--grn:#3ee08f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;line-height:1.02;margin:0 0 .45em;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(44px,7vw,84px)}h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:20px;letter-spacing:.03em}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:auto}
+.kicker{display:inline-block;font:600 13px Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--grn);margin-bottom:14px}
+.lead{font-size:19px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:4px;font:600 16px Archivo,sans-serif;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{border-color:var(--ink)}.btn.red:hover{filter:brightness(1.1)}
+:focus-visible{outline:2px solid var(--grn);outline-offset:3px}
+
+.pitch{background:#000;color:#d7dbd6;font-size:14px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+.pitch .wrap{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between}
+.pitch b{color:#fff}
+
+header{position:sticky;top:0;z-index:5;background:#0f1110ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:16px}
+.logo{font:700 24px "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--red);text-shadow:0 0 12px #ff3b4f88}
+nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+nav a{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:4px;font-size:15px;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+nav a.cta{background:var(--red);color:#fff;font-weight:600;margin-left:8px;white-space:nowrap}
+@media(max-width:780px){nav a:not(.cta){display:none}}
+
+.hero{background:radial-gradient(60% 70% at 85% 20%,#ff3b4f1f,transparent 70%),radial-gradient(50% 60% at 10% 100%,#3ee08f14,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.neon{color:var(--red);text-shadow:0 0 18px #ff3b4f77}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.status{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.status .top{display:flex;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mut);flex:none}
+.dot.on{background:var(--grn);box-shadow:0 0 10px var(--grn)}
+.status .top b{font:700 22px "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.status .top small{display:block;color:var(--mut);font-size:14px}
+.status dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.status dl div{padding:18px 24px;border-bottom:1px solid var(--line)}
+.status dl div:nth-child(odd){border-right:1px solid var(--line)}
+.status dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.status dd{margin:4px 0 0;font:700 22px "Archivo Narrow",sans-serif}
+.status dd .st{color:#f5c24b;font-size:15px;letter-spacing:2px;margin-left:6px}
+.status .tonight{padding:18px 24px}
+.status .tonight span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grn)}
+.status .tonight p{margin:4px 0 0;font-weight:600}
+
+.strip{border-block:1px solid var(--line);background:var(--bg2);padding:18px max(5vw,16px)}
+.strip ul{list-style:none;margin:0 auto;padding:0;max-width:1200px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;font-weight:500;color:var(--mut)}
+.strip li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:middle}
+
+.week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+@media(max-width:980px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.week{grid-template-columns:minmax(0,1fr)}}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.ev.now{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.ev .d{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--grn);font-weight:600}
+.ev.now .d{color:var(--red)}
+.ev h3{margin:4px 0 0}
+.ev p{margin:0;color:var(--mut);font-size:15px}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+
+.beer{background:var(--bg2);border-block:1px solid var(--line)}
+.beer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:900px){.beer .wrap{grid-template-columns:minmax(0,1fr)}}
+.list{border-top:1px solid var(--line)}
+.it{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.it b{font-weight:600}
+.it small{display:block;color:var(--mut);font-size:14px}
+.it .pr{font:700 19px "Archivo Narrow",sans-serif;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--grn);border:1px solid #3ee08f55;border-radius:2px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+
+.play .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+@media(max-width:860px){.play .grid{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:6px;padding:24px;background:var(--card)}
+.box .n{font:700 44px/1 "Archivo Narrow",sans-serif;color:var(--red);text-shadow:0 0 14px #ff3b4f55}
+.box h3{margin:12px 0 6px}
+.box p{margin:0;color:var(--mut);font-size:15px}
+
+.res .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:900px){.res .wrap{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-weight:500;font-size:14px;display:grid;gap:6px;color:var(--mut)}
+input,select,textarea{font:16px Archivo,sans-serif;padding:12px 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.three,.two{grid-template-columns:minmax(0,1fr)}}
+form .btn{width:100%}
+#ok{display:none;background:var(--bg2);border-left:3px solid var(--grn);padding:14px 16px;border-radius:3px;font-size:15px}
+.perks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.perks li{display:flex;gap:12px}
+.perks li::before{content:"✓";color:var(--grn);font-weight:700}
+
+.visit{background:var(--bg2);border-top:1px solid var(--line)}
+.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(32px,5vw,72px)}
+table{width:100%;border-collapse:collapse}
+td{padding:12px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
+tr.today td{color:var(--grn)}
+footer{background:#000;color:var(--mut);font-size:14px;padding:24px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="pitch"><div class="wrap"><span><b>Propuesta de web para Café Obispo</b>, preparada por Webs de Barrio</span><span>Agenda, precios y horario de ejemplo</span></div></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio">Café <span>Obispo</span></a>
+    <nav aria-label="Principal">
+      <a href="#agenda">Agenda</a>
+      <a href="#barra">Barra</a>
+      <a href="#juegos">Billar y juegos</a>
+      <a href="#visitanos">Horario</a>
+      <a class="cta" href="#reservar">Reservar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Pub · Monteolivete · València</span>
+      <h1>Cervezas, billar y <span class="neon">buen ambiente</span></h1>
+      <p class="lead">El pub del barrio para quedar después del trabajo, echar una partida o ver el partido con los amigos. Juegos de mesa gratis en la barra.</p>
+      <div class="btns">
+        <a class="btn red" href="#reservar">Reservar para un grupo</a>
+        <a class="btn" href="#agenda">Ver la agenda</a>
+      </div>
+    </div>
+    <aside class="status" aria-label="Estado ahora">
+      <div class="top"><span class="dot" id="dot"></span><div><b id="open">Abierto</b><small id="openTxt">Hoy de 17:00 a 02:00</small></div></div>
+      <dl>
+        <div><dt>Google</dt><dd>4,5<span class="st" aria-hidden="true">★★★★★</span><br><small style="font:400 14px Archivo,sans-serif;color:var(--mut)">580 reseñas</small></dd></div>
+        <div><dt>Billar</dt><dd>Americano</dd></div>
+      </dl>
+      <div class="tonight"><span>Hoy en el Obispo</span><p id="tonight">Torneo de billar · 21:30</p></div>
+    </aside>
+  </div>
+</section>
+
+<div class="strip"><ul>
+  <li>Billar americano</li>
+  <li>Juegos de mesa gratis</li>
+  <li>Fútbol en pantalla</li>
+  <li>Grupos y cumpleaños</li>
+</ul></div>
+
+<section class="band" id="agenda">
+  <div class="wrap">
+    <span class="kicker">Esta semana</span>
+    <h2>Agenda del Obispo</h2>
+    <p class="lead">Lo que pasa cada noche, para que tus amigos sepan cuándo venir.</p>
+    <div class="week" id="week"></div>
+    <p class="note">Agenda de ejemplo. En la web real la cambiáis vosotros desde el móvil cada semana.</p>
+  </div>
+</section>
+
+<section class="band beer" id="barra">
+  <div class="wrap">
+    <div>
+      <span class="kicker">La barra</span>
+      <h2>Para beber</h2>
+      <p class="lead">Cerveza de grifo bien tirada, unas cuantas de importación y combinados para alargar la noche.</p>
+      <p class="note">Bebidas y precios de ejemplo. Se cambian por vuestra carta.</p>
+    </div>
+    <div class="list">
+      <div class="it"><div><b>Caña de la casa</b><small>Lager de grifo</small></div><span class="pr">2,00 €</span></div>
+      <div class="it"><div><b>Pinta</b><span class="tag">Grifo</span><small>Medio litro de la de siempre</small></div><span class="pr">4,00 €</span></div>
+      <div class="it"><div><b>Cerveza de importación</b><small>Belgas y alemanas, pregunta en barra</small></div><span class="pr">4,50 €</span></div>
+      <div class="it"><div><b>Cubo de 5 tercios</b><span class="tag">Para compartir</span><small>Ideal para la partida de billar</small></div><span class="pr">12,00 €</span></div>
+      <div class="it"><div><b>Combinados</b><small>Ginebra, ron o whisky con refresco</small></div><span class="pr">7,00 €</span></div>
+      <div class="it"><div><b>Refrescos y sin alcohol</b><small>Incluida cerveza 0,0</small></div><span class="pr">2,50 €</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band play" id="juegos">
+  <div class="wrap">
+    <span class="kicker">Billar y juegos</span>
+    <h2>Ven a jugar</h2>
+    <div class="grid">
+      <div class="box"><div class="n">01</div><h3>Billar americano</h3><p>Mesa de billar con tacos y tiza. Pide la partida en barra.</p></div>
+      <div class="box"><div class="n">02</div><h3>Juegos de mesa</h3><p>Cartas, dados y juegos para grupos. Gratis mientras tomas algo.</p></div>
+      <div class="box"><div class="n">03</div><h3>Fútbol y deporte</h3><p>Los partidos importantes en pantalla. Mira la agenda para saber cuáles.</p></div>
+    </div>
+    <p class="note">Precios de la partida y lista de juegos: se ponen los vuestros.</p>
+  </div>
+</section>
+
+<section class="band res" id="reservar">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Grupos</span>
+      <h2>¿Venís en grupo?</h2>
+      <p class="lead">Cumpleaños, despedidas o el partido con la peña: reserva tu zona y la petición llega directamente al WhatsApp del pub.</p>
+      <ul class="perks">
+        <li>Zona reservada para grupos</li>
+        <li>Mesa de billar para el grupo</li>
+        <li>Confirmación por WhatsApp</li>
+      </ul>
+    </div>
+    <form id="f">
+      <div class="three">
+        <label>Personas<select id="pers"><option>4–6</option><option>7–10</option><option>11–15</option><option>Más de 15</option></select></label>
+        <label>Día<input id="dia" type="date" required></label>
+        <label>Hora<select id="hora"><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option></select></label>
+      </div>
+      <div class="two">
+        <label>Nombre<input id="nombre" required autocomplete="name"></label>
+        <label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label>
+      </div>
+      <label>Motivo<select id="motivo"><option>Quedada con amigos</option><option>Cumpleaños</option><option>Ver un partido</option><option>Torneo de billar</option><option>Otro</option></select></label>
+      <label>Comentarios<textarea id="com" placeholder="Queremos la mesa de billar, traemos tarta…"></textarea></label>
+      <button class="btn red" type="submit">Enviar reserva por WhatsApp</button>
+      <div id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band visit" id="visitanos">
+  <div class="wrap">
+    <div>
+      <h2>Horario</h2>
+      <table id="hours"><tbody></tbody></table>
+      <p class="note">Horario de ejemplo. Se pone el vuestro.</p>
+    </div>
+    <div>
+      <h2>Dónde estamos</h2>
+      <p style="font-size:19px">Carrer del Bisbe Jaume Pérez, 11<br>Monteolivete, 46006 València</p>
+      <p style="color:var(--mut)">Busca los neones rojo y verde.</p>
+      <p>Teléfono: <a href="tel:+34637938588">637 93 85 88</a></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+        <a class="btn red" href="#reservar">Reservar</a>
+        <a class="btn" href="tel:+34637938588">Llamar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Café Obispo · Carrer del Bisbe Jaume Pérez, 11 · València</span><span>Propuesta de diseño de Webs de Barrio · WhatsApp +34 627 264 723</span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// 0=lunes
+const H=[["Lunes","Cerrado",null],["Martes","17:00 – 01:00",[17,25]],["Miércoles","17:00 – 01:00",[17,25]],["Jueves","17:00 – 02:00",[17,26]],["Viernes","17:00 – 03:00",[17,27]],["Sábado","16:00 – 03:00",[16,27]],["Domingo","16:00 – 00:00",[16,24]]];
+const EV=[[1,"Martes","Quiz de bar","Preguntas por equipos. Premio: una ronda.","22:00"],[3,"Jueves","Torneo de billar","Inscripción en barra hasta las 21:15.","21:30"],[4,"Viernes","Fútbol en pantalla","El partido de la jornada con cubos a precio especial.","21:00"],[6,"Domingo","Tarde de juegos","Juegos de mesa y cañas a 1,50 € hasta las 20:00.","17:00"]];
+const now=new Date(),di=(now.getDay()+6)%7,hr=now.getHours()+now.getMinutes()/60;
+// open check, including after-midnight from previous day
+const prev=H[(di+6)%7][2],cur=H[di][2];
+let open=false,txt='';
+if(prev&&prev[1]>24&&hr<prev[1]-24){open=true;txt=`Hasta las ${String(prev[1]-24).padStart(2,'0')}:00`}
+else if(cur&&hr>=cur[0]){open=true;txt=`Hasta las ${String(cur[1]%24).padStart(2,'0')}:00`}
+else if(cur){txt=`Hoy abre a las ${cur[0]}:00`}
+else{txt='Hoy cerrado. Mañana abre a las 17:00'}
+$('open').textContent=open?'Abierto ahora':'Cerrado ahora';$('openTxt').textContent=txt;$('dot').classList.toggle('on',open);
+const t=EV.find(e=>e[0]===di);$('tonight').textContent=t?`${t[2]} · ${t[4]}`:(cur?'Billar y juegos de mesa, como cada día':'Hoy descansamos');
+$('week').innerHTML=EV.map(e=>`<div class="ev${e[0]===di?' now':''}"><span class="d">${esc(e[1])}${e[0]===di?' · hoy':''} · ${esc(e[4])}</span><h3>${esc(e[2])}</h3><p>${esc(e[3])}</p></div>`).join('');
+$('hours').querySelector('tbody').innerHTML=H.map((h,i)=>`<tr class="${i===di?'today':''}"><td>${h[0]}${i===di?' (hoy)':''}</td><td>${h[1]}</td></tr>`).join('');
+const pad=n=>String(n).padStart(2,'0');$('dia').min=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ $('ok').textContent=`En la web real, esto abriría WhatsApp con la reserva ya escrita: «${$('motivo').value}, ${$('pers').value} personas, el ${$('dia').value.split('-').reverse().join('/')} a las ${$('hora').value}, a nombre de ${$('nombre').value.trim()}». En esta propuesta no se envía nada.`;
+ $('ok').style.display='block'});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
