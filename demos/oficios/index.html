@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Llave Fija · Fontanería y electricidad</title>
+<meta name="description" content="Web de ejemplo para fontanería y electricidad, hecha por Webs de Barrio.">
+<meta name="claude:search" content="Web de ejemplo para un fontanero y electricista de barrio ficticio en Valencia. Muestra servicios con precio orientativo, un asistente para describir la avería y estimar el coste, la zona de trabajo con barrios cubiertos, formulario de presupuesto con foto, aviso de urgencias, horario y botones fijos de llamar y WhatsApp en el móvil. Estilo de taller en azul marino y amarillo de seguridad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f1620);--ink:light-dark(#111a24,#e9eef4);--soft:light-dark(#f1f4f7,#17212d);
+--navy:#14263a;--yel:#ffc629;--line:light-dark(#111a2422,#e9eef422);--mut:light-dark(#4b5866,#a9b5c2);--acc:light-dark(#9a6b00,#ffc629)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:900;line-height:1.05;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6.4vw,68px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px;font-weight:800}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}svg{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:8px;font:800 17px Archivo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.y{background:var(--yel);color:#111a24}.btn.o{border-color:currentColor;color:inherit;background:transparent}
+.btn.n{background:var(--navy);color:#fff}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.eyebrow{font:800 14px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin-bottom:10px;display:block}
+
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 22px Archivo,sans-serif}
+.logo i{width:38px;height:38px;border-radius:8px;background:var(--yel);display:grid;place-items:center}
+nav{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:6px}nav a:hover{background:#ffffff18}
+nav .tel{background:var(--yel);color:#111a24;font-weight:800}
+@media(max-width:760px){nav a:not(.tel){display:none}}
+
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .eyebrow{color:var(--yel)}
+.hero p{font-size:19px;color:#d4dde7}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600;color:#d4dde7;font-size:15px;padding:0;margin:0;list-style:none}
+.facts li::before{content:"✓ ";color:var(--yel);font-weight:900}
+.urg{display:inline-flex;align-items:center;gap:10px;background:#ffffff14;border:1px solid #ffffff2a;border-radius:999px;padding:6px 14px 6px 8px;font-weight:600;font-size:15px;margin-bottom:18px}
+.urg b{background:#e5484d;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--yel) 0 18px,#111a24 18px 36px)}
+
+.svc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:700 16px Inter,sans-serif;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.sv{background:var(--soft);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--yel)}
+.sv .row{display:grid;gap:2px}
+.sv .pr{font:800 18px Archivo,sans-serif;white-space:nowrap}
+.sv p{margin:0;color:var(--mut);font-size:15px}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+
+.wiz{background:var(--soft)}
+.wiz .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.wiz .wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg);border-radius:12px;padding:clamp(18px,3vw,28px);box-shadow:0 1px 0 var(--line)}
+.q{font:800 17px Archivo,sans-serif;margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;margin-bottom:18px}
+.opts button{font:600 15px Inter,sans-serif;text-align:left;padding:12px 14px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:48px}
+.opts button[aria-pressed=true]{border-color:var(--yel);background:light-dark(#fff6d6,#2a2410)}
+.est{border-top:2px dashed var(--line);padding-top:16px;display:grid;gap:6px}
+.est .big{font:900 clamp(30px,4vw,40px) Archivo,sans-serif}
+.est small{color:var(--mut)}
+
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:860px){.area .wrap{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips span{background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.check{display:flex;gap:8px;flex-wrap:wrap}
+.check input{flex:1 1 200px}
+#zres{margin-top:10px;font-weight:600;min-height:1.6em}
+
+.quote .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.quote .wrap{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start}
+.steps b{width:38px;height:38px;border-radius:8px;background:var(--yel);color:#111a24;display:grid;place-items:center;font:900 18px Archivo,sans-serif}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+form .btn{width:100%}
+#ok{display:none;background:var(--soft);padding:14px 16px;border-radius:8px;border-left:4px solid var(--yel)}
+
+.info{background:var(--navy);color:#fff}
+.info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(24px,5vw,56px)}
+table{width:100%;border-collapse:collapse}td{padding:10px 0;border-bottom:1px solid #ffffff22}td:last-child{text-align:right;font-weight:700}
+tr.today td{color:var(--yel)}
+.info .muted{color:#b8c4d0}
+details{border-bottom:1px solid #ffffff22;padding:12px 0}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;color:#d4dde7}
+
+footer{background:#0b1622;color:#b8c4d0;font-size:14px;padding:24px max(5vw,16px) 96px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--navy);box-shadow:0 -4px 16px #0004}
+.dock .btn{flex:1;min-height:52px}
+.dock .wa{background:#25d366;color:#05210f}
+@media(max-width:760px){.dock{display:flex}}
+@media(min-width:761px){footer{padding-bottom:24px}}
+</style>
+</head>
+<body>
+<div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><span>Web de ejemplo hecha por Webs de Barrio</span><a href="../../" style="color:#fff">← Volver a Webs de Barrio</a></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><i><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.3-.6-.6-2.3z" fill="#111a24"/></svg></i>Llave Fija</a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#averia">¿Qué te pasa?</a>
+      <a href="#zona">Zona</a>
+      <a href="#presupuesto">Presupuesto</a>
+      <a class="tel" href="tel:+34600000000">📞 600 000 000</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="urg"><b>24 h</b>Urgencias también en fin de semana</span>
+      <span class="eyebrow">Fontanería y electricidad en Valencia</span>
+      <h1>Tu avería arreglada hoy, con el precio claro antes de empezar</h1>
+      <p>Fugas, atascos, termos, enchufes y cuadros eléctricos. Venimos a casa, te decimos lo que cuesta y solo trabajamos si estás de acuerdo.</p>
+      <div class="btns">
+        <a class="btn y" href="tel:+34600000000">Llamar ahora</a>
+        <a class="btn o" href="#presupuesto">Pedir presupuesto</a>
+      </div>
+      <ul class="facts"><li>Presupuesto sin compromiso</li><li>Boletín eléctrico</li><li>Factura con garantía</li></ul>
+    </div>
+    <svg viewBox="0 0 520 420" role="img" aria-label="Ilustración de una caja de herramientas abierta con llave inglesa, destornillador, cinta aislante y un grifo">
+      <circle cx="270" cy="210" r="190" fill="#ffffff0d"/>
+      <g transform="translate(330 40)"><rect x="0" y="40" width="120" height="26" rx="6" fill="#c9d3dd"/><rect x="40" y="0" width="30" height="60" rx="6" fill="#c9d3dd"/><path d="M96 66v30q0 12 12 12" stroke="#c9d3dd" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M108 120q-8 16 0 22q8-6 0-22z" fill="#5cb8ff"/><path d="M108 150q-6 12 0 16q6-4 0-16z" fill="#5cb8ff" opacity=".7"/></g>
+      <rect x="60" y="230" width="380" height="150" rx="14" fill="#e5484d"/>
+      <rect x="60" y="230" width="380" height="34" rx="10" fill="#c23b40"/>
+      <rect x="220" y="240" width="60" height="14" rx="4" fill="#ffc629"/>
+      <path d="M180 230v-30q0-14 14-14h112q14 0 14 14v30" stroke="#8a96a3" stroke-width="12" fill="none"/>
+      <g transform="rotate(-28 170 190)"><rect x="80" y="178" width="170" height="22" rx="10" fill="#c9d3dd"/><path d="M60 170a28 28 0 1 0 40 22l-14-2-6-14z" fill="#c9d3dd"/></g>
+      <g transform="rotate(22 330 180)"><rect x="300" y="120" width="26" height="90" rx="8" fill="#ffc629"/><rect x="309" y="210" width="8" height="70" fill="#8a96a3"/><path d="M309 280h8l-4 14z" fill="#8a96a3"/></g>
+      <circle cx="420" cy="320" r="34" fill="#111a24"/><circle cx="420" cy="320" r="14" fill="#14263a"/>
+      <g fill="#ffffff22"><rect x="90" y="290" width="320" height="6" rx="3"/><rect x="90" y="320" width="220" height="6" rx="3"/></g>
+    </svg>
+  </div>
+</section>
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="band svc" id="servicios">
+  <div class="wrap">
+    <span class="eyebrow">Servicios y precios orientativos</span>
+    <h2>Qué hacemos</h2>
+    <div class="tabs" role="group" aria-label="Filtrar servicios" id="tabs"></div>
+    <div class="grid" id="svc"></div>
+    <p class="note">Precios de ejemplo, con IVA y desplazamiento en Valencia ciudad. El precio final se confirma al ver la avería.</p>
+  </div>
+</section>
+
+<section class="band wiz" id="averia">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Calcula en 20 segundos</span>
+      <h2>¿Qué te pasa?</h2>
+      <p>Elige el problema y cuándo lo necesitas. Te damos una idea del precio antes de llamar, sin sorpresas.</p>
+    </div>
+    <div class="panel">
+      <p class="q">1. El problema</p>
+      <div class="opts" id="prob"></div>
+      <p class="q">2. ¿Cuándo?</p>
+      <div class="opts" id="when"></div>
+      <div class="est" aria-live="polite">
+        <span>Precio orientativo</span>
+        <span class="big" id="est">Elige un problema</span>
+        <small id="estnote">Incluye desplazamiento y la primera hora de trabajo. Las piezas van aparte.</small>
+        <a class="btn n" href="#presupuesto" id="go" style="margin-top:8px">Pedir este presupuesto</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band area" id="zona">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Zona de trabajo</span>
+      <h2>Llegamos en menos de una hora</h2>
+      <p>Trabajamos en Valencia ciudad, sobre todo en estos barrios:</p>
+      <div class="chips" id="chips"></div>
+      <div class="check">
+        <input id="zin" placeholder="Escribe tu barrio o código postal" aria-label="Tu barrio o código postal">
+        <button class="btn n" id="zbtn" type="button">Comprobar</button>
+      </div>
+      <div id="zres" role="status"></div>
+    </div>
+    <svg viewBox="0 0 440 360" role="img" aria-label="Mapa esquemático de la zona de trabajo alrededor de Monteolivete, con un círculo de llegada en menos de una hora">
+      <rect width="440" height="360" rx="16" fill="var(--soft)"/>
+      <path d="M-10 250Q120 200 220 230T450 190" stroke="#5cb8ff" stroke-width="26" fill="none" opacity=".35"/>
+      <g stroke="var(--line)" stroke-width="10" fill="none"><path d="M40 0v360M150 0v360M300 0v360M400 0v360M0 80h440M0 160h440M0 300h440"/></g>
+      <circle cx="220" cy="180" r="140" fill="#ffc629" opacity=".18" stroke="#ffc629" stroke-width="3" stroke-dasharray="8 8"/>
+      <circle cx="220" cy="180" r="70" fill="#ffc629" opacity=".25"/>
+      <path d="M220 150c-14 0-24 10-24 23 0 18 24 39 24 39s24-21 24-39c0-13-10-23-24-23z" fill="#e5484d"/><circle cx="220" cy="173" r="8" fill="#fff"/>
+      <text x="220" y="236" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="15" fill="currentColor">Monteolivete</text>
+      <text x="220" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="currentColor" opacity=".7">menos de 1 h</text>
+    </svg>
+  </div>
+</section>
+
+<section class="band quote" id="presupuesto" style="background:var(--soft)">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Sin compromiso</span>
+      <h2>Pide tu presupuesto</h2>
+      <p>Cuéntanos qué pasa y, si puedes, añade una foto. Te contestamos por WhatsApp con el precio.</p>
+      <ol class="steps">
+        <li><b>1</b><span>Nos cuentas la avería, con foto si puedes.</span></li>
+        <li><b>2</b><span>Te damos precio y hora de visita.</span></li>
+        <li><b>3</b><span>Lo arreglamos y te dejamos factura con garantía.</span></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <form id="f">
+        <div class="two">
+          <label>Tipo de trabajo<select id="tipo"><option>Fontanería</option><option>Electricidad</option><option>Termo o calentador</option><option>Otro</option></select></label>
+          <label>Urgencia<select id="urg"><option>Normal</option><option>Hoy</option><option>Urgente (ya)</option></select></label>
+        </div>
+        <label>Qué pasa<textarea id="desc" required placeholder="Ej.: gotea el grifo de la cocina y hay agua debajo del fregadero"></textarea></label>
+        <label>Foto (opcional)<input id="foto" type="file" accept="image/*"></label>
+        <div class="two">
+          <label>Nombre<input id="nombre" required autocomplete="name"></label>
+          <label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label>
+        </div>
+        <label>Barrio o dirección<input id="dir" autocomplete="street-address"></label>
+        <button class="btn y" type="submit">Enviar por WhatsApp</button>
+        <div id="ok" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band info" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Horario</h2>
+      <table id="hours"><tbody></tbody></table>
+      <p class="muted" style="margin-top:12px">Urgencias 24 h todos los días, con recargo.</p>
+    </div>
+    <div>
+      <h2>Preguntas</h2>
+      <details><summary>¿Cobráis por ir a ver la avería?</summary><p>El desplazamiento está incluido en el precio de la primera hora. Si decides no hacer el trabajo, solo pagas la visita.</p></details>
+      <details><summary>¿Hacéis boletines eléctricos?</summary><p>Sí, somos instaladores autorizados y tramitamos el boletín para dar de alta la luz.</p></details>
+      <details><summary>¿Dais factura y garantía?</summary><p>Siempre. Todos los trabajos llevan factura y garantía por escrito.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>En efectivo, con tarjeta o por Bizum al terminar.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Llave Fija es un negocio ficticio. Web de ejemplo con datos, precios y teléfono inventados.</span><span>Valencia</span></div></footer>
+
+<div class="dock"><a class="btn y" href="tel:+34600000000">📞 Llamar</a><a class="btn wa" href="#presupuesto">WhatsApp</a></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S=[
+ {c:"Fontanería",n:"Fugas y goteras",d:"Localizamos la fuga y la reparamos sin obras innecesarias.",p:"desde 55 €"},
+ {c:"Fontanería",n:"Desatascos",d:"Fregaderos, váteres, duchas y bajantes.",p:"desde 60 €"},
+ {c:"Fontanería",n:"Grifos y cisternas",d:"Cambio o reparación de grifería y mecanismos.",p:"desde 45 €"},
+ {c:"Fontanería",n:"Termos y calentadores",d:"Reparación, cambio e instalación de termos eléctricos.",p:"desde 70 €"},
+ {c:"Electricidad",n:"Enchufes e interruptores",d:"Cambio, nuevos puntos de luz y mecanismos.",p:"desde 40 €"},
+ {c:"Electricidad",n:"Saltan los plomos",d:"Buscamos el fallo y revisamos el cuadro.",p:"desde 55 €"},
+ {c:"Electricidad",n:"Cuadro eléctrico",d:"Renovación del cuadro con diferenciales nuevos.",p:"desde 220 €"},
+ {c:"Electricidad",n:"Boletín eléctrico",d:"Certificado para dar de alta o subir potencia.",p:"desde 120 €"}
+];
+let cat="Todo";
+const cats=["Todo","Fontanería","Electricidad"];
+const drawTabs=()=>{$('tabs').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('')};
+const drawSvc=()=>{$('svc').innerHTML=S.filter(s=>cat==="Todo"||s.c===cat).map(s=>`<article class="sv"><div class="row"><h3 style="margin:0">${esc(s.n)}</h3><span class="pr">${esc(s.p)}</span></div><p>${esc(s.d)}</p></article>`).join('')};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;drawTabs();drawSvc()});
+drawTabs();drawSvc();
+
+const P=[["Fuga de agua",55,120,"Fontanería"],["Atasco",60,110,"Fontanería"],["Sin agua caliente",70,160,"Termo o calentador"],["Saltan los plomos",55,130,"Electricidad"],["Enchufe o luz",40,90,"Electricidad"],["Otra cosa",45,150,"Otro"]];
+const W=[["Esta semana",1,"Normal"],["Hoy",1.2,"Hoy"],["Urgente ya",1.6,"Urgente (ya)"]];
+let pi=-1,wi=0;
+const drawW=()=>{
+ $('prob').innerHTML=P.map((p,i)=>`<button type="button" aria-pressed="${i===pi}" data-i="${i}">${p[0]}</button>`).join('');
+ $('when').innerHTML=W.map((w,i)=>`<button type="button" aria-pressed="${i===wi}" data-i="${i}">${w[0]}</button>`).join('');
+ if(pi<0){$('est').textContent='Elige un problema';return}
+ const p=P[pi],m=W[wi][1],r=x=>Math.round(x*m/5)*5;
+ $('est').textContent=`${r(p[1])} – ${r(p[2])} €`;
+ $('estnote').textContent=(wi===2?'Incluye recargo de urgencia. ':'')+'Incluye desplazamiento y la primera hora de trabajo. Las piezas van aparte.';
+};
+$('prob').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pi=+b.dataset.i;drawW()});
+$('when').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wi=+b.dataset.i;drawW()});
+$('go').addEventListener('click',()=>{if(pi<0)return;$('tipo').value=P[pi][3];$('urg').value=W[wi][2];if(!$('desc').value)$('desc').value=P[pi][0]+': '});
+drawW();
+
+const Z=["Monteolivete","Russafa","En Corts","Na Rovella","La Punta","Ciudad de las Artes","Penya-roja","L'Àngel Custodi","Camins al Grau"];
+const CP=["46004","46005","46006","46013","46023"];
+$('chips').innerHTML=Z.map(z=>`<span>${esc(z)}</span>`).join('');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const check=()=>{const v=norm($('zin').value);if(!v){$('zres').textContent='';return}
+ const ok=CP.includes(v)||Z.some(z=>norm(z).includes(v)||v.includes(norm(z)));
+ $('zres').textContent=ok?'✓ Sí, llegamos a tu zona en menos de una hora.':'Llámanos: también vamos a otros barrios de Valencia, con un pequeño suplemento.'};
+$('zbtn').addEventListener('click',check);$('zin').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+
+const H=[["Lunes","8:00 – 19:00"],["Martes","8:00 – 19:00"],["Miércoles","8:00 – 19:00"],["Jueves","8:00 – 19:00"],["Viernes","8:00 – 19:00"],["Sábado","9:00 – 14:00"],["Domingo","Solo urgencias"]];
+const di=(new Date().getDay()+6)%7;
+$('hours').querySelector('tbody').innerHTML=H.map((h,i)=>`<tr class="${i===di?'today':''}"><td>${h[0]}${i===di?' (hoy)':''}</td><td>${h[1]}</td></tr>`).join('');
+
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ $('ok').textContent=`En la web real, esto abriría WhatsApp con el mensaje ya escrito: «${$('tipo').value} · ${$('urg').value} · ${$('desc').value.trim()} · ${$('nombre').value.trim()}». Llave Fija es un negocio de ejemplo, así que no se envía nada.`;
+ $('ok').style.display='block'});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

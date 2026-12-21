@@ -8,7 +8,7 @@
 <meta property="og:title" content="Webs de Barrio · Webs para negocios de Valencia">
 <meta property="og:description" content="Webs sencillas y bonitas para tiendas y negocios de barrio. No pagas hasta que te guste.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231240e0'/%3E%3Cpath d='M8 15l8-7 8 7v9H8z' fill='white'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Web de portafolio de un diseñador de páginas web para tiendas locales y negocios que empiezan. Presenta el servicio, tres demos de ejemplo (panadería, peluquería y restaurante), paquetes con precios, el proceso de trabajo, preguntas frecuentes y un formulario para pedir presupuesto. Estilo limpio en azul cobalto, blanco y negro con maquetas de navegador y móvil.">
+<meta name="claude:search" content="Web de portafolio de un diseñador de páginas web para tiendas locales y negocios que empiezan. Presenta el servicio, cuatro demos de ejemplo (panadería, peluquería, restaurante y fontanería), paquetes con precios, el proceso de trabajo, preguntas frecuentes y un formulario para pedir presupuesto. Estilo limpio en azul cobalto, blanco y negro con maquetas de navegador y móvil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -75,9 +75,9 @@ nav a.cta{background:var(--co);color:#fff;font-weight:700}
 .phone .m .row{grid-template-columns:1fr 1fr}
 
 /* demos */
-.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}@media(min-width:1100px){.demos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .demo{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
-.demo .shot{aspect-ratio:16/10;display:flex;flex-direction:column}
+.demo .shot{height:190px;flex:none;display:flex;flex-direction:column}
 .demo .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
 .demo .kind{font:600 14px "Space Grotesk",sans-serif;color:var(--co)}
 .demo h3{margin:0}
@@ -184,7 +184,7 @@ footer p{margin:0}
 <section class="band" id="trabajos">
   <div class="wrap">
     <h2>Ejemplos de trabajo</h2>
-    <p class="lead">Tres webs de demostración para negocios ficticios, una por sector. Ábrelas en el móvil: así las verán tus clientes.</p>
+    <p class="lead">Cuatro webs de demostración para negocios ficticios, una por sector. Ábrelas en el móvil: así las verán tus clientes.</p>
     <div class="demos" id="demos"></div>
   </div>
 </section>
@@ -260,7 +260,8 @@ const mini=(c)=>`<div class="h" style="background:${c.a}"><div><div class="t" st
 const PAL={
  pan:{a:"#f2b705",ink:"#2b1a10",acc:"#e63b2e",pic:"#b0601c",b:"#fdf3d6",c:"#ffc3b8"},
  pel:{a:"#5b1a2b",ink:"#f7d6cf",acc:"#2f5bff",pic:"#ff9f8e",b:"#fdf1ee",c:"#f7d6cf"},
- res:{a:"#0f3d5c",ink:"#ffffff",acc:"#e8553a",pic:"#dfe8ee",b:"#e6f1f7",c:"#ffd84a"}
+ res:{a:"#0f3d5c",ink:"#ffffff",acc:"#e8553a",pic:"#dfe8ee",b:"#e6f1f7",c:"#ffd84a"},
+ of:{a:"#14263a",ink:"#ffffff",acc:"#ffc629",pic:"#e5484d",b:"#f1f4f7",c:"#ffc629"}
 };
 $('mb').innerHTML=mini(PAL.pel);
 $('mp').innerHTML=mini(PAL.pan);
@@ -268,7 +269,8 @@ $('mp').innerHTML=mini(PAL.pan);
 const DEMOS=[
  {k:"Panadería",n:"La Espiga",p:PAL.pan,u:"demos/panaderia/",d:"Una panadería de barrio que quiere vender más por encargo.",f:["Carta de productos con filtros","Horario con «abierto ahora»","Formulario de encargos"]},
  {k:"Peluquería",n:"Estudio Tijera",p:PAL.pel,u:"demos/peluqueria/",d:"Un salón que quiere dejar de coger el teléfono para dar citas.",f:["Reserva online con huecos libres","Elegir servicio y profesional","Tarifas y equipo"]},
- {k:"Restaurante",n:"Taberna Marea",p:PAL.res,u:"demos/restaurante/",d:"Un restaurante que quiere mostrar su carta y llenar mesas.",f:["Carta con alérgenos y filtros","Menú del día","Reserva de mesa"]}
+ {k:"Restaurante",n:"Taberna Marea",p:PAL.res,u:"demos/restaurante/",d:"Un restaurante que quiere mostrar su carta y llenar mesas.",f:["Carta con alérgenos y filtros","Menú del día","Reserva de mesa"]},
+ {k:"Fontanería y electricidad",n:"Llave Fija",p:PAL.of,u:"demos/oficios/",d:"Un fontanero y electricista que quiere más avisos y menos llamadas para pedir precio.",f:["Botones fijos de llamar y WhatsApp","Calculadora de precio orientativo","Zona de trabajo y presupuesto con foto"]}
 ];
 $('demos').innerHTML=DEMOS.map(x=>`<article class="demo"><div class="shot m">${mini(x.p)}</div><div class="body"><span class="kind">${esc(x.k)}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><ul>${x.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><a class="btn" href="${x.u}">Ver la demo</a></div></article>`).join('');
 
