@@ -258,9 +258,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 // mini-maquetas
 const mini=(c)=>`<div class="h" style="background:${c.a}"><div><div class="t" style="background:${c.ink}"></div><div class="t s" style="background:${c.ink}"></div><div class="pill" style="background:${c.acc}"></div></div><div class="pic" style="background:${c.pic}"></div></div><div class="row"><div style="background:${c.b}"></div><div style="background:${c.c}"></div><div style="background:${c.b}"></div></div>`;
 const PAL={
- pan:{a:"#f2b705",ink:"#2b1a10",acc:"#e63b2e",pic:"#b0601c",b:"#fdf3d6",c:"#ffc3b8"},
- pel:{a:"#5b1a2b",ink:"#f7d6cf",acc:"#2f5bff",pic:"#ff9f8e",b:"#fdf1ee",c:"#f7d6cf"},
- res:{a:"#0f3d5c",ink:"#ffffff",acc:"#e8553a",pic:"#dfe8ee",b:"#e6f1f7",c:"#ffd84a"},
+ pan:{a:"#faf6ee",ink:"#2b1a10",acc:"#a8741c",pic:"#2b1a10",b:"#f2ebdd",c:"#e6d6b8"},
+ pel:{a:"#faf7f5",ink:"#241a1c",acc:"#5e2232",pic:"#2a1d20",b:"#f1ebe7",c:"#e3d3d6"},
+ res:{a:"#f7f6f2",ink:"#10283a",acc:"#a8432c",pic:"#10283a",b:"#eeede7",c:"#d9dee3"},
  of:{a:"#15191e",ink:"#f7f6f3",acc:"#b8642a",pic:"#2a3036",b:"#f7f6f3",c:"#ecd9cb"}
 };
 $('mb').innerHTML=mini(PAL.pel);
