@@ -6,7 +6,7 @@
 <title>Webs de Barrio</title>
 <meta name="description" content="Diseño de páginas web para tiendas y negocios locales en Monteolivete y València. Pensadas para el móvil, con reservas, carta o encargos. Precio cerrado y no pagas hasta que te guste.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231240e0'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23ffd02e'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Web de portafolio de Webs de Barrio, diseño de páginas web para tiendas locales y negocios que empiezan en Valencia. En la portada eliges tu tipo de negocio y cambian el color y la web de ejemplo. Enseña cuatro demos (panadería, peluquería, restaurante, oficios), precios, extras, proceso de catorce días, preguntas y contacto por WhatsApp. Azul cobalto y amarillo.">
+<meta name="claude:search" content="Web de portafolio de Webs de Barrio, diseño de páginas web para tiendas locales y negocios que empiezan en Valencia. La portada pregunta si buscas una web para tu tienda y contestas eligiendo panadería, peluquería, restaurante u oficio, con fotos recortadas en grande; eso te lleva a una web de ejemplo de tu sector. Enseña cuatro demos (panadería, peluquería, restaurante, oficios), precios, extras, proceso de catorce días, preguntas y contacto por WhatsApp. Azul cobalto y amarillo.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Webs de Barrio">
 <meta property="og:description" content="Webs para tiendas y negocios de València. No pagas hasta que te guste.">
@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{margin:0;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
@@ -24,7 +24,6 @@ ul,ol{list-style:none}fieldset{border:0;min-width:0}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
 a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
-[id]{scroll-margin-top:84px}
 :focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 label{display:grid;gap:6px;min-width:0;font-weight:600;font-size:15px}
@@ -53,6 +52,7 @@ header nav a,.logo,.sm-btn{white-space:nowrap}
 .sm-links{display:flex;flex-direction:column;padding:4px 0;overflow:auto}
 .sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
 .sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
+body{overflow-x:clip}
 :root{color-scheme:light;--az:#1240e0;--azo:#0b2ca3;--azc:#e8edff;--am:#ffd02e;--tinta:#0d1433;--mut:#4d5677;--foco:#1240e0;--borde:#0d143324;--rc:8px;--smp:#ffd02e;--smi:#0d1433;--smc:#1240e0}
 body{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:18px;color:var(--tinta);background:#fff}
 h1,h2,h3{font-weight:800;line-height:.98;letter-spacing:-.045em}h2{font-size:clamp(40px,6vw,88px)}h3{letter-spacing:-.03em}
@@ -60,9 +60,21 @@ h1,h2,h3{font-weight:800;line-height:.98;letter-spacing:-.045em}h2{font-size:cla
 header{background:#fff;position:sticky;top:0;z-index:20}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:78px}
 .logo{font-weight:900;font-size:25px;letter-spacing:-.05em;text-decoration:none;color:var(--az)}
 nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{color:var(--az)}nav .cta{min-height:48px;padding:0 20px}
+.ini{background:#fff;display:flex;flex-direction:column;min-height:calc(100svh - 78px);overflow:clip}
+.ini .w{margin-block:auto;padding-top:clamp(20px,3.4vh,44px)}
+.ini h1{font-size:min(8.2vw,111px);line-height:.95;letter-spacing:-.055em;color:var(--az)}
+.ini .p{display:flex;justify-content:space-between;align-items:baseline;gap:8px 40px;margin-top:clamp(12px,2vh,22px)}
+.ini .q{font-weight:700;font-size:clamp(23px,2.6vw,38px);line-height:1.12;letter-spacing:-.03em}.ini .h{font-size:18px;color:var(--mut)}.ini .h a{color:var(--az);font-weight:700}
+.quien{display:grid;grid-template-columns:repeat(4,1fr);flex:1 1 330px;min-height:330px;max-height:calc(24.5vw + 66px);margin-top:clamp(52px,8vh,96px)}
+.quien a{position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--c)}
+.quien span{position:relative;flex:1;min-height:0}
+.quien a:nth-child(2){z-index:1}.quien img{position:absolute;left:var(--x,50%);bottom:0;height:var(--a,118%);width:var(--an,120%);max-width:none;object-fit:contain;object-position:50% 100%;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.quien .pl img{height:100%;width:min(100%,600px);bottom:0;object-position:50% 58%;filter:drop-shadow(0 22px 20px #0d143340)}
+.quien b{position:relative;background:#ffffffa6;padding:17px clamp(12px,1.6vw,26px) 19px;font-size:clamp(18px,1.75vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.1;transition:background .2s,color .2s}
+.quien a:hover b,.quien a:focus-visible b{background:var(--az);color:#fff}.quien a:hover img{transform:translateX(-50%) scale(1.045)}.quien a:focus-visible{outline-offset:-4px}
 .hero{background:var(--fondo,#ffd02e);transition:background .45s;overflow:clip}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center;padding-block:clamp(30px,5vw,72px);min-height:min(760px,calc(100svh - 78px))}
-.hero h1{font-size:clamp(46px,5.9vw,92px);line-height:.94}.hero h1 span{display:block}
+.hero h2{font-size:clamp(46px,5.9vw,92px);line-height:.94}.hero h2 span{display:block}
 .sel{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(20px,2.6vw,34px) 0 22px}.sel button{min-height:52px;padding:0 20px;border:0;border-radius:99px;background:#ffffffb8;font-weight:700}.sel button:hover{background:#fff}.sel [aria-pressed=true]{background:var(--tinta);color:#fff}
 .hero p{font-size:clamp(18px,1.5vw,21px);line-height:1.45;max-width:40ch;min-height:4.4em}.bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .esc{position:relative;padding:0 0 9% 0;margin-right:calc(-1*clamp(0px,4vw,70px))}
@@ -86,14 +98,17 @@ nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-wei
 .dir a{display:block;font-weight:800;font-size:clamp(23px,2.4vw,34px);letter-spacing:-.035em;padding:14px 0;border-top:2px solid var(--tinta);text-decoration:none;overflow-wrap:anywhere}.dir a:hover{color:var(--az)}.dir{margin-top:30px;border-bottom:2px solid var(--tinta)}.dir small{display:block;font-weight:500;font-size:16px;letter-spacing:0}
 footer{padding:28px 0;font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 @media(max-width:960px){.hero .w,.fila2 .w,.fila2:nth-child(even) .w,.ext,.faq .w,.con .w{grid-template-columns:minmax(0,1fr)}.hero .w{min-height:0}.hero p{min-height:0}.fila2:nth-child(even) .nave{order:0}.pks{grid-template-columns:minmax(0,1fr);gap:10px}.pk.r{order:-1}.prom ul,.pro ol{grid-template-columns:1fr 1fr}.esc{margin:0 0 0 5%}.pro li{min-height:210px}.fila2 .nave{grid-row:1}}
-@media(max-width:560px){.pro ol{grid-template-columns:1fr}.pro li{min-height:0}.pro h3{padding-top:10px}.logo{font-size:20px}nav .cta{padding:0 13px;font-size:16px}nav{gap:8px}.sel button{padding:0 16px}.hero h1{font-size:clamp(36px,12.4vw,72px)}}
+@media(max-width:900px){.ini h1{font-size:clamp(50px,17.4vw,118px);line-height:.88}.ini .p{display:block}.ini .h{margin-top:8px}.quien{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;row-gap:34px;max-height:calc(96vw + 160px);min-height:440px;margin-top:54px}.quien b{padding:12px 14px 14px;font-size:18px}.quien a{min-height:196px}}
+@media(max-width:560px){.pro ol{grid-template-columns:1fr}.pro li{min-height:0}.pro h3{padding-top:10px}.logo{font-size:20px}nav .cta{padding:0 13px;font-size:16px}nav{gap:8px}.sel button{padding:0 16px}.hero h2{font-size:clamp(36px,12.4vw,72px)}}
 </style>
 </head>
 <body>
 <header><div class="w"><a class="logo" href="#inicio">Webs de Barrio</a><nav aria-label="Principal"><a href="#trabajos">Ejemplos</a><a href="#precios">Precios</a><a href="#proceso">Cómo trabajo</a><a href="#preguntas">Preguntas</a><a class="b cta" href="#contacto" data-t="Pedir presupuesto">Presupuesto</a></nav></div></header>
-<section class="hero" id="inicio"><div class="w"><div><h1><span>Una web para</span><span id="para" aria-live="polite">tu panadería</span></h1><div class="sel" id="sel" role="group" aria-label="Elige tu tipo de negocio"></div><p id="que"></p><div class="bs"><a class="b" href="#contacto" id="pedir">Pedir presupuesto</a><a class="b c" id="ver" href="demos/panaderia/">Abrir este ejemplo</a></div></div>
-  <div class="esc" id="esc"><div class="nave"><i id="url">laespiga.example</i><img id="cd" src="img/capturas/panaderia.webp" width="1200" height="750" alt="Web de ejemplo de una panadería" fetchpriority="high"></div><div class="movil"><img id="cm" src="img/capturas/panaderia-movil.webp" width="520" height="1067" alt=""></div></div></div></section>
+<section class="ini" id="inicio"><div class="w"><h1>Una web para tu negocio</h1><div class="p"><p class="q">¿Estás buscando una web para tu tienda?</p><p class="h">Elige la tuya y mira un ejemplo. ¿No&nbsp;está? <a href="#contacto">Cuéntamelo</a></p></div></div>
+  <div class="quien" id="quien"><a href="#ejemplo" data-i="0" style="--c:#ffd02e"><span class="pl"><img src="img/q-pan.webp" width="899" height="681" alt="" fetchpriority="high"></span><b>Tengo una panadería</b></a><a href="#ejemplo" data-i="1" style="--c:#ffb7c9"><span><img src="img/q-pelo.webp" width="686" height="642" alt=""></span><b>Tengo una peluquería</b></a><a href="#ejemplo" data-i="2" style="--c:#a4e3df"><span class="pl"><img src="img/q-plato.webp" width="946" height="536" alt=""></span><b>Tengo un restaurante</b></a><a href="#ejemplo" data-i="3" style="--c:#ff9a45"><span style="--a:114%;--an:108%;--x:46%"><img src="img/q-oficio.webp" width="900" height="881" alt=""></span><b>Tengo un taller u oficio</b></a></div></section>
 <section class="prom"><div class="w"><ul><li>Lista en unas dos semanas</li><li>Precio cerrado desde el primer día</li><li>No pagas hasta que te guste</li><li>Pensada primero para el móvil</li></ul></div></section>
+<section class="hero" id="ejemplo"><div class="w"><div><h2><span>Una web para</span><span id="para" aria-live="polite">tu panadería</span></h2><div class="sel" id="sel" role="group" aria-label="Elige tu tipo de negocio"></div><p id="que"></p><div class="bs"><a class="b" href="#contacto" id="pedir">Pedir presupuesto</a><a class="b c" id="ver" href="demos/panaderia/">Abrir este ejemplo</a></div></div>
+  <div class="esc" id="esc"><div class="nave"><i id="url">laespiga.example</i><img id="cd" src="img/capturas/panaderia.webp" width="1200" height="750" alt="Web de ejemplo de una panadería" fetchpriority="high"></div><div class="movil"><img id="cm" src="img/capturas/panaderia-movil.webp" width="520" height="1067" alt=""></div></div></div></section>
 <section class="tr" id="trabajos"><div class="w"><h2>Ninguna se parece a otra</h2><p>Son ejemplos para negocios inventados, y funcionan de verdad: prueba a pedir cita, encargar pan o calcular una avería.</p></div><div id="demos"></div></section>
 <section class="pre" id="precios"><div class="w"><h2>Precios claros</h2><p>Un pago único, y solo cuando la web está publicada y te gusta. El mantenimiento es opcional.</p><div class="pks" id="packs"></div>
   <div class="ext"><div><h3>Aparte, si lo necesitas</h3><ul id="extra" style="margin-top:14px"></ul></div><div class="auto"><h3>Recordatorios de cita automáticos</h3><p>Para peluquerías, clínicas, talleres y cualquier negocio con agenda. La tarde antes, cada cliente recibe un mensaje y confirma, cambia o cancela con un toque. Si alguien cancela, su hora se ofrece sola a la lista de espera.</p><div class="bs"><a class="b" href="demos/recordatorios/">Probar la demo</a><b>Precio según tu negocio</b></div></div></div>
@@ -127,7 +142,7 @@ const D=[{k:"panaderia",b:"Panadería",p:"tu panadería",n:"La Espiga",u:"laespi
 {k:"oficios",b:"Taller u oficio",p:"tu oficio",n:"Llave Fija",u:"llavefija.example",f:"#ff9a45",c:"#ffdcbd",t:"Servicios (taller, academia, clínica)",q:"Que te encuentren, vean cuánto cuesta y te llamen con un toque.",d:"Fontanería y electricidad, con menos llamadas solo para pedir precio.",l:["Calculadora de precio orientativo","Llamar y WhatsApp siempre a mano","Presupuesto con foto de la avería"]}];
 let i0=0;const pinta=()=>$('sel').innerHTML=D.map((x,i)=>`<button type="button" aria-pressed="${i===i0}" data-i="${i}">${x.b}</button>`).join('');
 const elige=(i,an)=>{i0=i;const x=D[i];pinta();document.querySelector('.hero').style.setProperty('--fondo',x.f);$('para').textContent=x.p;$('que').textContent=x.q;$('ver').href=`demos/${x.k}/`;$('url').textContent=x.u;$('cd').src=`img/capturas/${x.k}.webp`;$('cd').alt=`Web de ejemplo: ${x.n}`;$('cm').src=`img/capturas/${x.k}-movil.webp`;if(an){$('esc').classList.remove('cambia');void $('esc').offsetWidth;$('esc').classList.add('cambia');$('sel').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
-elige(0);$('sel').onclick=e=>{const b=e.target.closest('button');if(b)elige(+b.dataset.i,1)};$('pedir').onclick=()=>{$('tipo').value=D[i0].t};
+elige(0);$('sel').onclick=e=>{const b=e.target.closest('button');if(b)elige(+b.dataset.i,1)};$('quien').onclick=e=>{const a=e.target.closest('a');if(a){elige(+a.dataset.i);$('tipo').value=D[i0].t}};$('pedir').onclick=()=>{$('tipo').value=D[i0].t};
 addEventListener('load',()=>D.slice(1).forEach(x=>{for(const s of['','-movil'])new Image().src=`img/capturas/${x.k}${s}.webp`}));
 $('demos').innerHTML=D.map(x=>`<article class="fila2" style="background:${x.c}"><div class="w"><div><h3>${x.n}</h3><p>${x.d}</p><ul>${x.l.map(f=>`<li>${f}</li>`).join('')}</ul><a class="b" href="demos/${x.k}/">Abrir ${x.n}</a></div><a class="nave" href="demos/${x.k}/" tabindex="-1" aria-hidden="true"><i>${x.u}</i><img src="img/capturas/${x.k}.webp" width="1200" height="750" alt="" loading="lazy"></a></div></article>`).join('');
 const PK=[["Esencial",390,"Para estar en internet con buena imagen.",["Web de una página, adaptada al móvil","Hasta 5 secciones: inicio, servicios, horario, ubicación y contacto","Botones de llamar y WhatsApp","Ficha de Google Maps revisada","Publicación con tu dominio"]],["Con reservas o pedidos",590,"Para que te reserven o pidan sin llamar.",["Todo lo de Esencial","Reservas de cita o mesa conectadas a tu agenda","O encargos que te llegan por correo o WhatsApp","Carta o catálogo con precios","Una ronda extra de cambios"]],["Completa",890,"Para negocios con más contenido.",["Todo lo anterior","Varias páginas: servicios, equipo, galería, blog","Versión en otro idioma","Textos redactados por mí","Una hora de formación para que la actualices tú"]]];
