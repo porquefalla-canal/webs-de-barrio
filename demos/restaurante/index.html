@@ -4,350 +4,178 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taberna Marea</title>
-<meta name="claude:search" content="Web de ejemplo para un restaurante marinero ficticio, pensada como demo de portafolio para negocios locales. Incluye carta por secciones con precios, filtros de vegetariano y sin gluten, avisos de alérgenos, menú del día, reserva de mesa, horario y contacto. Estilo sobrio en azul marino, blanco roto y terracota.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="Cocina marinera en València. Pescado de la lonja, arroces y brasa.">
+<meta name="claude:search" content="Web de ejemplo para un restaurante marinero ficticio, pensada como demo de portafolio para bares y restaurantes. Portada turquesa con platos recortados en grande, menú del día, carta por secciones con filtros de alérgenos y fotos, reserva de mesa que muestra a qué hora hay más sitio, horario y ubicación. Colores turquesa y coral.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Taberna Marea">
+<meta property="og:description" content="Restaurante con carta y reservas. Web de ejemplo hecha por Webs de Barrio.">
+<meta property="og:image" content="https://porquefalla-canal.github.io/webs-de-barrio/demos/restaurante/img/og.jpg">
+<meta property="og:url" content="https://porquefalla-canal.github.io/webs-de-barrio/demos/restaurante/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;
---bg:light-dark(#f7f6f2,#0c1720);--ink:light-dark(#10283a,#e9eef2);--card:light-dark(#fff,#13212c);
---sea:#10283a;--coral:light-dark(#a8432c,#f0896d);--foam:light-dark(#eeede7,#13212c);--line:light-dark(#10283a1c,#e9eef222);--mut:light-dark(#566673,#a7b4bf)}
-:root[data-theme=light]{color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
-h1{font-size:clamp(38px,5.4vw,60px);letter-spacing:-.01em}
-h2{font-size:clamp(32px,4vw,48px)}
-h3{font-size:22px}
-p{margin:0 0 1em;max-width:62ch}
-a{color:inherit}
-svg{max-width:100%;display:block}
-.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:3px;font:500 16px "Work Sans",sans-serif;text-decoration:none;border:1px solid currentColor;background:transparent;color:var(--ink);cursor:pointer}
-.btn.solid{background:var(--sea);border-color:var(--sea);color:#fff}
-
-.kicker{display:block;font:500 12px "Work Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);margin-bottom:16px}
-.info{background:var(--card);border:1px solid var(--line);border-radius:4px}
-.info .top{padding:18px 22px;border-bottom:1px solid var(--line);font:22px "Young Serif",serif}
-.info dl{margin:0}.info dl div{display:flex;justify-content:space-between;gap:16px;padding:15px 22px;border-bottom:1px solid var(--line)}
-.info dt{color:var(--mut)}.info dd{margin:0;font-weight:500;text-align:right}
-.info .act{padding:18px 22px}.info .act .btn{width:100%}
-:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
-
-header{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.logo{font:26px "Young Serif",serif;text-decoration:none;display:flex;align-items:center;gap:10px}
-nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;align-items:center}
-nav a{text-decoration:none;font-weight:500;padding:10px 12px;color:var(--mut)}
-nav a:hover{color:var(--ink)}
-nav a.cta{background:var(--sea);color:#fff;border-radius:3px;padding:10px 18px;margin-left:8px}
-@media(max-width:700px){nav a:not(.cta){display:none}header .wrap{flex-wrap:nowrap;gap:10px}.logo{font-size:19px;white-space:nowrap}nav a.cta{padding:10px 12px;font-size:15px;white-space:nowrap}}
-
-.hero{}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{font-size:18px;color:var(--mut)}
-.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-
-/* menú del día */
-.mdd{background:#10283a;color:#e9eef2}
-.mdd .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:start}
-@media(max-width:820px){.mdd .wrap{grid-template-columns:minmax(0,1fr)}}
-.mdd .price{font:clamp(44px,6vw,68px)/1 "Young Serif",serif;margin:8px 0;color:#f0c9a8}
-.mdd p{color:#c3ced7}
-.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
-.course{border-top:1px solid #ffffff33;padding:14px 0 0}
-.course b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f0c9a8;margin-bottom:8px;font-weight:500}
-.course ul{margin:0;padding:0;list-style:none}
-.course li{padding:4px 0}
-
-/* carta */
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:8px 0 14px}
-.tabs button,.chk{flex:none;min-height:42px;padding:0 16px;border-radius:3px;border:1px solid var(--line);background:transparent;color:var(--mut);font:500 15px "Work Sans",sans-serif;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
-.chk{display:inline-flex;align-items:center;gap:8px;border-color:var(--line)}
-.chk input{width:20px;height:20px;accent-color:var(--coral);margin:0}
-.dishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 clamp(24px,4vw,56px)}
-.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.dish h3{font-size:21px;margin:0}
-.dish .pr{font:20px "Young Serif",serif;white-space:nowrap}
-.dish p{grid-column:1/-1;margin:0;font-size:15px;color:var(--mut)}
-.tags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.tag{font-size:12px;padding:1px 8px;border-radius:2px;border:1px solid var(--line);color:var(--mut)}
-.tag.v{border-color:light-dark(#2f7a4a55,#9be0b055);color:light-dark(#2f6b45,#9be0b0)}
-.empty{padding:24px 0;opacity:.75}
-.note{font-size:13px;opacity:.7;margin-top:18px}
-
-/* reserva */
-.res{background:var(--foam);border-block:1px solid var(--line)}
-.res .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
-@media(max-width:820px){.res .wrap{grid-template-columns:minmax(0,1fr)}}
-form{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
-label{font-weight:600;font-size:15px;display:grid;gap:6px}
-input,select,textarea{font:16px "Work Sans",sans-serif;padding:12px 14px;border-radius:3px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
-textarea{min-height:80px;resize:vertical}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:520px){.three,.two{grid-template-columns:minmax(0,1fr)}}
-form .btn{width:100%}
-#ok{display:none;background:var(--foam);border-left:3px solid var(--coral);padding:14px 16px;border-radius:3px}
-.turnos{display:grid;gap:12px;margin-top:20px}
-.turno{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
-.bar{height:10px;border-radius:2px;background:var(--line);position:relative}
-.bar i{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--coral)}
-.axis{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;font-size:13px;opacity:.7}
-.axis div{display:flex;justify-content:space-between}
-
-.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,5vw,64px)}
-table{width:100%;border-collapse:collapse;font-size:17px}
-td{padding:11px 0;border-bottom:1px solid var(--line)}
-td:last-child{text-align:right;font-weight:700}
-tr.today td{color:var(--coral);font-weight:600}
-
-footer{border-top:1px solid var(--line);color:var(--mut)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
-footer p{margin:0}
-
-.phband{position:relative;margin:0;height:clamp(230px,40vw,520px);overflow:hidden;background:#e9e4dc}
-.phband img{width:100%;height:100%;object-fit:cover;display:block}
-.phband figcaption,.heroph figcaption{position:absolute;right:12px;bottom:12px;background:#fffffff2;color:#1a1a1a;font:500 12.5px/1.3 system-ui,sans-serif;padding:6px 10px;border-radius:6px;max-width:calc(100% - 24px)}
-.phband+.band,.phband+section{padding-top:clamp(28px,4vw,56px)}
-.heroph{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 22px 44px -24px #0007}
-.heroph img{width:100%;height:100%;object-fit:cover;display:block}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0;min-width:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
+[id]{scroll-margin-top:84px}
+:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:grid;gap:6px;min-width:0;font-weight:600;font-size:15px}
+input,select,textarea{width:100%;min-width:0;min-height:52px;padding:10px 14px;background:#fff;border:1.5px solid var(--borde,#0003);border-radius:var(--rc,8px);font-weight:400;font-size:17px}
+textarea{min-height:96px;resize:vertical}
+.fila{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+form{display:grid;gap:14px}
+.ok{display:none;padding:14px 16px;border-radius:var(--rc,8px);background:var(--okbg,#e6f6ea);color:#103d1f;font-size:16px}
+.b{text-align:center;line-height:1.2}
+table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px solid var(--borde,#0002);vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pitch{font-size:14px;line-height:1.4}.pitch .w{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;padding-block:9px}
+.fej{position:absolute;right:10px;bottom:10px;background:#fff;color:#1a1a1a;font:500 12.5px/1.3 system-ui,sans-serif;padding:5px 9px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* menú lateral */
+.sm-btn{display:none;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:var(--rc,8px);background:var(--smb,#0001);color:inherit;font-weight:600;font-size:16px}
+.sm-btn svg{width:20px;height:20px}
+header nav a,.logo,.sm-btn{white-space:nowrap}
+@media(max-width:480px){.sm-btn{padding:0 13px;font-size:0;gap:0}.sm-btn svg{width:24px;height:24px}}
+@media(max-width:860px){.sm-btn{display:inline-flex}header nav a:not(.cta){display:none!important}}
+@media(max-width:369px){header nav .cta{display:none!important}}
+.sm-veil{position:fixed;inset:0;background:#0006;opacity:0;pointer-events:none;transition:opacity .25s;z-index:1000}
+.sm-panel{position:fixed;inset:0 0 0 auto;width:min(84vw,350px);background:var(--smp,#fff);color:var(--smi,#141414);z-index:1001;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.sm-open .sm-veil{opacity:1;pointer-events:auto}.sm-open .sm-panel{transform:none;visibility:visible}
+.sm-head{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 14px 24px;font-weight:700;font-size:18px}
+.sm-x{width:46px;height:46px;border:0;border-radius:var(--rc,8px);background:#0001;font-size:26px;line-height:1}
+.sm-links{display:flex;flex-direction:column;padding:4px 0;overflow:auto}
+.sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
+.sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
+:root{color-scheme:light;--agua:#bfe9e6;--aguac:#e6f7f5;--mar:#006a73;--maro:#00474e;--coral:#ff6a4d;--tinta:#06323a;--mut:#3f6870;--foco:#d23c1f;--borde:#006a7333;--rc:12px;--smp:#bfe9e6;--smi:#06323a;--smc:#006a73}
+body{font-family:Epilogue,system-ui,sans-serif;color:var(--tinta);background:#fff}
+h1,h2,h3{font-weight:800;line-height:1;letter-spacing:-.045em}h2{font-size:clamp(36px,5.4vw,74px)}h3{letter-spacing:-.02em}
+.b{display:inline-grid;place-items:center;min-height:56px;padding:4px 28px 0;border:0;border-radius:99px;background:var(--mar);color:#fff;font-weight:700;text-decoration:none}.b:hover{background:var(--maro)}.b.c{background:#fff;color:var(--mar)}
+header{position:absolute;left:0;right:0;z-index:20}
+header .w{display:flex;justify-content:space-between;align-items:center;min-height:88px;gap:14px}
+.logo{font-weight:800;font-size:25px;letter-spacing:-.05em;text-decoration:none}
+nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}nav .cta{min-height:48px;padding:4px 22px 0}
+.hero{background:var(--agua);position:relative;overflow:hidden;overflow:clip;min-height:min(860px,100svh);display:grid;align-items:center;padding:110px 0 60px}
+.hero h1{font-size:clamp(50px,8.4vw,128px);line-height:.88;letter-spacing:-.06em;max-width:8.2ch}
+.hero .t{position:relative;z-index:2;width:min(760px,58%)}.hero p{font-size:clamp(18px,1.6vw,22px);max-width:34ch;margin:26px 0 28px}
+.bs{display:flex;flex-wrap:wrap;gap:12px}
+.pl{position:absolute;filter:drop-shadow(0 30px 30px #00474e55)}
+.pl.a{width:min(50vw,740px);right:-5vw;top:45%;translate:0 -54%}
+.pl.d{width:min(25vw,380px);right:min(26vw,400px);bottom:-6%}
+@media(prefers-reduced-motion:no-preference){.pl{animation:pos .9s cubic-bezier(.2,.8,.2,1) both}.pl.d{animation-delay:.12s}@keyframes pos{from{rotate:-26deg;opacity:0;scale:.86}}}
+.dia{background:var(--coral)}
+.dia .w{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,7vw,110px);padding-block:clamp(44px,6vw,84px);align-items:center}
+.dia h2{font-size:clamp(34px,4.2vw,58px)}.dia .pr{font-weight:800;font-size:clamp(76px,11vw,168px);line-height:.86;letter-spacing:-.075em;margin:14px 0 10px;white-space:nowrap}
+.dia .cs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px)}.dia h3{font-size:22px;padding-bottom:12px;border-bottom:3px solid var(--tinta);margin-bottom:8px}.dia li{padding:9px 0;font-weight:500;line-height:1.35}
+.carta{padding-block:clamp(60px,9vw,130px)}
+.cab{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:end}
+.fil{display:flex;flex-wrap:wrap;gap:8px 20px}.fil label{display:flex;align-items:center;gap:9px;min-height:44px;font-size:16px;font-weight:500}.fil input{width:22px;min-height:22px;height:22px;accent-color:var(--mar)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:30px 0 10px;scrollbar-width:none}.tabs button{flex:none;min-height:52px;padding:4px 24px 0;border:0;border-radius:99px;background:var(--aguac);font-weight:700}.tabs [aria-selected=true]{background:var(--mar);color:#fff}
+.pls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px)}
+.p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:22px 0;border-bottom:1px solid var(--borde);align-content:start}
+.p.f{grid-template-columns:clamp(104px,11vw,150px) 1fr auto}.p.f img{grid-row:1/4;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.p h3{font-size:22px;line-height:1.15}.p .pr{font-weight:800;font-size:22px;white-space:nowrap}.p p{color:var(--mut);grid-column:-3/-1}.p small{grid-column:-3/-1;font-size:14.5px;color:var(--mut)}.p small b{color:var(--mar)}
+.nota{color:var(--mut);font-size:15px;margin-top:24px}
+.mesa{position:relative;background:var(--aguac)}
+.mesa>img{width:100%;height:clamp(300px,46vw,640px);object-fit:cover}
+.mesa form{background:#fff;border-radius:24px;padding:clamp(22px,4vw,54px);margin-top:clamp(-220px,-15vw,-90px);position:relative;gap:22px}
+.mesa .g{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,70px)}.mesa .g>div{display:grid;gap:16px;align-content:start}
+.mesa legend{font-weight:600;font-size:15px;margin-bottom:8px}
+.hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}.hs button{border:0;border-radius:12px;background:var(--aguac);min-height:66px;padding:10px 8px 8px;font-weight:800;font-size:20px;line-height:1.1}.hs small{display:block;font-weight:500;font-size:14px;margin-top:4px;color:var(--mut)}.hs .lleno small{color:#b3301a}.hs [aria-pressed=true]{background:var(--mar);color:#fff}.hs [aria-pressed=true] small{color:#fff}
+.vis{background:var(--aguac);padding-block:clamp(56px,8vw,110px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:24px;font-size:clamp(34px,4.2vw,58px)}.dir{font-weight:700;font-size:clamp(24px,2.6vw,34px);line-height:1.2;letter-spacing:-.03em;margin-bottom:16px}.hoy td{font-weight:800;color:#b3301a}
+footer{background:var(--agua);padding:26px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+@media(max-width:860px){nav{gap:10px}.hero{min-height:0;padding:104px 0 0;display:flow-root}.hero .t{width:auto}.pl{position:relative;inset:auto!important;translate:none!important}.pl.a{width:112%;max-width:none;margin:10px 0 -16% 8%}.pl.d{display:none}
+.dia .w,.vis .w,.mesa .g{grid-template-columns:minmax(0,1fr)}.pls{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){.p.f{grid-template-columns:62px minmax(0,1fr) auto!important;gap:4px 10px!important}.p h3{font-size:19px}}
+@media(max-width:620px){.dia .cs{grid-template-columns:1fr;gap:26px}.p.f{grid-template-columns:84px minmax(0,1fr) auto;gap:4px 14px}nav .cta{padding:4px 16px 0}.logo{font-size:21px}}
 </style>
 </head>
 <body>
-<div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><span>Web de ejemplo hecha por Webs de Barrio</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">← Volver a Webs de Barrio</a></div>
-
-<header>
-  <div class="wrap">
-    <a class="logo" href="#inicio">
-      <svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10Q12-2 26 10Q12 22 2 10Z" fill="currentColor"/><path d="M26 10l7-7v14z" fill="currentColor"/><circle cx="8" cy="9" r="1.6" fill="var(--bg)"/></svg>
-      Taberna Marea
-    </a>
-    <nav aria-label="Principal">
-      <a href="#menu-del-dia">Menú del día</a>
-      <a href="#carta">Carta</a>
-      <a href="#visitanos">Horario</a>
-      <a class="cta" href="#reservar">Reservar mesa</a>
-    </nav>
-  </div>
-</header>
-<figure class="phband"><img src="img/cabecera.jpg" alt="Terraza de restaurante frente al mar" width="1600" height="1067" fetchpriority="high"></figure>
-
-<section class="band hero" id="inicio">
-  <div class="wrap">
-    <div>
-      <span class="kicker">Cocina marinera · Valencia</span>
-      <h1>Pescado de la lonja, brasa y vino blanco frío</h1>
-      <p>Cocina marinera sencilla, con producto del día y raciones para compartir. Terraza a la sombra y comedor para grupos.</p>
-      <div class="btns">
-        <a class="btn solid" href="#reservar">Reservar mesa</a>
-        <a class="btn" href="#carta">Ver la carta</a>
-      </div>
-    </div>
-    <aside class="info" aria-label="Hoy en Taberna Marea">
-      <div class="top">Hoy en Marea</div>
-      <dl>
-        <div><dt>Menú del día</dt><dd>16,50 € · mar a vie</dd></div>
-        <div><dt>Pescado del día</dt><dd>Según lonja</dd></div>
-        <div><dt>Horario de hoy</dt><dd id="hoyh">—</dd></div>
-        <div><dt>Terraza</dt><dd>Con toldo · 40 plazas</dd></div>
-      </dl>
-      <div class="act"><a class="btn solid" href="#reservar">Reservar mesa</a></div>
-    </aside>
-  </div>
-</section>
-
-<section class="band mdd" id="menu-del-dia">
-  <div class="wrap">
-    <div>
-      <h2>Menú del día</h2>
-      <p id="mdd-date">De martes a viernes, a mediodía</p>
-      <div class="price">16,50 €</div>
-      <p>Primero, segundo, postre o café, pan y bebida.</p>
-    </div>
-    <div class="courses" id="courses"></div>
-  </div>
-</section>
-
-<section class="band" id="carta">
-  <div class="wrap">
-    <h2>La carta</h2>
-    <p>El pescado cambia según lo que llega de la lonja. Pregunta por las piezas del día al peso.</p>
-    <div class="tabs" id="tabs" role="tablist" aria-label="Secciones de la carta"></div>
-    <div class="filters">
-      <label class="chk"><input type="checkbox" id="fveg"> Vegetariano</label>
-      <label class="chk"><input type="checkbox" id="fgf"> Sin gluten</label>
-      <label class="chk"><input type="checkbox" id="fmar"> Sin marisco</label>
-    </div>
-    <div class="dishes" id="dishes" role="tabpanel"></div>
-    <p class="note">Negocio, platos y precios de ejemplo para esta demo. Si tienes alguna alergia, avísanos al pedir.</p>
-  </div>
-</section>
-
-<section class="band res" id="reservar">
-  <div class="wrap">
-    <div>
-      <h2>Reserva tu mesa</h2>
-      <p>Te confirmamos por WhatsApp en menos de una hora. Para grupos de más de 10, llámanos: preparamos un menú cerrado.</p>
-      <h3 style="margin-top:28px">Cuándo hay más sitio</h3>
-      <p style="font-size:15px">Ocupación habitual del comedor un sábado.</p>
-      <div class="turnos" id="turnos"></div>
-      <div class="axis"><span></span><div><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span></div></div>
-      <p style="font-size:14px;margin:12px 0 0">Más intenso = más lleno. A las 14:30 y a las 20:30 suele haber mesa.</p>
-    </div>
-    <form id="f">
-      <div class="three">
-        <label>Personas<select id="pax"></select></label>
-        <label>Día<input id="dia" type="date" required></label>
-        <label>Hora<select id="hora"></select></label>
-      </div>
-      <label>Zona<select id="zona"><option>Sin preferencia</option><option>Terraza</option><option>Comedor</option><option>Barra</option></select></label>
-      <div class="two">
-        <label>Nombre<input id="nombre" required autocomplete="name"></label>
-        <label>Teléfono<input id="telefono" type="tel" required autocomplete="tel"></label>
-      </div>
-      <label>Comentarios<textarea id="coment" placeholder="Trona, celebración, alergias…"></textarea></label>
-      <button class="btn solid" type="submit">Pedir reserva</button>
-      <div id="ok" role="status"></div>
-    </form>
-  </div>
-</section>
-
-<section class="band visit" id="visitanos">
-  <div class="wrap">
-    <div>
-      <h2>Horario</h2>
-      <table id="hours"><tbody></tbody></table>
-    </div>
-    <div>
-      <h2>Dónde estamos</h2>
-      <p style="font-size:18px">Carrer del Port, 3<br>46024 València</p>
-      <p>Teléfono y WhatsApp: 555 246 810<br>Correo: hola@tabernamarea.example</p>
-      <p>Terraza con toldo, comedor accesible y zona de cambio para bebés.</p>
-      <a class="btn solid" href="#reservar">Reservar mesa</a>
-    </div>
-  </div>
-</section>
-
-<footer class="band" style="padding-block:32px">
-  <div class="wrap">
-    <p><span style="font:24px 'Young Serif',serif">Taberna Marea</span> · Cocina marinera</p>
-    <p>Carrer del Port, 3 · València · 555 246 810</p>
-    <p style="font-size:13px;opacity:.8">Web de demostración. Negocio ficticio.</p>
-  </div>
-</footer>
-
+<div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap"><span>Web de ejemplo hecha por Webs de Barrio</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">Volver a Webs de Barrio</a></div>
+<header><div class="w"><a class="logo" href="#inicio">Taberna Marea</a><nav aria-label="Principal"><a href="#menu">Menú del día</a><a href="#carta">Carta</a><a href="#visitanos">Horario</a><a class="b cta" href="#reservar">Reservar</a></nav></div></header>
+<section class="hero" id="inicio"><div class="w"><div class="t"><h1>Pescado de la lonja de hoy</h1><p>Arroces, brasa y raciones para compartir, en una terraza a la sombra.</p><div class="bs"><a class="b" href="#reservar">Reservar mesa</a><a class="b c" href="#carta">Ver la carta</a></div></div></div>
+  <img class="pl a" src="img/h-caldo.webp" width="946" height="536" alt="Plato hondo de arroz caldoso con gambas" fetchpriority="high"><img class="pl d" src="img/h-gambas.webp" width="760" height="594" alt=""></section>
+<section class="dia" id="menu"><div class="w"><div><h2>Menú del día</h2><div class="pr">16,50 €</div><p id="mddf"></p></div><div class="cs" id="courses"></div></div></section>
+<section class="carta" id="carta"><div class="w"><div class="cab"><h2>La carta</h2><div class="fil" role="group" aria-label="Filtros"><label><input type="checkbox" id="fveg">Vegetariano</label><label><input type="checkbox" id="fgf">Sin gluten</label><label><input type="checkbox" id="fmar">Sin marisco</label></div></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Secciones de la carta"></div><div class="pls" id="dishes" role="tabpanel"></div><p class="nota">Negocio, platos y precios inventados para esta demo.</p></div></section>
+<section class="mesa" id="reservar"><img src="img/terraza.webp" width="1800" height="1350" alt="Terraza de restaurante con mesas preparadas frente al agua" loading="lazy"><div class="w"><form id="f"><h2>Reserva tu mesa</h2><div class="g">
+  <div><div class="fila"><label>Personas<select id="pax"></select></label><label>Día<input id="dia" type="date" required></label></div><label>Dónde<select id="zona"><option>Donde haya sitio</option><option>Terraza</option><option>Comedor</option><option>Barra</option></select></label></div>
+  <fieldset><legend>Hora. Te decimos cuándo suele haber más sitio.</legend><div class="hs" id="hs"></div></fieldset></div>
+  <div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label><label>Algo que debamos saber<input id="com" placeholder="Trona, alergias, celebración"></label></div>
+  <button class="b" type="submit" id="go">Reservar</button><div class="ok" role="status"></div></form></div></section>
+<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours"></table></div><div><h2>Dónde estamos</h2><p class="dir">Carrer del Port, 3<br>46024 València</p><p>Terraza con toldo, comedor accesible y cambiador para bebés.</p><p style="margin-top:24px"><a class="b" href="tel:555246810">Llamar al 555 246 810</a></p></div></div></section>
+<footer><div class="w"><span>Taberna Marea, cocina marinera</span><span>Web de demostración. Negocio ficticio.</span></div></footer>
 <script>
 {
-const $=i=>document.getElementById(i);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-// v: vegetariano, g: sin gluten, m: lleva marisco; a: alérgenos
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const ahora=new Date(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
+const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,May=s=>s[0].toUpperCase()+s.slice(1);
+const eur=v=>v.toFixed(2).replace('.',',')+' €',hh=h=>`${Math.floor(h)%24}:${p2(Math.round(h%1*60))}`;
+/* H: 7 días desde lunes; cada día es una lista de tramos [abre,cierra] (cierra puede pasar de 24) */
+const estado=H=>{const ay=H[(dsem+6)%7];for(const[,b]of ay)if(b>24&&horaN<b-24)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
+ for(const[a,b]of H[dsem])if(horaN>=a&&horaN<b)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
+ for(const[a]of H[dsem])if(horaN<a)return{ab:false,t:`Abre hoy a las ${hh(a)}`};
+ for(let i=1;i<8;i++){const d=H[(dsem+i)%7];if(d.length)return{ab:false,t:`Cerrado. Abre ${i===1?'mañana':'el '+DIAS[((dsem+i)%7+1)%7]} a las ${hh(d[0][0])}`}}return{ab:false,t:'Cerrado'}};
+const horario=(H,el)=>{el.innerHTML='<tbody>'+H.map((d,i)=>`<tr${i===dsem?' class="hoy"':''}><td>${May(DIAS[(i+1)%7])}${i===dsem?', hoy':''}</td><td>${d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado'}</td></tr>`).join('')+'</tbody>'};
+const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
+const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
+const fecha=v=>v?v.split('-').reverse().join('/'):'';
+/* v vegetariano, g sin gluten, m marisco, a alérgenos, i foto */
 const D=[
- {s:"Para picar",n:"Pan de cristal con tomate",d:"Tomate rallado, aceite de arbequina y sal en escamas.",p:"4,50",v:1,a:["Gluten"]},
- {s:"Para picar",n:"Croquetas de calamar en su tinta",d:"Cremosas, rebozado fino. 6 unidades.",p:"9,00",a:["Gluten","Lácteos","Huevo","Moluscos"],m:1},
- {s:"Para picar",n:"Pimientos de Padrón",d:"Unos pican y otros no.",p:"7,00",v:1,g:1},
- {s:"Para picar",n:"Mejillones al vapor",d:"Con laurel, limón y un punto de pimienta.",p:"11,00",g:1,a:["Moluscos"],m:1},
- {s:"Para picar",n:"Ensalada de tomate y ventresca",d:"Tomate de huerta, cebolla tierna y ventresca de bonito.",p:"13,50",g:1,a:["Pescado"]},
- {s:"Del mar",n:"Sardinas a la brasa",d:"Media docena, con ensalada de pimientos asados.",p:"12,00",g:1,a:["Pescado"]},
- {s:"Del mar",n:"Arroz meloso de marisco",d:"Gambas, sepia y mejillones. Mínimo dos personas, precio por persona.",p:"19,50",g:1,a:["Crustáceos","Moluscos"],m:1},
- {s:"Del mar",n:"Pescado del día a la espalda",d:"Lubina, dorada o rodaballo según lonja. Precio al peso.",p:"S/M",g:1,a:["Pescado"]},
- {s:"Del mar",n:"Pulpo a la brasa",d:"Sobre puré de patata ahumado y pimentón de la Vera.",p:"22,00",g:1,a:["Moluscos","Lácteos"],m:1},
- {s:"De la brasa",n:"Verduras de temporada a la llama",d:"Con romesco casero.",p:"14,00",v:1,a:["Frutos secos"]},
- {s:"De la brasa",n:"Secreto ibérico",d:"Con patatas panaderas y pimiento del piquillo.",p:"18,00",g:1},
- {s:"De la brasa",n:"Chuletón madurado",d:"1 kg aprox., para compartir. Precio por kilo.",p:"58,00",g:1},
- {s:"Postres",n:"Tarta de queso al horno",d:"Cremosa, con compota de frutos rojos.",p:"6,50",v:1,a:["Lácteos","Huevo","Gluten"]},
- {s:"Postres",n:"Torrija caramelizada",d:"Con helado de vainilla.",p:"6,50",v:1,a:["Gluten","Lácteos","Huevo"]},
- {s:"Postres",n:"Sorbete de limón y cava",d:"Ligero y fresco.",p:"5,00",v:1,g:1,a:["Sulfitos"]},
- {s:"Bebidas",n:"Albariño (copa / botella)",d:"Rías Baixas. Fresco y salino.",p:"4,50 / 24",v:1,g:1,a:["Sulfitos"]},
- {s:"Bebidas",n:"Vermut de grifo",d:"Con piel de naranja y aceituna.",p:"3,50",v:1,g:1,a:["Sulfitos"]},
- {s:"Bebidas",n:"Caña",d:"Cerveza de barril.",p:"2,50",v:1,a:["Gluten"]},
- {s:"Bebidas",n:"Limonada de la casa",d:"Limón, hierbabuena y un toque de jengibre.",p:"3,50",v:1,g:1}
-];
-const SECS=[...new Set(D.map(x=>x.s))];
-let sec=SECS[0];
-const draw=()=>{
- $('tabs').innerHTML=SECS.map(s=>`<button type="button" role="tab" aria-selected="${s===sec}" data-s="${esc(s)}">${esc(s)}</button>`).join('');
- const fv=$('fveg').checked,fg=$('fgf').checked,fm=$('fmar').checked;
- const rows=D.filter(x=>x.s===sec&&(!fv||x.v)&&(!fg||x.g)&&(!fm||!x.m));
- $('dishes').innerHTML=rows.length?rows.map(x=>`<div class="dish"><h3>${esc(x.n)}</h3><span class="pr">${esc(x.p)}${/\d$/.test(x.p)?' €':''}</span><p>${esc(x.d)}</p><div class="tags">${x.v?'<span class="tag v">Vegetariano</span>':''}${x.g?'<span class="tag v">Sin gluten</span>':''}${(x.a||[]).map(a=>`<span class="tag">${esc(a)}</span>`).join('')}</div></div>`).join(''):'<p class="empty">No hay platos de esta sección con esos filtros. Prueba otra sección o quita un filtro.</p>';
-};
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sec=b.dataset.s;draw()}});
-$('tabs').addEventListener('keydown',e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=SECS.indexOf(sec)+(e.key==="ArrowRight"?1:-1);if(i<0||i>=SECS.length)return;sec=SECS[i];draw();const b=$('tabs').querySelector(`[data-s="${CSS.escape(sec)}"]`);b.focus();b.scrollIntoView({block:"nearest",inline:"nearest"})});
-['fveg','fgf','fmar'].forEach(i=>$(i).addEventListener('change',draw));
-draw();
-addEventListener("claude:export",e=>e.detail.setRows("#dishes",D.map(x=>({Sección:x.s,Plato:x.n,Descripción:x.d,Precio:x.p,Vegetariano:x.v?"Sí":"No","Sin gluten":x.g?"Sí":"No",Alérgenos:(x.a||[]).join(", ")}))));
-
-// menú del día
-const C=[["Primeros",["Gazpacho andaluz","Ensalada de garbanzos y bacalao","Fideuá de verduras"]],["Segundos",["Merluza a la gallega","Pollo de corral al ajillo","Berenjena rellena gratinada"]],["Postres",["Flan casero","Fruta de temporada","Café o infusión"]]];
-$('courses').innerHTML=C.map(([t,l])=>`<div class="course"><b>${t}</b><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-const DL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MN=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-const now=new Date(),wd=now.getDay();
-if(wd>=2&&wd<=5)$('mdd-date').textContent=`Hoy, ${DL[wd]} ${now.getDate()} de ${MN[now.getMonth()]}, a mediodía`;
-
-// ocupación (barras)
-const T=[["Comida 13:00",13,14.5,90],["Comida 14:30",14.5,16,60],["Cena 20:30",20.5,22,45],["Cena 22:00",22,23.5,85]];
-$('turnos').innerHTML=T.map(([n,a,b,o])=>`<div class="turno"><span style="font-size:14px">${n}</span><div class="bar" title="${o}% ocupado"><i style="left:${(a-12)/12*100}%;width:${(b-a)/12*100}%;opacity:${.35+o/150}"></i></div></div>`).join('');
-
-// formulario
-$('pax').innerHTML=[...Array(10)].map((_,i)=>`<option>${i+1}</option>`).join('');$('pax').value="2";
-const H=["13:00","13:30","14:00","14:30","15:00","20:30","21:00","21:30","22:00"];
-$('hora').innerHTML=H.map(h=>`<option>${h}</option>`).join('');
-const pad=n=>String(n).padStart(2,'0'),loc=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-$('dia').min=loc(now);
-$('dia').addEventListener('change',()=>{const v=$('dia').value;if(!v)return;const [y,m,d]=v.split('-').map(Number);const w=new Date(y,m-1,d).getDay();$('dia').setCustomValidity(w===1?'Los lunes cerramos. Elige otro día.':'');$('dia').reportValidity()});
-$('f').addEventListener('submit',e=>{
- e.preventDefault();
- $('ok').textContent=`Gracias, ${$('nombre').value.trim()}. En la web real, tu petición de mesa para ${$('pax').value} a las ${$('hora').value} llegaría al restaurante y te confirmarían por WhatsApp. En esta demo no se envía nada.`;
- $('ok').style.display='block';$('f').reset();$('pax').value="2";
-});
-
-// horario
-const HR=[["Lunes","Cerrado"],["Martes","13:00 – 16:30"],["Miércoles","13:00 – 16:30"],["Jueves","13:00 – 16:30 · 20:00 – 23:30"],["Viernes","13:00 – 16:30 · 20:00 – 00:00"],["Sábado","13:00 – 16:30 · 20:00 – 00:00"],["Domingo","13:00 – 17:00"]];
-const di=(wd+6)%7;
-$('hoyh').textContent=HR[di][1];$('hours').querySelector('tbody').innerHTML=HR.map((r,i)=>`<tr class="${i===di?'today':''}"><td>${r[0]}${i===di?' (hoy)':''}</td><td>${r[1]}</td></tr>`).join('');
+{s:"Para picar",n:"Almejas a la marinera",d:"Vino blanco, ajo y perejil. Con pan para mojar.",p:"15,00",a:["moluscos","sulfitos"],m:1,i:"almejas"},
+{s:"Para picar",n:"Gambas al ajillo",d:"En cazuela de barro, con guindilla.",p:"14,00",g:1,a:["crustáceos"],m:1,i:"gambas"},
+{s:"Para picar",n:"Pan de cristal con tomate",d:"Aceite de arbequina y sal en escamas.",p:"4,50",v:1,a:["gluten"]},
+{s:"Para picar",n:"Croquetas de calamar en su tinta",d:"Seis unidades, muy cremosas.",p:"9,00",a:["gluten","lácteos","huevo","moluscos"],m:1},
+{s:"Para picar",n:"Pimientos de Padrón",d:"Unos pican y otros no.",p:"7,00",v:1,g:1},
+{s:"Para picar",n:"Tomate y ventresca",d:"Tomate de huerta, cebolla tierna y bonito.",p:"13,50",g:1,a:["pescado"]},
+{s:"Del mar",n:"Paella de marisco",d:"Para dos personas o más. Precio por persona.",p:"19,50",g:1,a:["crustáceos","moluscos"],m:1,i:"arroz"},
+{s:"Del mar",n:"Salmón a la brasa",d:"Con tabulé de hierbas y crema de limón.",p:"17,00",a:["pescado","gluten"],i:"salmon"},
+{s:"Del mar",n:"Pescado del día a la espalda",d:"Lubina, dorada o rodaballo, según la lonja.",p:"Al peso",g:1,a:["pescado"],i:"lonja"},
+{s:"Del mar",n:"Pulpo a la brasa",d:"Sobre puré de patata y pimentón de la Vera.",p:"22,00",g:1,a:["moluscos","lácteos"],m:1},
+{s:"De la brasa",n:"Entraña con patatas",d:"Poco hecha, con chimichurri de la casa.",p:"18,00",g:1,i:"entrecot"},
+{s:"De la brasa",n:"Verduras a la llama",d:"De temporada, con romesco casero.",p:"14,00",v:1,a:["frutos secos"]},
+{s:"De la brasa",n:"Secreto ibérico",d:"Con patatas panaderas y piquillo.",p:"18,00",g:1},
+{s:"Postres",n:"Tarta de queso al horno",d:"Con compota de arándanos.",p:"6,50",v:1,a:["lácteos","huevo","gluten"],i:"queso"},
+{s:"Postres",n:"Torrija caramelizada",d:"Con helado de vainilla.",p:"6,50",v:1,a:["gluten","lácteos","huevo"]},
+{s:"Postres",n:"Sorbete de limón y cava",d:"Ligero y muy frío.",p:"5,00",v:1,g:1,a:["sulfitos"]},
+{s:"Bebidas",n:"Albariño",d:"Copa 4,50 €, botella 24 €.",p:"4,50",v:1,g:1,a:["sulfitos"]},
+{s:"Bebidas",n:"Vermut de grifo",d:"Con piel de naranja y aceituna.",p:"3,50",v:1,g:1,a:["sulfitos"]},
+{s:"Bebidas",n:"Caña",d:"De barril.",p:"2,50",v:1,a:["gluten"]},
+{s:"Bebidas",n:"Limonada de la casa",d:"Hierbabuena y jengibre.",p:"3,50",v:1,g:1}];
+const X=[...new Set(D.map(x=>x.s))];let sec=X[0];
+const draw=()=>{$('tabs').innerHTML=X.map(s=>`<button type="button" role="tab" aria-selected="${s===sec}" data-s="${s}">${s}</button>`).join('');
+ const r=D.filter(x=>x.s===sec&&(!$('fveg').checked||x.v)&&(!$('fgf').checked||x.g)&&(!$('fmar').checked||!x.m));
+ $('dishes').innerHTML=r.length?r.map(x=>{const q=[x.v&&'Vegetariano',x.g&&'Sin gluten'].filter(Boolean).join(', ');return`<article class="p${x.i?' f':''}">${x.i?`<img src="img/c-${x.i}.webp" alt="">`:''}<h3>${esc(x.n)}</h3><span class="pr">${x.p}${/\d$/.test(x.p)?' €':''}</span><p>${esc(x.d)}</p><small>${q?`<b>${q}.</b> `:''}${x.a?'Contiene '+x.a.join(', ')+'.':''}</small></article>`}).join(''):'<p style="padding:26px 0">En esta sección no hay platos con esos filtros. Quita alguno o mira otra sección.</p>'};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){sec=b.dataset.s;draw()}};
+$('tabs').onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;sec=X[(X.indexOf(sec)+k+X.length)%X.length];draw();$('tabs').querySelector('[aria-selected=true]').focus()};
+['fveg','fgf','fmar'].forEach(i=>$(i).onchange=draw);draw();
+$('courses').innerHTML=[["Primeros",["Gazpacho andaluz","Garbanzos con bacalao","Fideuá de verduras"]],["Segundos",["Merluza a la gallega","Pollo de corral al ajillo","Berenjena gratinada"]],["Postres",["Flan casero","Fruta de temporada","Café o infusión"]]].map(([t,l])=>`<div><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('mddf').textContent=dsem>=1&&dsem<=4?`Hoy ${DIAS[ahora.getDay()]}, a mediodía. Con pan y bebida.`:'De martes a viernes, a mediodía. Con pan y bebida.';
+$('pax').innerHTML=[...Array(10)].map((_,i)=>`<option${i===1?' selected':''}>${i+1}</option>`).join('');
+const C=[13,16.5],H=[[],[C],[C],[C,[20,23.5]],[C,[20,24]],[C,[20,24]],[[13,17]]];
+const HS=[["13:00",0],["13:30",2],["14:00",2],["14:30",1],["15:00",0],["20:30",0],["21:00",1],["21:30",2],["22:00",1]],TX=["Hay sitio","Queda poco","Casi lleno"];let hora="13:00";
+const dh=()=>{const v=$('dia').value,T=v&&H[(new Date(v+'T12:00').getDay()+6)%7],va=h=>!T||!T.length||T.some(([a,b])=>+h.split(':')[0]>=a&&+h.split(':')[0]<b),L=HS.filter(x=>va(x[0]));if(!L.some(x=>x[0]===hora))hora=L[0][0];$('hs').innerHTML=L.map(([h,o])=>`<button type="button" aria-pressed="${h===hora}" class="${o===2?'lleno':''}" data-h="${h}">${h}<small>${TX[o]}</small></button>`).join('');$('go').textContent=`Reservar a las ${hora}`};dh();
+$('hs').onclick=e=>{const b=e.target.closest('button');if(b){hora=b.dataset.h;dh()}};
+$('dia').min=iso(ahora);soloAbierto($('dia'),H);$('dia').addEventListener('change',dh);horario(H,$('hours'));
+enviado($('f'),()=>`Gracias, ${$('nombre').value.trim()}. En la web real, el restaurante recibiría tu mesa para ${$('pax').value} el ${fecha($('dia').value)} a las ${hora} y te confirmaría por WhatsApp. En esta demo no se envía nada.`);
 }
 </script>
-<!-- menu-lateral -->
-<style>
-.sm-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;margin-left:8px;border:1.5px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:600 15px/1 system-ui,sans-serif;cursor:pointer}
-.sm-btn svg{width:20px;height:20px}
-.sm-on .sm-btn{display:inline-flex}
-.sm-veil{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:opacity .25s;z-index:1000}
-.sm-panel{position:fixed;top:0;right:0;bottom:0;width:min(82vw,340px);background:#fff;color:#141414;z-index:1001;transform:translateX(100%);transition:transform .28s ease;display:flex;flex-direction:column;box-shadow:-12px 0 40px #0003;font-family:system-ui,sans-serif}
-.sm-open .sm-veil{opacity:1;pointer-events:auto}.sm-open .sm-panel{transform:none}
-.sm-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 14px 22px;border-bottom:1px solid #0001;font-weight:700;font-size:17px}
-.sm-x{width:44px;height:44px;border:0;border-radius:8px;background:#f2f2f2;color:#141414;font-size:26px;line-height:1;cursor:pointer}
-.sm-links{display:flex;flex-direction:column;padding:8px 0;overflow:auto}
-.sm-links a{display:flex;align-items:center;min-height:56px;padding:0 22px;color:#141414;text-decoration:none;font-size:18px;font-weight:500;border-bottom:1px solid #0000000d}
-.sm-links a:active{background:#f4f4f4}
-.sm-cta{margin:16px 22px;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
-@media(prefers-reduced-motion:reduce){.sm-veil,.sm-panel{transition:none}}
-</style>
 <script>
-(()=>{const nav=document.querySelector('header nav');if(!nav)return;
-const all=[...nav.querySelectorAll('a')];const cta=all.find(a=>a.matches('.cta,.btn,.cart'));const links=all.filter(a=>a!==cta);if(!links.length)return;
-const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');
-btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
-const veil=document.createElement('div');veil.className='sm-veil';
-const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.setAttribute('aria-hidden','true');p.inert=true;
-const title=document.title.split(' · ')[0].trim()||'Menú';
-p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';
-p.querySelector('.sm-head span').textContent=title;
-const box=p.querySelector('.sm-links');links.forEach(a=>{const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();box.appendChild(c)});
-if(cta&&cta.tagName==='A'){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');c.textContent=cta.textContent.trim().replace(/\s+\d+$/,'');const bg=getComputedStyle(cta).backgroundColor;c.style.background=(bg&&bg!=='rgba(0, 0, 0, 0)')?bg:'#141414';c.style.color=getComputedStyle(cta).color;p.appendChild(c)}
-document.body.append(veil,p);const root=document.documentElement;
-const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.setAttribute('aria-hidden',!o);p.inert=!o;document.body.style.overflow=o?'hidden':'';if(o)p.querySelector('.sm-x').focus();else btn.focus({preventScroll:true})};
-btn.onclick=()=>set(true);veil.onclick=()=>set(false);p.querySelector('.sm-x').onclick=()=>set(false);
-p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});
-const chk=()=>{const hidden=getComputedStyle(links[0]).display==='none';root.classList.toggle('sm-on',hidden);if(!hidden&&root.classList.contains('sm-open'))set(false)};
-chk();addEventListener('resize',chk);})();
+(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta),root=document.documentElement;
+const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
+const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
+p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];
+for(const a of links){const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();p.querySelector('.sm-links').appendChild(c)}
+if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
+document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
+btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
 </script>
 </body>
 </html>
