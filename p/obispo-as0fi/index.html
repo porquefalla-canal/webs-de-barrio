@@ -41,6 +41,7 @@ table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px so
 .sm-btn{display:none;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:var(--rc,8px);background:var(--smb,#0001);color:inherit;font-weight:600;font-size:16px}
 .sm-btn svg{width:20px;height:20px}
 header nav a,.logo,.sm-btn{white-space:nowrap}
+header nav a.lang.lang{display:inline-grid!important;place-items:center;min-width:46px;min-height:46px;border-radius:var(--rc,8px);box-shadow:inset 0 0 0 1.5px var(--borde,#0003);font-weight:700;font-size:16px;text-decoration:none}
 @media(max-width:480px){.sm-btn{padding:0 13px;font-size:0;gap:0}.sm-btn svg{width:24px;height:24px}}
 @media(max-width:860px){.sm-btn{display:inline-flex}header nav a:not(.cta){display:none!important}}
 @media(max-width:369px){header nav .cta{display:none!important}}
@@ -66,6 +67,9 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 @media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
 .vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
 @media(max-width:380px){.pitch{font-size:12px}}
+/* alérgenos: ocultos hasta que se piden */
+.alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
+.al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
 :root{color-scheme:light;--ro:#df1529;--roo:#b00d1e;--ve:#0e7a48;--veo:#095a34;--am:#ffc861;--amc:#fff1d3;--tinta:#1d1712;--mut:#5f554b;--foco:#0e7a48;--borde:#1d171226;--rc:4px;--smp:#ffc861;--smi:#1d1712;--smc:#df1529;--hh:78px}
 body{font-family:"Public Sans",system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3,.d{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.86;letter-spacing:-.012em}h2{font-size:clamp(54px,8vw,124px)}h3{letter-spacing:0;line-height:.95}
@@ -111,15 +115,16 @@ footer{border-top:10px solid var(--ro);padding:24px 0;font-size:15px}footer .w{d
 @media(max-width:860px) and (min-height:480px){.viva .esc{--bar:calc(74px + env(safe-area-inset-bottom))}}
 </style>
 <noscript><style>.bo{display:none}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BarOrPub", "name": "Café Obispo", "url": "https://porquefalla-canal.github.io/webs-de-barrio/p/obispo-as0fi/", "image": "https://porquefalla-canal.github.io/webs-de-barrio/p/obispo-as0fi/img/og.jpg", "telephone": "+34 637 93 85 88", "address": {"@type": "PostalAddress", "streetAddress": "Carrer del Bisbe Jaume Pérez, 11", "postalCode": "46006", "addressLocality": "València", "addressCountry": "ES"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "17:00", "closes": "01:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "17:00", "closes": "01:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "17:00", "closes": "02:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "17:00", "closes": "03:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "16:00", "closes": "03:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "16:00", "closes": "00:00"}]}</script>
 </head>
 <body>
 <div class="pitch"><div class="w"><span><b>Propuesta <span class="lg">de web </span>para Café Obispo</b><span class="lg">, preparada por Webarri</span><span class="co">, con datos de ejemplo</span></span><span class="lg">Agenda, precios, horario y fotos de ejemplo</span></div></div>
-<header><div class="w"><a class="logo" href="#inicio">Café <b>Obispo</b></a><nav aria-label="Principal"><a href="#agenda">Agenda</a><a href="#barra">Barra</a><a href="#juegos">Billar y juegos</a><a href="#visitanos">Horario</a><a class="b cta" href="#reservar">Reservar</a></nav></div></header>
+<header><div class="w"><a class="logo" href="#inicio">Café <b>Obispo</b></a><nav aria-label="Principal"><a href="#agenda">Agenda</a><a href="#barra">Barra</a><a href="#juegos">Billar y juegos</a><a href="#visitanos">Horario</a><a class="lang" href="en/" hreflang="en" lang="en" aria-label="English">EN</a><a class="b cta" href="#reservar">Reservar</a></nav></div></header>
 <section class="hero" id="inicio"><div class="esc" id="esc"><div class="pista" id="pista">
-  <div class="pn"><img src="img/brindis.webp" width="1900" height="1266" alt="Amigos brindando con cerveza en un pub" fetchpriority="high"><div><h1><span>Birra, billar</span><span>y barrio</span></h1><p class="in">El pub para quedar después del trabajo, echar una partida o ver el partido.</p><div class="bs dup"><a class="b" href="#reservar">Reservar para un grupo</a><a class="b c" href="#agenda">Ver la agenda</a></div></div></div>
-  <div class="pn pr"><img src="img/grifo.webp" width="1100" height="1015" alt="Camarero tirando una cerveza de grifo"><p>Caña de la casa, 2 €</p><strong>Birra</strong></div>
+  <div class="pn"><img src="img/brindis.webp" width="1900" height="1266" srcset="img/brindism.webp 900w, img/brindis.webp 1900w" sizes="(max-width:820px) 64vw, 42vw" alt="Amigos brindando con cerveza en un pub" fetchpriority="high"><div><h1><span>Birra, billar</span><span>y barrio</span></h1><p class="in">El pub para quedar después del trabajo, echar una partida o ver el partido.</p><div class="bs dup"><a class="b" href="#reservar">Reservar para un grupo</a><a class="b c" href="#agenda">Ver la agenda</a></div></div></div>
+  <div class="pn pr"><img data-src="img/grifo.webp" width="1100" height="1015" alt="Camarero tirando una cerveza de grifo"><p>Caña de la casa, 2 €</p><strong>Birra</strong></div>
   <div class="pn pv"><p>Los jueves hay torneo</p><strong>Billar</strong></div>
-  <div class="pn pa"><img src="img/local.webp" width="1300" height="975" alt="Barra de un pub con taburetes y luces cálidas"><p>Carrer del Bisbe Jaume Pérez, 11</p><strong>Barrio</strong></div></div>
+  <div class="pn pa"><img data-src="img/local.webp" width="1000" height="750" alt="Barra de un pub con taburetes y luces cálidas"><p>Carrer del Bisbe Jaume Pérez, 11</p><strong>Barrio</strong></div></div>
   <div class="mesa" id="mesa"></div><div class="bo" id="b3"><i></i><img src="img/bola3.webp" width="260" height="260" alt=""></div><div class="bo" id="b8"><i></i><canvas></canvas></div><div class="bo" id="b9"><i></i><canvas></canvas></div><span class="fej">Fotos de ejemplo</span>
 </div></section>
 <div class="hoyb"><div class="w"><div class="c" id="ab"><b id="open"></b><span id="openTxt"></span></div><div class="c"><b id="tonight"></b><span id="tonightT"></span></div><div class="c"><b>4,5</b><span>en Google, 580 reseñas</span></div></div></div>
@@ -128,7 +133,7 @@ footer{border-top:10px solid var(--ro);padding:24px 0;font-size:15px}footer .w{d
 <section class="ju" id="juegos"><div class="w"><h2>Ven a jugar</h2><div class="g"><div class="bil"><h3>Billar americano</h3><p>Pide la partida, los tacos y la tiza en barra. Los jueves hay torneo.</p></div><div><img src="img/futbol.webp" width="900" height="638" alt="Estadio de fútbol lleno durante un partido" loading="lazy"><h3>Fútbol en pantalla</h3><p>Los partidos importantes. En la agenda pone cuáles.</p></div><div><img src="img/parchis.webp" width="900" height="638" alt="Tablero de parchís con fichas" loading="lazy"><h3>Juegos de mesa</h3><p>Gratis mientras tomas algo.</p></div></div><p class="nota dup">Fotos de ejemplo. Los precios, la lista de juegos y las fotos de vuestra mesa de billar se ponen después.</p></div></section>
 <section class="gr" id="reservar"><div class="w"><div class="t"><h2>¿Venís en grupo?</h2><p>Cumpleaños, despedidas o el partido con la peña. Os guardamos una zona y la mesa de billar.</p></div>
   <form id="f"><div class="fila"><label>Personas<select id="pers"><option>4 a 6</option><option>7 a 10</option><option>11 a 15</option><option>más de 15</option></select></label><label>Día<input id="dia" type="date" required></label><label>Hora<select id="hora"><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option></select></label></div><div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label></div><label>Motivo<select id="motivo"><option>Quedada con amigos</option><option>Cumpleaños</option><option>Ver un partido</option><option>Torneo de billar</option><option>Otro</option></select></label><label class="dup">Comentarios<textarea id="com" placeholder="Queremos la mesa de billar, traemos tarta"></textarea></label><button class="b" type="submit">Enviar reserva por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
-<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer del Bisbe Jaume Pérez, 11<br>46006 València</p><p>Busca los neones rojo y verde.</p><p>Teléfono: <a href="tel:+34637938588">637 93 85 88</a></p><p class="dup" style="margin-top:22px"><a class="b" href="tel:+34637938588">Llamar</a></p></div></div></section>
+<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer del Bisbe Jaume Pérez, 11<br>46006 València</p><p>Busca los neones rojo y verde.</p><p>Teléfono: <a href="tel:+34637938588">637 93 85 88</a></p><p class="bs" style="margin-top:22px;padding:0"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Caf%C3%A9%20Obispo%2C%20Carrer%20del%20Bisbe%20Jaume%20P%C3%A9rez%2011%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="tel:+34637938588">Llamar</a></p></div></div></section>
 <div class="fija" data-oc="#f"><a class="b c" href="tel:+34637938588">Llamar</a><a class="b" href="#reservar">Reservar</a></div>
 <footer><div class="w"><span>Café Obispo. Carrer del Bisbe Jaume Pérez, 11, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
 <script>
@@ -156,11 +161,18 @@ const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(ob
 const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
 const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q)quita()}if(on)monta();lee()};
 addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
+/* fotos que no se ven al entrar: se piden cuando la página ya ha cargado */
+const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,{once:true});
+cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
+/* botón que enseña u oculta los alérgenos de una lista */
+const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
 /* Portada. Posiciones en anchos de pantalla: cam = lo que ha avanzado la mesa; las bolas giran lo mismo que ruedan */
-{const E=$('esc'),V=$('pista'),M=$('mesa'),bo=[9,8,3].map(n=>$('b'+n)),fo=['img/bola9.webp','img/bola8.webp'].map(n=>{const i=new Image();i.src=n;i.onload=()=>pon();return i});
+{const E=$('esc'),V=$('pista'),M=$('mesa'),bo=[9,8,3].map(n=>$('b'+n)),fo=['img/bola9q.webp','img/bola8q.webp'].map(n=>{const i=new Image();i.src=n;i.onload=()=>pon();return i});
+/* primero una sola vista de cada bola; el giro completo llega cuando la página ya ha cargado */
+cargado(()=>['img/bola9.webp','img/bola8.webp'].forEach((n,j)=>{const i=new Image();i.src=n;i.onload=()=>{fo[j]=i;ult[j]=-1;pon()}}));
 const CA=[[0,0],[.05,0],[.27,1],[.34,1],[.56,2],[.7,2],[.92,3],[1,3]];let W=1,d=100,q=0,ult=[-1,-1],viva=0;
 const en=(K,p,f=su)=>{let k=K.findIndex(x=>x[0]>=p);if(k<1)return K[k<0?K.length-1:0][1];const a=K[k-1],b=K[k];return a[1]+(b[1]-a[1])*f(tr(p,a[0],b[0]))};
-const gira=(j,x)=>{const n=((Math.round(x*W/(d/2)/(Math.PI*2)*72)%72)+72)%72,c=bo[j].lastChild,i=fo[j];if(n===ult[j]||!i.complete||!i.naturalWidth)return;ult[j]=n;const g=c.getContext('2d'),t=i.naturalWidth/9;g.clearRect(0,0,c.width,c.height);g.drawImage(i,n%9*t,(n/9|0)*t,t,t,0,0,c.width,c.height)};
+const gira=(j,x)=>{const n=((Math.round(x*W/(d/2)/(Math.PI*2)*72)%72)+72)%72,c=bo[j].lastChild,i=fo[j];if(n===ult[j]||!i.complete||!i.naturalWidth)return;ult[j]=n;const g=c.getContext('2d');if(i.naturalWidth<999){g.clearRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);return}const t=i.naturalWidth/9;g.clearRect(0,0,c.width,c.height);g.drawImage(i,n%9*t,(n/9|0)*t,t,t,0,0,c.width,c.height)};
 const lleva=(j,x)=>bo[j].style.transform=`translate3d(${x*W-d/2}px,0,0)`;
 function pon(){const e=d/W,x8=1-e*.8,x3=x8-e,go=x3-e;
  if(!viva){lleva(0,.55-e*1.7);lleva(1,.55);lleva(2,.55-e*.62);bo[2].style.zIndex=0;gira(0,.02);gira(1,.03);return}
@@ -180,7 +192,7 @@ enviado($('f'),()=>`En la web real, esto abriría WhatsApp con la reserva ya esc
 </script>
 <script>
 (()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
-(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta),root=document.documentElement;
+(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
 const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
 p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];

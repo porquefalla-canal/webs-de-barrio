@@ -41,6 +41,7 @@ table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px so
 .sm-btn{display:none;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:var(--rc,8px);background:var(--smb,#0001);color:inherit;font-weight:600;font-size:16px}
 .sm-btn svg{width:20px;height:20px}
 header nav a,.logo,.sm-btn{white-space:nowrap}
+header nav a.lang.lang{display:inline-grid!important;place-items:center;min-width:46px;min-height:46px;border-radius:var(--rc,8px);box-shadow:inset 0 0 0 1.5px var(--borde,#0003);font-weight:700;font-size:16px;text-decoration:none}
 @media(max-width:480px){.sm-btn{padding:0 13px;font-size:0;gap:0}.sm-btn svg{width:24px;height:24px}}
 @media(max-width:860px){.sm-btn{display:inline-flex}header nav a:not(.cta){display:none!important}}
 @media(max-width:369px){header nav .cta{display:none!important}}
@@ -66,6 +67,9 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 @media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
 .vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
 @media(max-width:380px){.pitch{font-size:12px}}
+/* alérgenos: ocultos hasta que se piden */
+.alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
+.al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
 :root{color-scheme:light;--rojo:#d41f2c;--rojoo:#a81420;--azul:#173a78;--cielo:#e3edfa;--tinta:#11223f;--mut:#4d5d78;--foco:#173a78;--borde:#173a7830;--rc:2px;--smp:#e3edfa;--smi:#11223f;--smc:#d41f2c;--hh:78px}
 body{font-family:Archivo,system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3{font-weight:800;font-stretch:118%;line-height:.98;letter-spacing:-.035em}h2{font-size:clamp(34px,4.7vw,66px)}h3{letter-spacing:-.02em}
@@ -113,12 +117,13 @@ footer .palo{height:22px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;just
 .hero .fej{bottom:auto;top:10px;right:10px;font-size:11.5px}}
 @media(max-width:480px){.logo{font-size:18px}nav .cta{padding:0 14px;font-size:16px}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Luis Peluqueros", "url": "https://porquefalla-canal.github.io/webs-de-barrio/p/luis-unl9z/", "image": "https://porquefalla-canal.github.io/webs-de-barrio/p/luis-unl9z/img/og.jpg", "telephone": "+34 963 33 35 91", "address": {"@type": "PostalAddress", "streetAddress": "Carrer de Lluís Oliag, 34", "postalCode": "46006", "addressLocality": "València", "addressCountry": "ES"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "10:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "10:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00"}]}</script>
 </head>
 <body>
 <div class="pitch"><div class="w"><span><b>Propuesta <span class="lg">de web </span>para Luis Peluqueros</b><span class="lg">, preparada por Webarri</span><span class="co">, con datos de ejemplo</span></span><span class="lg">Servicios, precios, horario y fotos de ejemplo</span></div></div>
 <header><div class="w"><a class="logo" href="#inicio">Luis Peluqueros</a><nav aria-label="Principal"><a href="#trabajos">Trabajos</a><a href="#visitanos">Horario</a><a class="b cta" href="#reservar">Pedir cita</a></nav></div></header>
 <section class="hero" id="inicio"><div class="esc" id="esc">
-  <div class="tela" id="tela"><img class="f0" src="img/h0.webp" width="1600" height="1068" alt="Peluquera secando y peinando a un cliente en un salón luminoso" fetchpriority="high"><img class="f1" src="img/h1.webp" width="1500" height="1000" alt=""><img class="f2" src="img/h2.webp" width="1300" height="1950" alt=""><img class="f3" src="img/h3.webp" width="1300" height="1954" alt=""><span class="fej">Fotos de ejemplo</span></div>
+  <div class="tela" id="tela"><img class="f0" src="img/h0.webp" width="1600" height="1068" srcset="img/h0m.webp 860w, img/h0.webp 1600w" sizes="(max-width:860px) 58vw, 66vw" alt="Peluquera secando y peinando a un cliente en un salón luminoso" fetchpriority="high"><img class="f1" data-src="img/h1.webp" width="1500" height="1000" alt=""><img class="f2" data-src="img/h2.webp" width="1300" height="1950" alt=""><img class="f3" data-src="img/h3.webp" width="1300" height="1954" alt=""><span class="fej">Fotos de ejemplo</span></div>
   <div class="pan" aria-hidden="true"></div><div class="barra" id="barra" aria-hidden="true"><i class="palo" id="rayas"></i></div>
   <div class="txt"><div class="t" id="tit"><h1>Tu peluquería de siempre</h1><p>Y la cita, en un minuto desde el móvil. También de noche y en domingo.</p><div class="bs"><a class="b dup" href="#reservar">Pedir cita</a></div></div>
   <ul class="pas" id="pas"><li>Corte <small>desde 12 €</small></li><li>Color <small>desde 25 €</small></li><li>Recogido <small>45 €</small></li></ul></div>
@@ -128,7 +133,7 @@ footer .palo{height:22px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;just
 <section class="res" id="reservar"><div class="w"><h2>Pide tu cita</h2><div class="g"><div id="pasos"><fieldset><legend>Qué te hacemos</legend><div class="sv corta4" id="svc" data-mas="Ver los 9 servicios"></div></fieldset><fieldset><legend>Qué día y a qué hora</legend><div class="dias" id="days"></div><div class="horas" id="slots"></div></fieldset></div>
   <aside class="cita" aria-live="polite"><div class="palo" aria-hidden="true"></div><div class="i"><h3>Tu cita</h3><p class="fr" id="frase"></p><form id="f"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label><button class="b" id="go" type="submit" disabled>Elige una hora</button><div class="ok" role="status"></div></form><p class="nota">Es una propuesta: no se guarda ninguna reserva.</p></div></aside></div></div></section>
 <section class="gal" id="trabajos"><div class="w"><h2>Trabajos del salón</h2><div class="g"><figure class="a"><img src="img/g1.webp" width="1000" height="1091" alt="Peluquero cortando el pelo a un cliente con barba" loading="lazy"></figure><figure><img src="img/g2.webp" width="700" height="1049" alt="Lavado de pelo en el salón" loading="lazy"></figure><figure><img src="img/g3.webp" width="700" height="764" alt="Corte de pelo corto con degradado" loading="lazy"></figure><figure><img src="img/g4.webp" width="700" height="764" alt="Secado con cepillo y secador" loading="lazy"></figure><figure><img src="img/g5.webp" width="700" height="871" alt="Ondas hechas con tenacilla" loading="lazy"></figure></div><p class="nota">Fotos de ejemplo. Aquí irán vuestros trabajos.</p></div></section>
-<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de Lluís Oliag, 34<br>46006 València</p><p>Teléfono: <a href="tel:+34963333591">963 33 35 91</a></p><p class="dup" style="margin-top:22px"><a class="b" href="#reservar">Pedir cita</a></p></div></div></section>
+<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de Lluís Oliag, 34<br>46006 València</p><p>Teléfono: <a href="tel:+34963333591">963 33 35 91</a></p><p class="bs" style="margin-top:22px;padding:0"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Luis%20Peluqueros%2C%20Carrer%20de%20Llu%C3%ADs%20Oliag%2034%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="#reservar">Pedir cita</a></p></div></div></section>
 <div class="fija" data-oc="#reservar"><a class="b c" href="tel:+34963333591">Llamar</a><a class="b" href="#reservar">Pedir cita</a></div>
 <footer><div class="palo" aria-hidden="true"></div><div class="w"><span>Luis Peluqueros. Carrer de Lluís Oliag, 34, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
 <script>
@@ -156,8 +161,13 @@ const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(ob
 const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
 const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q)quita()}if(on)monta();lee()};
 addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
+/* fotos que no se ven al entrar: se piden cuando la página ya ha cargado */
+const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,{once:true});
+cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
+/* botón que enseña u oculta los alérgenos de una lista */
+const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
 const SV=[["corte","Corte","Corte y peinado",45,28],["cortec","Corte","Corte caballero",30,16],["infantil","Corte","Corte infantil",30,12],["color","Color","Color raíz",90,42],["mechas","Color","Mechas balayage",150,85],["brillo","Color","Baño de brillo",45,25],["peinado","Peinado y barba","Recogido para evento",60,45],["hidra","Peinado y barba","Tratamiento hidratante",30,20],["barba","Peinado y barba","Arreglo de barba",30,10]].map(([id,c,n,m,p])=>({id,c,n,m,p}));
-const T=[[10,20],[10,20],[10,20],[10,21],[9,15]],HR={2:T[0],3:T[1],4:T[2],5:T[3],6:T[4]};
+const T=[[10,20],[10,20],[10,20],[10,21],[9,15]],HR={2:T[0],3:T[1],4:T[2],5:T[3],6:T[4]},H=[[],[T[0]],[T[1]],[T[2]],[T[3]],[T[4]],[]];
 const hoy=new Date(ahora);hoy.setHours(0,0,0,0);const DAYS=[...Array(14)].map((_,i)=>{const d=new Date(hoy);d.setDate(d.getDate()+i);return d});
 const S={svc:"corte",day:null,time:null};
 const ocup=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%997;return h%5<2};
@@ -188,13 +198,13 @@ bajada($('inicio'),E,p=>{let k=V.findIndex(v=>p<v[1]);if(k<0)k=V.length;const v=
  if(m){E.style.setProperty('--pt',P.offsetHeight+'px');d0=Math.max(0,T.offsetHeight-P.offsetHeight);off=0;A=E.offsetHeight-P.offsetHeight;x0=bw*.62;x1=W+s+bw}else{off=te.offsetLeft;A=E.offsetHeight;x0=W*.48;x1=W+s+bw}
  ba.style.left=x0+'px';E.style.setProperty('--sk',Math.atan(2*s/A)+'rad')},
 ()=>{for(const n of[E,te,ba,ra,T,P,L,...im])n.removeAttribute('style')})}
-horario([[],[T[0]],[T[1]],[T[2]],[T[3]],[T[4]],[]],$('hours'));draw();
+horario(H,$('hours'));draw();
 enviado($('f'),()=>{const d=DAYS.find(x=>iso(x)===S.day);return`Gracias, ${$('nombre').value.trim()}. En la web real tu cita del ${DIAS[d.getDay()]} ${d.getDate()} a las ${S.time} quedaría guardada y te llegaría un recordatorio por WhatsApp. En esta propuesta no se guarda nada.`});
 }
 </script>
 <script>
 (()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
-(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta),root=document.documentElement;
+(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
 const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
 p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];

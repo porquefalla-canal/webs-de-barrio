@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Restaurante JM</title>
+<meta name="description" content="Set lunch, almuerzos and table bookings in Monteolivete, València.">
+<meta name="claude:search" content="Propuesta de web para Restaurante JM, restaurante tradicional de Monteolivete en Valencia. En la portada, al bajar, la mesa se va sirviendo sobre un mantel verde: ensalada, primero, segundo, postre y café, hasta llegar al precio del menú. Después, el menú del día impreso como una carta de papel, marisco, almuerzos, reserva de mesa, horario y dirección. Botones de llamar y reservar siempre a mano en el móvil.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Propuesta de web para Restaurante JM">
+<meta property="og:description" content="Preparada por Webarri.">
+<meta property="og:image" content="https://porquefalla-canal.github.io/webs-de-barrio/p/jm-oltcn/img/og.jpg">
+<meta property="og:url" content="https://porquefalla-canal.github.io/webs-de-barrio/p/jm-oltcn/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Pinyon+Script&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0;min-width:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
+:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:grid;gap:6px;min-width:0;font-weight:600;font-size:15px}
+input,select,textarea{width:100%;min-width:0;min-height:52px;padding:10px 14px;background:#fff;border:1.5px solid var(--borde,#0003);border-radius:var(--rc,8px);font-weight:400;font-size:17px}
+textarea{min-height:96px;resize:vertical}
+.fila{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+form{display:grid;gap:14px}
+.ok{display:none;padding:14px 16px;border-radius:var(--rc,8px);background:var(--okbg,#e6f6ea);color:#103d1f;font-size:16px}
+.b{text-align:center;line-height:1.2}
+table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px solid var(--borde,#0002);vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pitch{font-size:14px;line-height:1.4}.pitch .w{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;padding-block:9px}
+.fej{position:absolute;right:10px;bottom:10px;background:#fff;color:#1a1a1a;font:500 12.5px/1.3 system-ui,sans-serif;padding:5px 9px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* menú lateral */
+.sm-btn{display:none;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:var(--rc,8px);background:var(--smb,#0001);color:inherit;font-weight:600;font-size:16px}
+.sm-btn svg{width:20px;height:20px}
+header nav a,.logo,.sm-btn{white-space:nowrap}
+header nav a.lang.lang{display:inline-grid!important;place-items:center;min-width:46px;min-height:46px;border-radius:var(--rc,8px);box-shadow:inset 0 0 0 1.5px var(--borde,#0003);font-weight:700;font-size:16px;text-decoration:none}
+@media(max-width:480px){.sm-btn{padding:0 13px;font-size:0;gap:0}.sm-btn svg{width:24px;height:24px}}
+@media(max-width:860px){.sm-btn{display:inline-flex}header nav a:not(.cta){display:none!important}}
+@media(max-width:369px){header nav .cta{display:none!important}}
+.sm-veil{position:fixed;inset:0;background:#0006;opacity:0;pointer-events:none;transition:opacity .25s;z-index:1000}
+.sm-panel{position:fixed;inset:0 0 0 auto;width:min(84vw,350px);background:var(--smp,#fff);color:var(--smi,#141414);z-index:1001;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.sm-open .sm-veil{opacity:1;pointer-events:auto}.sm-open .sm-panel{transform:none;visibility:visible}
+.sm-head{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 14px 24px;font-weight:700;font-size:18px}
+.sm-x{width:46px;height:46px;border:0;border-radius:var(--rc,8px);background:#0001;font-size:26px;line-height:1}
+.sm-links{display:flex;flex-direction:column;padding:4px 0;overflow:auto}
+.sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
+.sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
+body{overflow-x:clip}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
+/* menos cosas en el móvil: lo que ya está en los botones fijos no se repite, y las listas largas se despliegan */
+.pitch .co,.vermas{display:none}
+@media(max-width:860px){.pitch .lg{display:none}.pitch .co{display:inline}.pitch{font-size:13px}.pitch .w{padding-block:7px}.pitch span{gap:0}}
+@media(max-width:860px) and (min-height:480px){body:has(.fija) .dup{display:none!important}}
+@media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
+.vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
+@media(max-width:380px){.pitch{font-size:12px}}
+/* alérgenos: ocultos hasta que se piden */
+.alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
+.al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+:root{color-scheme:light;--hh:84px;--ver:#1c6a45;--vero:#124a30;--verc:#dcefe2;--oro:#c1912c;--oroo:#7d5a0c;--tinta:#142e20;--mut:#4c6656;--foco:#7d5a0c;--borde:#1c6a4533;--rc:3px;--smp:#dcefe2;--smi:#142e20;--smc:#1c6a45}
+body{font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;color:var(--tinta);background:#fff}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.012em}h2{font-size:clamp(34px,4.6vw,60px)}
+.sc{font-family:"Pinyon Script",cursive;letter-spacing:0;line-height:1}
+.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:3px;background:var(--ver);color:#fff;font-weight:700;text-decoration:none}.b:hover{background:var(--vero)}.b.c{background:#fff;color:var(--ver);box-shadow:inset 0 0 0 2px var(--ver)}
+.pitch{background:var(--oro);color:#241a02}
+header{background:#fff;position:sticky;top:0;z-index:20}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.oval{display:grid;place-items:center;width:78px;height:48px;border-radius:50%;background:var(--ver);color:#fff;font:700 24px "Playfair Display",serif;box-shadow:inset 0 0 0 3px var(--ver),inset 0 0 0 5px #f0d48a}
+.logo .sc{font-size:36px;color:var(--ver)}
+nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{color:var(--ver);text-decoration:underline;text-underline-offset:7px}nav .cta{min-height:48px;padding:0 22px}@media(max-width:1000px){nav{gap:17px}nav .cta{padding:0 18px}}
+html{scroll-padding-top:calc(var(--hh) - 1px)}
+.hero{--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2));--bar:0px;background:var(--verc);position:relative}
+.esc{display:grid;grid-template-columns:46% 1fr;position:relative;overflow:clip}
+.txt{padding:clamp(28px,4vw,56px) clamp(18px,2.4vw,36px) clamp(28px,4vw,56px) var(--g)}
+.hero h1{font-size:clamp(45px,min(6.5vw,12.4svh),98px);line-height:.98;color:var(--vero);max-width:9.5ch}
+.hero .t p{font-size:clamp(18.5px,1.6vw,22px);line-height:1.45;margin:18px 0 24px;max-width:34ch}
+.bs{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.hero .bs .sol{flex:1 0 auto;max-width:max-content;display:grid;align-content:center;background:#f6dc97;color:#3d2b02;font-weight:700;font-size:17px;line-height:1.2;margin:0;padding:9px 16px;border-left:5px solid var(--oro);min-height:56px}
+.pas{margin-top:34px;color:var(--vero)}
+.pas li{font:600 clamp(37px,min(5.4vw,10.6svh),73px)/1.1 "Playfair Display",serif;letter-spacing:-.015em}
+.tot{display:flex;flex-wrap:wrap;gap:4px clamp(20px,2.6vw,38px);margin-top:clamp(12px,2.6svh,26px);padding-top:clamp(10px,2.2svh,20px);border-top:2px solid var(--oro);max-width:460px}
+.tot p{font-size:17px;line-height:1.3}.tot b{display:block;font:700 clamp(34px,min(4vw,7.4svh),56px)/1.1 "Playfair Display",serif;color:var(--ver)}
+.tot .beb{flex-basis:100%;color:var(--mut);font-size:16px}
+.tela{position:relative;min-height:640px}
+.pano{position:absolute;inset:0;overflow:hidden;background:var(--ver)}
+.area{position:absolute;inset:0 0 var(--bar) 0;container-type:size}
+.caja{--l:min(50vw,80vh);--l:min(95cqw,95cqh);--a:1;position:absolute;left:50%;top:50%;width:var(--l);height:calc(var(--l)*var(--a));translate:-50% -50%}
+.cam{position:absolute;inset:0;transform-origin:0 0}
+.hilo{position:absolute;inset:-150%;transform-origin:37.5% 37.5%;background:linear-gradient(90deg,#ffffff14 50%,#0000 0),linear-gradient(#ffffff14 50%,#0000 0);background-size:calc(var(--l)/6) calc(var(--l)/6)}
+.pl{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);--d:var(--dd);width:calc(var(--d)*1%);aspect-ratio:1;translate:-50% -50%;will-change:transform}
+.pl::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,#03170d 74%,#03170d00);opacity:.5;transform:translate(3.5%,6%)}
+.pl img{position:relative;width:100%;height:100%;object-fit:contain}
+.tela .fej{right:12px;top:12px;bottom:auto;z-index:2}
+.baja{display:none}
+.viva .hero{height:calc((100svh - var(--hh))*3.7)}
+.viva .esc{position:sticky;top:var(--hh);height:calc(100svh - var(--hh))}
+.viva .txt{position:relative;padding-block:0;z-index:3}
+.viva .hero .t,.viva .pas{position:absolute;inset:0 clamp(18px,2.4vw,36px) 0 var(--g);margin:0;display:flex;flex-direction:column;justify-content:center}
+.viva .pas{opacity:0;visibility:hidden}
+.viva .pas li{opacity:.24;transition:opacity .35s}.viva .pas li.on{opacity:1}
+.viva .tela{min-height:0}
+.viva .baja{display:block;position:absolute;left:50%;bottom:56px;translate:-50% 0;z-index:2;color:#fff;font-weight:600;font-size:16px;white-space:nowrap;background:var(--vero);padding:7px 14px;border-radius:3px;transition:opacity .3s}
+.carta{padding-bottom:clamp(20px,3vw,40px)}
+.carta .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:clamp(24px,4vw,60px)}
+.sala{position:relative;margin-left:calc(-1*max(clamp(18px,4.5vw,60px),(100vw - 1240px)/2));min-height:100%}
+.sala img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.sala .fej{right:auto;left:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2))}
+.hoja{background:#fff;padding:12px;margin:clamp(36px,5vw,72px) 0;position:relative;z-index:2;box-shadow:0 24px 50px -22px #124a3066}
+.carta .nota{padding-top:20px}
+.hoja>div{border:2px solid var(--oro);outline:1px solid var(--oro);outline-offset:-7px;padding:clamp(24px,2.6vw,38px) clamp(20px,2.4vw,34px)}
+.hoja .sc{font-size:42px;color:var(--ver);text-align:center}
+.hoja h2{font-size:clamp(34px,3vw,42px);text-align:center;margin:2px 0 4px}
+.hoja .f{text-align:center;color:var(--mut)}
+.hoja h3{font-size:22px;color:var(--oroo);text-align:center;margin:18px 0 4px}.hoja li{text-align:center;padding:3px 0;line-height:1.35;font-size:18.5px}
+.pr2{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;border-top:1px solid var(--oro);padding-top:14px;text-align:center}.pr2 b{display:block;font:700 40px/1.1 "Playfair Display",serif;color:var(--ver)}.pr2 div+div{border-left:1px solid var(--oro)}.pr2 span{font-size:16px}
+.mar{background:var(--ver);color:#fff;padding-block:clamp(52px,7vw,96px);margin-top:clamp(20px,3vw,40px);margin-bottom:clamp(56px,7vw,104px)}.mar .w{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(28px,6vw,96px);align-items:center}.mar p{font-size:20px;margin:16px 0 24px;max-width:34ch}.mar li{font:600 clamp(32px,4vw,56px)/1.1 "Playfair Display",serif;padding:14px 0;border-top:1px solid #f0d48a88;color:#f9e6b3}.mar li:last-child{border-bottom:1px solid #f0d48a88}.mar .nm{grid-column:1/-1;font-size:16px;max-width:none;margin:8px 0 0}
+.nota{color:var(--mut);font-size:15.5px}
+.alm{padding-bottom:clamp(60px,8vw,120px)}
+.alm .w{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(28px,5vw,80px);align-items:start}
+.alm figure{position:relative}.alm figure img{width:100%;aspect-ratio:4/4.3;object-fit:cover}
+.combo{background:var(--ver);color:#fff;padding:24px 28px;margin:-90px 0 0 clamp(20px,5vw,70px);position:relative}.combo b{font:600 26px "Playfair Display",serif}.combo i{float:right;font:700 40px/1 "Playfair Display",serif;color:#f6dc97}.combo p{margin-top:6px}
+.alm h2+p{font-size:20px;margin:14px 0 26px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--ver)}.tabs button{flex:none;border:0;background:none;min-height:50px;padding:0 18px;font-weight:700}.tabs [aria-selected=true]{background:var(--ver);color:#fff}
+.it{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:15px 0;border-bottom:1px solid var(--borde)}.it b{font:600 22px "Playfair Display",serif}.it i{font:700 22px "Playfair Display",serif;color:var(--oroo)}.it span{color:var(--mut);grid-column:1/-1}
+.res{background:var(--verc);padding-block:clamp(56px,8vw,110px)}.res .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,90px);align-items:center}.res .t p{font-size:20px;margin-top:16px;max-width:36ch}.res form{background:#fff;padding:clamp(20px,3vw,38px)}
+.vis{padding-block:clamp(56px,8vw,110px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:20px}.dir{font:600 clamp(25px,2.7vw,36px)/1.25 "Playfair Display",serif;margin-bottom:14px}.hoy td{font-weight:700;color:var(--ver)}
+footer{background:var(--verc);padding:26px 0;font-size:15.5px}footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.carta .w,.alm .w,.res .w,.vis .w,.mar .w{grid-template-columns:minmax(0,1fr)}.sala{margin-inline:calc(-1*clamp(18px,4.5vw,60px));min-height:0}.sala img{position:static;height:clamp(260px,46vw,400px);object-position:50% 62%}.sala .fej{bottom:auto;top:10px}.hoja{margin:-90px 0 0}}
+@media(max-width:860px){:root{--hh:68px}
+.hero{--bar:calc(74px + env(safe-area-inset-bottom))}.esc{grid-template-columns:minmax(0,1fr)}.txt{padding:22px var(--g) 26px}.tela{min-height:min(100vw,620px)}.tela .area{bottom:0}.caja{--a:.8;--l:min(90vw,60vh);--l:min(95cqw,120cqh)}.pl{--d:var(--dm)}.tela .fej{font-size:11.5px;padding:4px 8px;right:8px;top:8px}.fej .lg,.viva .baja{display:none}
+.hero h1{font-size:clamp(36px,min(11.8vw,7.2svh),66px)}.hero .t p{margin:12px 0 18px}.bs .res-b{display:none}.bs{gap:10px}.bs .b{padding:0 14px}.hero .bs .sol{flex:1 1 130px;max-width:240px;font-size:16px;line-height:1.2;margin:0;padding:6px 12px}
+.pas{margin-top:26px}.tot{margin-top:8px;padding-top:8px;max-width:none}.tot p{font-size:15.5px}.tot b{display:inline;font-size:30px;margin-right:4px}.tot .beb{display:none}
+.viva .txt{position:absolute;inset:0 0 auto}.viva .hero .t,.viva .pas{inset:0 0 auto;padding:20px var(--g) 22px}
+.viva .pas{padding-block:14px 16px}.viva .pas li{font-size:clamp(28px,min(9.4vw,5.6svh),54px)}
+.viva .tela{position:absolute;inset:var(--pt,240px) 0 0}.viva .tela .area{inset:14px 0 var(--bar)}}
+@media(max-width:480px){.logo{gap:7px}.logo .sc{font-size:25px}.oval{width:58px;height:40px;font-size:20px}nav{gap:8px}nav .cta{padding:0 14px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Restaurante JM", "url": "https://porquefalla-canal.github.io/webs-de-barrio/p/jm-oltcn/", "image": "https://porquefalla-canal.github.io/webs-de-barrio/p/jm-oltcn/img/og.jpg", "telephone": "+34 963 73 95 32", "address": {"@type": "PostalAddress", "streetAddress": "Calle Pedro Aleixandre, 38", "postalCode": "46006", "addressLocality": "València", "addressCountry": "ES"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "07:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "07:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "07:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "07:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "07:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "13:00"}], "servesCuisine": "Cocina casera y marisco", "acceptsReservations": true}</script>
+</head>
+<body>
+<div class="pitch" lang="es"><div class="w"><span><b>Propuesta <span class="lg">de web </span>para Restaurante JM</b><span class="lg">, preparada por Webarri</span><span class="co">, con datos de ejemplo</span></span><span class="lg">Almuerzos, horario y fotos son de ejemplo</span></div></div>
+<header><div class="w"><a class="logo" href="#inicio" aria-label="Restaurante JM"><span class="oval">JM</span><span class="sc">Restaurant</span></a><nav aria-label="Main"><a href="#menu">Set lunch</a><a href="#mar">Seafood</a><a href="#almuerzo">Almuerzo</a><a href="#visitanos">Hours</a><a class="lang" href="../" hreflang="es" lang="es" aria-label="Español">ES</a><a class="b cta" href="#grupos">Book</a></nav></div></header>
+<section class="hero" id="inicio"><div class="esc" id="esc">
+  <div class="txt">
+    <div class="t" id="tit"><h1>Home cooking, different every day</h1><p>Set lunch, big sandwiches and seafood at Monteolivete’s long-standing local.</p><div class="bs"><a class="b dup" href="#menu">See today’s menu</a><a class="b c res-b" href="#grupos">Book a table</a><p class="sol">“Solete” award, Repsol Guide</p></div></div>
+    <div class="pas" id="pas"><ul id="pasos" aria-label="What the set lunch includes"><li>Salad,</li><li>starter,</li><li>main course</li><li>and dessert or coffee</li></ul><div class="tot" id="tot"><p><b>14 €</b> at the restaurant</p><p><b>13 €</b> to take away</p><p class="beb">Drinks are extra.</p></div></div>
+  </div>
+  <div class="tela" id="tela"><div class="pano"><div class="area"><div class="caja"><div class="hilo" id="hilo"></div></div></div></div>
+    <div class="area"><div class="caja"><div class="cam" id="cam">
+      <div class="pl" style="--x:19;--y:25;--dd:40;--dm:36"><img src="../img/ensalada.webp" width="900" height="900" alt="Salad with tomato and lettuce, seen from above" fetchpriority="high"></div>
+      <div class="pl" style="--x:80;--y:19;--dd:36;--dm:32"><img src="../img/crema.webp" width="640" height="640" alt="Bowl of creamy soup with seeds"></div>
+      <div class="pl" style="--x:54;--y:54;--dd:46;--dm:41"><img src="../img/pescado.webp" width="760" height="755" alt="Grilled fish with vegetables"></div>
+      <div class="pl" style="--x:17;--y:80;--dd:36;--dm:33"><img src="../img/postre.webp" width="620" height="595" alt="Crêpes with cream and strawberries"></div>
+      <div class="pl" style="--x:87;--y:84;--dd:28;--dm:26"><img src="../img/cafe.webp" width="460" height="465" alt="Cup of coffee on its saucer"></div>
+    </div></div></div>
+    <span class="fej">Sample photos</span><span class="baja" id="baja" aria-hidden="true">Scroll and we’ll set the table</span></div>
+</div></section>
+<section class="carta" id="menu"><div class="w">
+  <figure class="sala"><img src="../img/sala.webp" width="1700" height="1135" alt="Dining room with set tables next to a large window" loading="lazy"><figcaption class="fej">Sample photo</figcaption></figure>
+  <article class="hoja"><div><p class="sc">Restaurante JM</p><h2>Set lunch</h2><p class="f">Friday 16 October, as an example</p><div id="courses"></div><div class="pr2"><div><b>14 €</b><span>at the restaurant</span></div><div><b>13 €</b><span>to take away</span></div></div><p class="f" style="margin:16px 0 0">If you have any allergies, tell us when you order.</p></div></article>
+</div><div class="w" style="display:block"><p class="nota dup">Sample menu. On the real site it changes every morning.</p></div></section>
+<section class="mar" id="mar"><div class="w"><div><h2>From the sea, whatever came in today</h2><p>Ask at the bar what arrived today, or book and we’ll keep it for you.</p><a class="b c dup" href="#grupos">Book a table</a></div><ul><li>Seafood stew</li><li>Tellina clams</li><li>Small scallops</li><li>Octopus</li></ul><p class="nm dup">Dishes customers mention in their reviews.</p></div></section>
+<section class="alm" id="almuerzo"><div class="w">
+  <div><figure><img src="../img/bocadillo.webp" width="1100" height="733" alt="Baguette sandwich with lettuce and tomato on a wooden board" loading="lazy"><span class="fej" style="top:10px;bottom:auto">Sample photo</span></figure><div class="combo"><i>6,50 €</i><b>The full almuerzo</b><p>Any sandwich, peanuts and olives, a drink, and a cremaet or coffee.</p></div></div>
+  <div><h2>Almuerzo, the Valencian way</h2><p>The mid-morning meal Valencians never skip: a hot sandwich, peanuts, olives and a coffee with rum.</p><div class="tabs" id="tabs" role="tablist" aria-label="Almuerzo menu"></div><div id="items" role="tabpanel"></div><button type="button" class="alb" id="alb" aria-expanded="false">Show allergens</button><p class="aln" hidden></p><p class="nota dup" style="margin-top:18px">Sample sandwiches and prices.</p></div>
+</div></section>
+<section class="res" id="grupos"><div class="w"><div class="t"><h2>Book your table</h2><p>Weekday lunches, family celebrations or a seafood stew for two.</p><p>We’ll confirm your table on WhatsApp.</p></div>
+  <form id="f"><div class="fila"><label>People<input id="pax" type="number" min="1" max="20" value="4"></label><label>Date<input id="dia" type="date" required></label><label>For<select id="tipo"><option value="Comida">Lunch</option><option value="Almuerzo">Almuerzo</option></select></label></div><div class="fila"><label>Name<input id="nombre" required autocomplete="name"></label><label>Phone<input id="tel" type="tel" required autocomplete="tel"></label></div><label class="dup">Comments<textarea id="com" placeholder="Celebration, allergies, high chair"></textarea></label><button class="b" type="submit">Send booking by WhatsApp</button><div class="ok" role="status"></div></form></div></section>
+<section class="vis" id="visitanos"><div class="w"><div><h2>Opening hours</h2><table id="hours" class="junto"></table><p class="nota dup" style="margin-top:14px">Sample hours.</p></div><div><h2>Where we are</h2><p class="dir">Calle Pedro Aleixandre, 38<br>Monteolivete, València</p><p>Phone: <a href="tel:+34963739532" style="font-weight:700">963 73 95 32</a></p><p class="bs" style="margin-top:22px;padding:0"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurante%20JM%2C%20Calle%20Pedro%20Aleixandre%2038%2C%20Val%C3%A8ncia" target="_blank" rel="noopener">Get directions</a><a class="b c dup" href="#grupos">Book a table</a></p></div></div></section>
+<div class="fija" data-oc="#f"><a class="b c" href="tel:+34963739532">Call</a><a class="b" href="#grupos">Book a table</a></div>
+<footer><div class="w"><span>Restaurante JM. Monteolivete, València</span><span>Design proposal by Webarri · WhatsApp +34 627 264 723</span></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DIAS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MESES=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const ahora=new Date(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
+const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,May=s=>s[0].toUpperCase()+s.slice(1);
+const eur=v=>v.toFixed(2).replace('.',',')+' €',hh=h=>`${Math.floor(h)%24}:${p2(Math.round(h%1*60))}`;
+/* H: 7 días desde lunes; cada día es una lista de tramos [abre,cierra] (cierra puede pasar de 24) */
+const estado=H=>{const ay=H[(dsem+6)%7];for(const[,b]of ay)if(b>24&&horaN<b-24)return{ab:true,t:`Open until ${hh(b)}`};
+ for(const[a,b]of H[dsem])if(horaN>=a&&horaN<b)return{ab:true,t:`Open until ${hh(b)}`};
+ for(const[a]of H[dsem])if(horaN<a)return{ab:false,t:`Opens today at ${hh(a)}`};
+ for(let i=1;i<8;i++){const d=H[(dsem+i)%7];if(d.length)return{ab:false,t:`Closed. Opens ${i===1?'tomorrow':'on '+DIAS[((dsem+i)%7+1)%7]} at ${hh(d[0][0])}`}}return{ab:false,t:'Closed'}};
+const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} to ${hh(b)}`).join('<br>'):'Closed',D=i=>DIAS[(i+1)%7],fila=(n,t,c)=>`<tr${c?' class="hoy"':''}><td>${n}</td><td>${t}</td></tr>`;let o='';
+ if(el.classList.contains('junto')){o=fila('Today, '+D(dsem),f(H[dsem]),1);for(let i=0;i<7;){let j=i;while(j<6&&f(H[j+1])===f(H[i]))j++;o+=fila(May(D(i))+(j>i?(j===i+1?' and ':' to ')+D(j):''),f(H[i]));i=j+1}}
+ else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', today':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
+const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
+const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'We are closed that day. Please choose another.':'');if(c)i.reportValidity()});
+const fecha=v=>v?v.split('-').reverse().join('/'):'';
+/* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
+const bajada=(H,E,pinta,monta,quita)=>{const mq=matchMedia('(prefers-reduced-motion:reduce)');let on=false,obj=0,act=-1,raf=0,t0=0;
+const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
+const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
+const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q)quita()}if(on)monta();lee()};
+addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
+/* fotos que no se ven al entrar: se piden cuando la página ya ha cargado */
+const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,{once:true});
+cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
+/* botón que enseña u oculta los alérgenos de una lista */
+const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Hide allergens':'Show allergens';n.hidden=!v}};
+const M=[["Starters",["Creamy rice with pork ribs","Cream of pea soup","Caesar salad","Seafood tagliatelle"]],["Mains",["Scrambled eggs with cod and asparagus","Breaded chicken breast with mushroom sauce","Baby squid with young garlic","Chargrilled lamb leg steak"]],["Desserts",["Fresh pineapple","Layered ice-cream cake","Pan de Calatrava, a bread and caramel pudding","Fruit crème caramel"]]];
+$('courses').innerHTML=M.map(([t,l])=>`<h3>${t}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+const C={"Sandwiches":[["Blanco y negro","Pork sausage, black pudding and broad beans","4,50","gluten"],["Chivito","Pork loin, bacon, cheese, lettuce and tomato","5,50","gluten and milk"],["Tortilla de patatas","Spanish omelette, with or without onion","4,00","gluten and egg"],["Brascada","Beef, onion and cured ham","5,50","gluten"],["Pepito de ternera","Beef steak with green peppers","5,00","gluten"]],"On the side":[["Cacaus del collaret","Toasted peanuts","1,50","peanuts"],["Olivas partidas","Olives, dressed in-house","1,50"]],"Drinks":[["Cremaet","Coffee with flamed rum, sugar, cinnamon and lemon","2,50"],["Café o cortado","Espresso, plain or with a little milk","1,40"],["Caña","Small draught beer","1,80","gluten"],["Vermut","Spanish vermouth","2,50"]]};
+const K=Object.keys(C);let cur=K[0];
+const draw=()=>{$('tabs').innerHTML=K.map(k=>`<button type="button" role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('');$('items').innerHTML=C[cur].map(([n,d,p,a])=>`<div class="it"><b>${esc(n)}</b><i>${p} €</i>${d?`<span>${esc(d)}</span>`:''}<small class="al">${a?`Contains ${a}`:'To be confirmed'}</small></div>`).join('')};
+alerg($('alb'),$('items'),'Sample allergens. The kitchen provides the final list.');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;draw()}};
+$('tabs').onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;cur=K[(K.indexOf(cur)+k+K.length)%K.length];draw();$('tabs').querySelector('[aria-selected=true]').focus()};draw();
+const L=[7,17];const H=[[L],[L],[L],[L],[L],[[8,13]],[]];horario(H,$('hours'));$('dia').min=iso(ahora);soloAbierto($('dia'),H);
+/* Portada: la mesa se sirve al bajar. Sin JS o con «reducir movimiento» se ve la mesa ya puesta. */
+{const R=document.documentElement,H=$('inicio'),E=$('esc'),T=$('tit'),P=$('pas'),TO=$('tot'),TE=$('tela'),CA=$('cam'),HI=$('hilo'),BA=$('baja'),pl=[...CA.children],li=[...$('pasos').children],mq=matchMedia('(prefers-reduced-motion:reduce)'),mv=matchMedia('(max-width:860px)');
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
+/* de dónde llega cada plato (en % de la mesa), giro y tramo de la bajada */
+const V=[[70,18,40,0,0],[34,-88,-38,.2,.4],[96,16,46,.4,.6],[-10,92,-40,.6,.78],[40,70,60,.68,.86]];
+/* cámara: tramo, zoom, punto de la mesa que mira y dónde lo coloca */
+const K=[[0,1.78,19,25,50,46],[.2,1.66,19,25,46,47],[.4,1.36,50,22,50,38],[.6,1.14,52,38,50,44],[.8,1,50,50,50,50]];
+let on=false,obj=0,act=-1,raf=0,t0=0,d0=0,movil=false;
+const pinta=(p,e)=>{
+ let k=K.findIndex(x=>x[0]>p);k=k<0?K.length-1:k;const a=K[Math.max(0,k-1)],b=K[k],m=a===b?1:su(tr(p,a[0],b[0])),q=i=>a[i]+(b[i]-a[i])*m,z=q(1),x=q(4)-z*q(2),y=q(5)-z*q(3);
+ CA.style.transform=`translate3d(${x}%,${y}%,0) scale(${z})`;HI.style.transform=`translate3d(${x/4}%,${y/4}%,0) scale(${z})`;
+ pl.forEach((n,i)=>{const[dx,dy,g,s,f]=V[i],u=i?sal(tr(p,s,f)):e,r=1-u,w=100/n.style.getPropertyValue('--dd');n.style.transform=`translate3d(${dx*r*w}%,${dy*r*w}%,0) rotate(${g*r}deg) scale(${1+.3*r})`;n.style.opacity=cl(u*7)});
+ const s=su(tr(p,.03,.15)),c=su(tr(p,.13,.22));
+ T.style.cssText=`opacity:${1-s};transform:translate3d(0,${-46*s}px,0);visibility:${s>.98?'hidden':'visible'}`;
+ P.style.cssText=`opacity:${c};transform:translate3d(0,${30*(1-c)}px,0);visibility:${c>.02?'visible':'hidden'}`;
+ [.13,.3,.5,.68].forEach((v,i)=>li[i].classList.toggle('on',p>=v));
+ const o=su(tr(p,.8,.9));TO.style.cssText=`opacity:${o};transform:translate3d(0,${16*(1-o)}px,0)`;
+ TE.style.transform=movil?`translate3d(0,${d0*(1-su(tr(p,.04,.2)))}px,0)`:'';BA.style.opacity=p>.03?0:1};
+const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
+const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
+const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;R.classList.toggle('viva',q);if(!q)for(const n of[T,P,TO,TE,CA,HI,BA,...pl]){n.style.transform=n.style.opacity=n.style.visibility=''}}
+ movil=mv.matches;if(on&&movil){TE.style.setProperty('--pt',P.offsetHeight+'px');d0=Math.max(0,T.offsetHeight-P.offsetHeight)}lee()};
+addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()}
+enviado($('f'),()=>`On the real site, this button opens WhatsApp with the message already written in Spanish, so the restaurant understands it: «Reserva para ${$('pax').value} personas, ${$('tipo').value.toLowerCase()} el ${fecha($('dia').value)}, a nombre de ${$('nombre').value.trim()}». Nothing is sent from this proposal.`);
+}
+</script>
+<script>
+(()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
+(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
+const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu';nav.appendChild(btn);
+const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menu');p.inert=true;
+p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Close menu">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];
+for(const a of links){const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();p.querySelector('.sm-links').appendChild(c)}
+if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
+document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
+btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
+
+for(const l of document.querySelectorAll('[data-mas]')){const b=document.createElement('button'),n=+(l.className.match(/corta(\d)/)||[0,99])[1];b.type='button';b.className='vermas';b.textContent=l.dataset.mas;b.onclick=()=>{l.classList.add('abierta');b.hidden=true;l.children[n]&&(l.children[n].querySelector('button')||l.children[n]).focus?.({preventScroll:true})};l.after(b);const v=()=>{b.hidden=l.classList.contains('abierta')||l.children.length<=n};new MutationObserver(v).observe(l,{childList:true});v()}
+</script>
+</body>
+</html>
