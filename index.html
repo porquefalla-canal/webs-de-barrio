@@ -6,7 +6,7 @@
 <title>Webarri, webs para negocios de barrio</title>
 <meta name="description" content="Webarri: diseño de páginas web para tiendas y negocios locales en Monteolivete y València. Pensadas para el móvil, con reservas, carta o encargos. Precio cerrado y no pagas hasta que te guste.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231240e0'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23ffd02e'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Web de portafolio de Webarri, diseño de páginas web para tiendas locales y negocios que empiezan en Valencia. La portada pregunta si buscas una web para tu tienda y contestas eligiendo panadería, peluquería, restaurante u oficio, con fotos recortadas en grande; eso te lleva a una web de ejemplo de tu sector. Enseña cuatro demos (panadería, peluquería, restaurante, oficios), precios, extras, proceso de catorce días, preguntas y contacto por WhatsApp. Azul cobalto y amarillo.">
+<meta name="claude:search" content="Web de portafolio de Webarri, diseño de páginas web para tiendas locales y negocios que empiezan en Valencia. La portada pregunta si buscas una web para tu tienda y contestas eligiendo panadería, peluquería, restaurante, oficio o floristería, con fotos recortadas en grande; eso te lleva a una web de ejemplo de tu sector. Enseña cinco demos (panadería, peluquería, restaurante, oficios, floristería), precios, extras, proceso de catorce días, preguntas y contacto por WhatsApp. Azul cobalto y amarillo.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Webarri, webs para negocios de barrio">
 <meta property="og:description" content="Para tiendas y negocios de València. No pagas hasta que te guste.">
@@ -41,6 +41,7 @@ table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px so
 .sm-btn{display:none;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:var(--rc,8px);background:var(--smb,#0001);color:inherit;font-weight:600;font-size:16px}
 .sm-btn svg{width:20px;height:20px}
 header nav a,.logo,.sm-btn{white-space:nowrap}
+header nav a.lang.lang{display:inline-grid!important;place-items:center;min-width:46px;min-height:46px;border-radius:var(--rc,8px);box-shadow:inset 0 0 0 1.5px var(--borde,#0003);font-weight:700;font-size:16px;text-decoration:none}
 @media(max-width:480px){.sm-btn{padding:0 13px;font-size:0;gap:0}.sm-btn svg{width:24px;height:24px}}
 @media(max-width:860px){.sm-btn{display:inline-flex}header nav a:not(.cta){display:none!important}}
 @media(max-width:369px){header nav .cta{display:none!important}}
@@ -53,6 +54,22 @@ header nav a,.logo,.sm-btn{white-space:nowrap}
 .sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
 .sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
 body{overflow-x:clip}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
+/* menos cosas en el móvil: lo que ya está en los botones fijos no se repite, y las listas largas se despliegan */
+.pitch .co,.vermas{display:none}
+@media(max-width:860px){.pitch .lg{display:none}.pitch .co{display:inline}.pitch{font-size:13px}.pitch .w{padding-block:7px}.pitch span{gap:0}}
+@media(max-width:860px) and (min-height:480px){body:has(.fija) .dup{display:none!important}}
+@media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
+.vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
+@media(max-width:380px){.pitch{font-size:12px}}
+/* alérgenos: ocultos hasta que se piden */
+.alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
+.al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
 :root{color-scheme:light;--az:#1240e0;--azo:#0b2ca3;--azc:#e8edff;--am:#ffd02e;--tinta:#0d1433;--mut:#4d5677;--foco:#1240e0;--borde:#0d143324;--rc:8px;--smp:#ffd02e;--smi:#0d1433;--smc:#1240e0}
 body{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:18px;color:var(--tinta);background:#fff}
 h1,h2,h3{font-weight:800;line-height:.98;letter-spacing:-.045em}h2{font-size:clamp(40px,6vw,88px)}h3{letter-spacing:-.03em}
@@ -65,11 +82,12 @@ nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-wei
 .ini h1{font-size:min(8.2vw,111px);line-height:.95;letter-spacing:-.055em;color:var(--az)}
 .ini .p{display:flex;justify-content:space-between;align-items:baseline;gap:8px 40px;margin-top:clamp(12px,2vh,22px)}
 .ini .q{font-weight:700;font-size:clamp(23px,2.6vw,38px);line-height:1.12;letter-spacing:-.03em}.ini .h{font-size:18px;color:var(--mut)}.ini .h a{color:var(--az);font-weight:700}
-.quien{display:grid;grid-template-columns:repeat(4,1fr);flex:1 1 330px;min-height:330px;max-height:calc(24.5vw + 66px);margin-top:clamp(52px,8vh,96px)}
+.quien{display:grid;grid-template-columns:repeat(5,1fr);flex:1 1 330px;min-height:330px;max-height:calc(24.5vw + 66px);margin-top:clamp(52px,8vh,96px)}
 .quien a{position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--c)}
 .quien span{position:relative;flex:1;min-height:0}
 .quien a:nth-child(2){z-index:1}.quien img{position:absolute;left:var(--x,50%);bottom:0;height:var(--a,118%);width:var(--an,120%);max-width:none;object-fit:contain;object-position:50% 100%;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .quien .pl img{height:100%;width:min(100%,600px);bottom:0;object-position:50% 58%;filter:drop-shadow(0 22px 20px #0d143340)}
+.quien .fl span{clip-path:inset(-40% 0 0)}.quien .fl img{height:var(--fa,136%);width:auto;left:var(--fx,50%);bottom:-15%;transform:translateX(-35.5%);transform-origin:35.5% 100%}.quien a.fl:hover img{transform:translateX(-35.5%) scale(1.045)}
 .quien b{position:relative;background:#ffffffa6;padding:17px clamp(12px,1.6vw,26px) 19px;font-size:clamp(18px,1.75vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.1;transition:background .2s,color .2s}
 .quien a:hover b,.quien a:focus-visible b{background:var(--az);color:#fff}.quien a:hover img{transform:translateX(-50%) scale(1.045)}.quien a:focus-visible{outline-offset:-4px}
 .hero{background:var(--fondo,#ffd02e);transition:background .45s;overflow:clip}
@@ -98,14 +116,14 @@ nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-wei
 .dir a{display:block;font-weight:800;font-size:clamp(23px,2.4vw,34px);letter-spacing:-.035em;padding:14px 0;border-top:2px solid var(--tinta);text-decoration:none;overflow-wrap:anywhere}.dir a:hover{color:var(--az)}.dir{margin-top:30px;border-bottom:2px solid var(--tinta)}.dir small{display:block;font-weight:500;font-size:16px;letter-spacing:0}
 footer{padding:28px 0;font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 @media(max-width:960px){.hero .w,.fila2 .w,.fila2:nth-child(even) .w,.ext,.faq .w,.con .w{grid-template-columns:minmax(0,1fr)}.hero .w{min-height:0}.hero p{min-height:0}.fila2:nth-child(even) .nave{order:0}.pks{grid-template-columns:minmax(0,1fr);gap:10px}.pk.r{order:-1}.prom ul,.pro ol{grid-template-columns:1fr 1fr}.esc{margin:0 0 0 5%}.pro li{min-height:210px}.fila2 .nave{grid-row:1}}
-@media(max-width:900px){.ini h1{font-size:clamp(50px,17.4vw,118px);line-height:.88}.ini .p{display:block}.ini .h{margin-top:8px}.quien{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;row-gap:34px;max-height:calc(96vw + 160px);min-height:440px;margin-top:54px}.quien b{padding:12px 14px 14px;font-size:18px}.quien a{min-height:196px}}
+@media(max-width:900px){.ini h1{font-size:clamp(50px,17.4vw,118px);line-height:.88}.ini .p{display:block}.ini .h{margin-top:8px}.quien{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;row-gap:34px;flex:1 0 auto;max-height:none;min-height:0;margin-top:54px}.quien a.fl{grid-column:1/-1}.quien .fl img,.quien a.fl:hover img{height:158%;left:auto;right:-1px;bottom:-22%;transform:none}.quien b{padding:12px 14px 14px;font-size:18px}.quien a{min-height:196px}}
 @media(max-width:560px){.pro ol{grid-template-columns:1fr}.pro li{min-height:0}.pro h3{padding-top:10px}.logo{font-size:27px}nav .cta{padding:0 13px;font-size:16px}nav{gap:8px}.sel button{padding:0 16px}.hero h2{font-size:clamp(36px,12.4vw,72px)}}
 </style>
 </head>
 <body>
 <header><div class="w"><a class="logo" href="#inicio">Webarri</a><nav aria-label="Principal"><a href="#trabajos">Ejemplos</a><a href="#precios">Precios</a><a href="#proceso">Cómo trabajo</a><a href="#preguntas">Preguntas</a><a class="b cta" href="#contacto" data-t="Pedir presupuesto">Presupuesto</a></nav></div></header>
 <section class="ini" id="inicio"><div class="w"><h1>Una web para tu negocio</h1><div class="p"><p class="q">¿Estás buscando una web para tu tienda?</p><p class="h">Elige la tuya y mira un ejemplo. ¿No&nbsp;está? <a href="#contacto">Cuéntamelo</a></p></div></div>
-  <div class="quien" id="quien"><a href="#ejemplo" data-i="0" style="--c:#ffd02e"><span class="pl"><img src="img/q-pan.webp" width="899" height="681" alt="" fetchpriority="high"></span><b>Tengo una panadería</b></a><a href="#ejemplo" data-i="1" style="--c:#ffb7c9"><span><img src="img/q-pelo.webp" width="686" height="642" alt=""></span><b>Tengo una peluquería</b></a><a href="#ejemplo" data-i="2" style="--c:#a4e3df"><span class="pl"><img src="img/q-plato.webp" width="946" height="536" alt=""></span><b>Tengo un restaurante</b></a><a href="#ejemplo" data-i="3" style="--c:#ff9a45"><span style="--a:114%;--an:108%;--x:46%"><img src="img/q-oficio.webp" width="900" height="881" alt=""></span><b>Tengo un taller u oficio</b></a></div></section>
+  <div class="quien" id="quien"><a href="#ejemplo" data-i="0" style="--c:#ffd02e"><span class="pl"><img src="img/q-pan.webp" width="899" height="681" alt="" fetchpriority="high"></span><b>Tengo una panadería</b></a><a href="#ejemplo" data-i="1" style="--c:#ffb7c9"><span><img src="img/q-pelo.webp" width="686" height="642" alt=""></span><b>Tengo una peluquería</b></a><a href="#ejemplo" data-i="2" style="--c:#a4e3df"><span class="pl"><img src="img/q-plato.webp" width="946" height="536" alt=""></span><b>Tengo un restaurante</b></a><a href="#ejemplo" data-i="3" style="--c:#ff9a45"><span style="--a:114%;--an:108%;--x:46%"><img src="img/q-oficio.webp" width="900" height="881" alt=""></span><b>Tengo un taller u oficio</b></a><a href="#ejemplo" data-i="4" class="fl" style="--c:#b7c3ff"><span><img src="img/q-flor.webp" width="1100" height="1125" alt=""></span><b>Tengo una floristería</b></a></div></section>
 <section class="prom"><div class="w"><ul><li>Lista en unas dos semanas</li><li>Precio cerrado desde el primer día</li><li>No pagas hasta que te guste</li><li>Pensada primero para el móvil</li></ul></div></section>
 <section class="hero" id="ejemplo"><div class="w"><div><h2><span>Una web para</span><span id="para" aria-live="polite">tu panadería</span></h2><div class="sel" id="sel" role="group" aria-label="Elige tu tipo de negocio"></div><p id="que"></p><div class="bs"><a class="b" href="#contacto" id="pedir">Pedir presupuesto</a><a class="b c" id="ver" href="demos/panaderia/">Abrir este ejemplo</a></div></div>
   <div class="esc" id="esc"><div class="nave"><i id="url">laespiga.example</i><img id="cd" src="img/capturas/panaderia.webp" width="1200" height="750" alt="Web de ejemplo de una panadería" fetchpriority="high"></div><div class="movil"><img id="cm" src="img/capturas/panaderia-movil.webp" width="520" height="1067" alt=""></div></div></div></section>
@@ -130,16 +148,31 @@ const estado=H=>{const ay=H[(dsem+6)%7];for(const[,b]of ay)if(b>24&&horaN<b-24)r
  for(const[a,b]of H[dsem])if(horaN>=a&&horaN<b)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
  for(const[a]of H[dsem])if(horaN<a)return{ab:false,t:`Abre hoy a las ${hh(a)}`};
  for(let i=1;i<8;i++){const d=H[(dsem+i)%7];if(d.length)return{ab:false,t:`Cerrado. Abre ${i===1?'mañana':'el '+DIAS[((dsem+i)%7+1)%7]} a las ${hh(d[0][0])}`}}return{ab:false,t:'Cerrado'}};
-const horario=(H,el)=>{el.innerHTML='<tbody>'+H.map((d,i)=>`<tr${i===dsem?' class="hoy"':''}><td>${May(DIAS[(i+1)%7])}${i===dsem?', hoy':''}</td><td>${d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado'}</td></tr>`).join('')+'</tbody>'};
+const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado',D=i=>DIAS[(i+1)%7],fila=(n,t,c)=>`<tr${c?' class="hoy"':''}><td>${n}</td><td>${t}</td></tr>`;let o='';
+ if(el.classList.contains('junto')){o=fila('Hoy, '+D(dsem),f(H[dsem]),1);for(let i=0;i<7;){let j=i;while(j<6&&f(H[j+1])===f(H[i]))j++;o+=fila(May(D(i))+(j>i?(j===i+1?' y ':' a ')+D(j):''),f(H[i]));i=j+1}}
+ else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
 const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
 const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
 const fecha=v=>v?v.split('-').reverse().join('/'):'';
+/* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
+const bajada=(H,E,pinta,monta,quita)=>{const mq=matchMedia('(prefers-reduced-motion:reduce)');let on=false,obj=0,act=-1,raf=0,t0=0;
+const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
+const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
+const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q){cancelAnimationFrame(raf);raf=0;quita()}}if(on)monta();lee()};
+addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
+/* fotos que no se ven al entrar: se piden cuando la página ya ha cargado */
+const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,{once:true});
+cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
+/* botón que enseña u oculta los alérgenos de una lista */
+const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
 /* Tus datos de contacto. WhatsApp con prefijo, sin + ni espacios */
 const CONTACTO={whatsapp:"34627264723",telefono:"+34 627 264 723",email:"debarrioweb@gmail.com"};
 const D=[{k:"panaderia",b:"Panadería",p:"tu panadería",n:"La Espiga",u:"laespiga.example",f:"#ffd02e",c:"#dfeafb",t:"Tienda",q:"Tus productos con foto y precio, los encargos por adelantado y las horas a las que sale el pan.",d:"Una panadería que quiere vender más por encargo.",l:["Productos con filtros y cesta","Hornadas del día y «abierto ahora»","Encargos con día y hora de recogida"]},
 {k:"peluqueria",b:"Peluquería",p:"tu peluquería",n:"Estudio Tijera",u:"estudiotijera.example",f:"#ffb7c9",c:"#fbd6df",t:"Peluquería o estética",q:"Citas online a cualquier hora, sin coger el teléfono en mitad de un corte.",d:"Un salón que quiere dejar de coger el teléfono para dar citas.",l:["Primeros huecos libres en la portada","Se elige el look por la foto","Reserva con servicio, persona, día y hora"]},
 {k:"restaurante",b:"Restaurante o bar",p:"tu restaurante",n:"Taberna Marea",u:"tabernamarea.example",f:"#a4e3df",c:"#cdeeeb",t:"Restaurante o bar",q:"La carta siempre al día, con alérgenos, y mesas reservadas también cuando está cerrado.",d:"Un restaurante que quiere enseñar su carta y llenar mesas.",l:["Carta con fotos y filtros de alérgenos","Menú del día","Reserva que dice a qué hora hay más sitio"]},
-{k:"oficios",b:"Taller u oficio",p:"tu oficio",n:"Llave Fija",u:"llavefija.example",f:"#ff9a45",c:"#ffdcbd",t:"Servicios (taller, academia, clínica)",q:"Que te encuentren, vean cuánto cuesta y te llamen con un toque.",d:"Fontanería y electricidad, con menos llamadas solo para pedir precio.",l:["Calculadora de precio orientativo","Llamar y WhatsApp siempre a mano","Presupuesto con foto de la avería"]}];
+{k:"oficios",b:"Taller u oficio",p:"tu oficio",n:"Llave Fija",u:"llavefija.example",f:"#ff9a45",c:"#ffdcbd",t:"Servicios (taller, academia, clínica)",q:"Que te encuentren, vean cuánto cuesta y te llamen con un toque.",d:"Fontanería y electricidad, con menos llamadas solo para pedir precio.",l:["Calculadora de precio orientativo","Llamar y WhatsApp siempre a mano","Presupuesto con foto de la avería"]},
+{k:"floristeria",b:"Floristería",p:"tu floristería",n:"Siete Tallos",u:"sietetallos.example",f:"#b7c3ff",c:"#dde3ff",t:"Tienda",q:"Ramos con foto y precio, y encargos a cualquier hora, también para San Valentín.",d:"Una floristería que quiere recibir encargos sin soltar las tijeras.",l:["El cliente monta su ramo y ve el precio","Su mensaje, escrito en la tarjeta","Aviso de San Valentín y el Día de la Madre"]}];
 let i0=0;const pinta=()=>$('sel').innerHTML=D.map((x,i)=>`<button type="button" aria-pressed="${i===i0}" data-i="${i}">${x.b}</button>`).join('');
 const elige=(i,an)=>{i0=i;const x=D[i];pinta();document.querySelector('.hero').style.setProperty('--fondo',x.f);$('para').textContent=x.p;$('que').textContent=x.q;$('ver').href=`demos/${x.k}/`;$('url').textContent=x.u;$('cd').src=`img/capturas/${x.k}.webp`;$('cd').alt=`Web de ejemplo: ${x.n}`;$('cm').src=`img/capturas/${x.k}-movil.webp`;if(an){$('esc').classList.remove('cambia');void $('esc').offsetWidth;$('esc').classList.add('cambia');$('sel').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
 elige(0);$('sel').onclick=e=>{const b=e.target.closest('button');if(b)elige(+b.dataset.i,1)};$('quien').onclick=e=>{const a=e.target.closest('a');if(a){elige(+a.dataset.i);$('tipo').value=D[i0].t}};$('pedir').onclick=()=>{$('tipo').value=D[i0].t};
@@ -157,7 +190,8 @@ $('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();location.hre
 }
 </script>
 <script>
-(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta),root=document.documentElement;
+(()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
+(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
 const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
 p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];
@@ -166,6 +200,8 @@ if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getA
 document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
 btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
+
+for(const l of document.querySelectorAll('[data-mas]')){const b=document.createElement('button'),n=+(l.className.match(/corta(\d)/)||[0,99])[1];b.type='button';b.className='vermas';b.textContent=l.dataset.mas;b.onclick=()=>{l.classList.add('abierta');b.hidden=true;l.children[n]&&(l.children[n].querySelector('button')||l.children[n]).focus?.({preventScroll:true})};l.after(b);const v=()=>{b.hidden=l.classList.contains('abierta')||l.children.length<=n};new MutationObserver(v).observe(l,{childList:true});v()}
 </script>
 </body>
 </html>

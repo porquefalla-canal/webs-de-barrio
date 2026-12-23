@@ -206,7 +206,7 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t
 const bajada=(H,E,pinta,monta,quita)=>{const mq=matchMedia('(prefers-reduced-motion:reduce)');let on=false,obj=0,act=-1,raf=0,t0=0;
 const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
 const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
-const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q)quita()}if(on)monta();lee()};
+const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q){cancelAnimationFrame(raf);raf=0;quita()}}if(on)monta();lee()};
 addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
 /* fotos que no se ven al entrar: se piden cuando la página ya ha cargado */
 const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,{once:true});
