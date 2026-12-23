@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carnes Picazo</title>
+<meta name="description" content="Carnicería y charcutería en Monteolivete, València. Precios del día y encargos.">
+<meta name="claude:search" content="Propuesta de web para Carnes Picazo, carnicería y charcutería en Monteolivete, Valencia. Al bajar van pasando las piezas y la etiqueta de la balanza marca el peso y el precio. Incluye una calculadora de cuánta carne hace falta para barbacoa, puchero o paella, precios del mostrador, encargo por WhatsApp para recoger, horario y dirección. Blanca, roja y azul marino.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Propuesta de web para Carnes Picazo">
+<meta property="og:description" content="Preparada por Webarri.">
+<meta property="og:image" content="https://porquefalla-canal.github.io/webs-de-barrio/p/picazo-v75je/img/og.jpg">
+<meta property="og:url" content="https://porquefalla-canal.github.io/webs-de-barrio/p/picazo-v75je/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;700;900&family=Chivo+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0;min-width:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
+:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:grid;gap:6px;min-width:0;font-weight:600;font-size:15px}
+input,select,textarea{width:100%;min-width:0;min-height:52px;padding:10px 14px;background:#fff;border:1.5px solid var(--borde,#0003);border-radius:var(--rc,8px);font-weight:400;font-size:17px}
+textarea{min-height:96px;resize:vertical}
+.fila{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+form{display:grid;gap:14px}
+.ok{display:none;padding:14px 16px;border-radius:var(--rc,8px);background:var(--okbg,#e6f6ea);color:#103d1f;font-size:16px}
+.b{text-align:center;line-height:1.2}
+table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px solid var(--borde,#0002);vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pitch{font-size:14px;line-height:1.4}.pitch .w{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;padding-block:9px}
+.fej{position:absolute;right:10px;bottom:10px;background:#fff;color:#1a1a1a;font:500 12.5px/1.3 system-ui,sans-serif;padding:5px 9px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* menú lateral */
+.sm-btn{display:none;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:var(--rc,8px);background:var(--smb,#0001);color:inherit;font-weight:600;font-size:16px}
+.sm-btn svg{width:20px;height:20px}
+header nav a,.logo,.sm-btn{white-space:nowrap}
+header nav a.lang.lang{display:inline-grid!important;place-items:center;min-width:46px;min-height:46px;border-radius:var(--rc,8px);box-shadow:inset 0 0 0 1.5px var(--borde,#0003);font-weight:700;font-size:16px;text-decoration:none}
+@media(max-width:480px){.sm-btn{padding:0 13px;font-size:0;gap:0}.sm-btn svg{width:24px;height:24px}}
+@media(max-width:860px){.sm-btn{display:inline-flex}header nav a:not(.cta){display:none!important}}
+@media(max-width:369px){header nav .cta{display:none!important}}
+.sm-veil{position:fixed;inset:0;background:#0006;opacity:0;pointer-events:none;transition:opacity .25s;z-index:1000}
+.sm-panel{position:fixed;inset:0 0 0 auto;width:min(84vw,350px);background:var(--smp,#fff);color:var(--smi,#141414);z-index:1001;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.sm-open .sm-veil{opacity:1;pointer-events:auto}.sm-open .sm-panel{transform:none;visibility:visible}
+.sm-head{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 14px 24px;font-weight:700;font-size:18px}
+.sm-x{width:46px;height:46px;border:0;border-radius:var(--rc,8px);background:#0001;font-size:26px;line-height:1}
+.sm-links{display:flex;flex-direction:column;padding:4px 0;overflow:auto}
+.sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
+.sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
+body{overflow-x:clip}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
+/* menos cosas en el móvil: lo que ya está en los botones fijos no se repite, y las listas largas se despliegan */
+.pitch .co,.vermas{display:none}
+@media(max-width:860px){.pitch .lg{display:none}.pitch .co{display:inline}.pitch{font-size:13px}.pitch .w{padding-block:7px}.pitch span{gap:0}}
+@media(max-width:860px) and (min-height:480px){body:has(.fija) .dup{display:none!important}}
+@media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
+.vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
+@media(max-width:380px){.pitch{font-size:12px}}
+/* alérgenos: ocultos hasta que se piden */
+.alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
+.al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+/* piezas comunes de las propuestas nuevas; cada página las viste con sus variables */
+:root{color-scheme:light;--hh:80px}html{scroll-padding-top:calc(var(--hh) - 1px)}
+body{color:var(--tinta);background:var(--fondo,#fff)}
+.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:var(--rc);background:var(--pri);color:#fff;font-weight:700;font-size:18px;text-decoration:none}.b:hover{background:var(--prio)}.b.c{background:#fff;color:var(--pri);box-shadow:inset 0 0 0 2px currentColor}
+.pitch{background:#fff;color:#1b1b1b}
+header{position:sticky;top:0;z-index:20;background:var(--cab,#fff)}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
+.logo{text-decoration:none}nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}nav .cta{min-height:48px;padding:0 22px;font-size:17px}
+.hero{position:relative}.esc{position:relative;overflow:clip;height:calc(100svh - var(--hh));min-height:540px;max-height:1200px;--bar:0px;--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2))}
+.viva .esc{position:sticky;top:var(--hh);min-height:0}.esc .fej{z-index:9}
+.s{padding-block:clamp(54px,7.6vw,112px)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:26px 0 20px;scrollbar-width:none}.tabs button{flex:none;border:0;border-radius:var(--rc);min-height:54px;padding:0 22px;background:var(--tab,#fff);font-weight:700}.tabs [aria-selected=true]{background:var(--tabs,var(--pri));color:#fff}
+.ds{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,80px)}.ds article{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:18px 0;border-top:1.5px solid var(--linea,var(--borde));align-content:start}.ds h3{font-size:23px;line-height:1.15}.ds i{font-style:normal;font-weight:700;font-size:21px;color:var(--pri);white-space:nowrap}.ds p{color:var(--mut);max-width:46ch;grid-column:1/-1}
+.nota{color:var(--mut);font-size:15.5px;margin-top:22px}
+.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:20px}.dir{font-weight:700;font-size:clamp(23px,2.4vw,32px);line-height:1.2;margin-bottom:12px}.hoy td{font-weight:800;color:var(--pri)}.bs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+footer{background:var(--pieb,#fff);color:var(--piet,inherit)}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding-block:24px;font-size:15.5px}
+.cont{display:inline-grid;grid-template-columns:52px 56px 52px;align-items:center;text-align:center;border-radius:var(--rc);box-shadow:inset 0 0 0 1.5px var(--borde);background:#fff;color:var(--tinta)}.cont button{height:52px;border:0;background:none;font-size:26px;font-weight:700;line-height:1}.cont b,.cont output{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:860px){:root{--hh:66px}nav{gap:8px}.ds,.vis .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px) and (min-height:480px){.esc{--bar:calc(74px + env(safe-area-inset-bottom))}}
+@media(max-width:480px){nav .cta{padding:0 14px;font-size:16px}.tabs button{padding:0 18px}}
+:root{--pri:#cf1028;--prio:#a30b1e;--az:#dbe8f3;--tinta:#0d1f3c;--mut:#48597a;--borde:#0d1f3c2e;--linea:#0d1f3c44;--foco:#0d1f3c;--rc:6px;--cab:#fff;--smp:#fff;--smi:#0d1f3c;--smc:#cf1028;--tab:#fff;--pieb:#0d1f3c;--piet:#fff}
+body{font-family:Chivo,system-ui,sans-serif;font-size:18px}
+h1,h2,.logo{font-weight:900;line-height:.93;letter-spacing:-.045em}h2{font-size:clamp(37px,5.2vw,76px)}h3{font-weight:700;letter-spacing:-.02em}
+.logo{font-size:28px;color:var(--pri)}
+.esc{background:var(--az)}.esc::before{content:"";position:absolute;inset:0;background:url(img/papel.webp) 50%/700px auto;mix-blend-mode:multiply;opacity:.75}
+.tx{position:absolute;left:var(--g);top:calc((100% - var(--bar))*.5);translate:0 -50%;width:min(42vw,600px);z-index:4}.hero h1{font-size:clamp(60px,min(9vw,19svh),152px)}.tx p{font-size:clamp(18px,1.6vw,22px);font-weight:500;margin:clamp(12px,2.6svh,24px) 0;max-width:28ch}
+.pz{position:absolute;left:69%;top:calc((100% - var(--bar))*.45);width:var(--w);translate:-50% -50%;visibility:hidden;will-change:transform}.pz img{width:100%;filter:drop-shadow(0 22px 20px #0d1f3c66)}.pz.a{--w:min(48vw,88svh)}.pz.b{--w:min(44vw,80svh)}.pz.c{--w:min(29vw,54svh);visibility:visible}
+.eti{position:absolute;right:max(3vw,calc((100vw - 1300px)/2));bottom:calc(var(--bar) + 6%);width:clamp(290px,25vw,370px);background:#fff;border-radius:5px;box-shadow:0 2px 3px #0d1f3c40,0 18px 28px -12px #0d1f3c80;rotate:2.5deg;z-index:5;overflow:hidden}.eti>b{display:block;background:var(--pri);color:#fff;padding:8px 16px;font-weight:900;font-size:17px}.eti>p{padding:12px 16px 4px;font-weight:700;font-size:20px;line-height:1.2}.eti dl{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:6px 16px 12px}.eti dt{font-size:14px;color:var(--mut)}.eti dd{font:700 20px/1.2 "Chivo Mono",monospace;letter-spacing:-.04em}.eti .im{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;border-top:2px solid var(--tinta);padding-top:8px;margin-top:4px}.eti .im dd{white-space:nowrap;font-size:clamp(33px,2.9vw,42px);line-height:1;color:var(--pri)}.eti i{height:34px;width:96px;background:repeating-linear-gradient(90deg,#0d1f3c 0 2px,#fff 2px 5px,#0d1f3c 5px 6px,#fff 6px 8px,#0d1f3c 8px 11px,#fff 11px 13px)}
+.hero .fej{right:auto;left:var(--g)}.viva .hero{height:360vh}
+.cal .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,96px);align-items:start}.q{display:grid;gap:26px;margin-top:28px}.q b{display:block;margin-bottom:10px}.op{display:flex;flex-wrap:wrap;gap:8px}.op button{min-height:54px;padding:0 20px;border:0;border-radius:var(--rc);background:var(--az);font-weight:700}.op [aria-pressed=true]{background:var(--tinta);color:#fff}
+.lis{background:var(--az);border-radius:var(--rc);padding:clamp(22px,3vw,42px)}.lis li{display:grid;grid-template-columns:1fr auto 86px;gap:14px;padding:12px 0;border-bottom:1.5px solid var(--borde);font-size:19px}.lis li span:nth-child(n+2){font-family:"Chivo Mono",monospace;font-size:17px;letter-spacing:-.03em;text-align:right}.lis .t{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0;font-weight:700}.lis .t b{font-size:clamp(38px,4vw,58px);font-weight:900;letter-spacing:-.045em;line-height:1;color:var(--pri)}.lis .b{width:100%}
+.carta{background:var(--az)}
+.enc{background:var(--pri);color:#fff}.enc .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,6vw,90px);align-items:center}.enc p.i{font-size:20px;margin-top:18px;max-width:32ch}.enc form{background:#fff;color:var(--tinta);border-radius:var(--rc);padding:clamp(22px,3vw,42px)}.enc textarea{min-height:120px}
+@media(max-width:860px){.cal .w,.enc .w{grid-template-columns:minmax(0,1fr)}.logo{font-size:25px}
+.tx{top:clamp(14px,3svh,32px);translate:none;width:auto;right:var(--g)}.hero h1{font-size:clamp(48px,min(17.2vw,9.6svh),116px)}.hero h1 br{display:none}.tx p{margin:8px 0 0;max-width:none;font-size:clamp(15px,4.3vw,20px)}.tx .b{display:none}
+.pz{left:50%;top:calc((100% - var(--bar))*.51)}.pz.a{--w:min(92vw,52svh)}.pz.b{--w:min(80vw,42svh)}.pz.c{--w:min(54vw,30svh)}.eti{right:var(--g);bottom:calc(var(--bar) + 40px);width:min(76vw,300px)}.eti>p{font-size:18px;padding-top:8px}.eti>b{padding:5px 16px;font-size:15px}.eti dl{padding-bottom:9px}.eti dd{font-size:17px}.eti .im dd{font-size:31px}
+.hero .fej{bottom:calc(var(--bar) + 6px);font-size:11.5px;left:10px}}
+@media(max-width:860px) and (max-height:640px){.eti dl>div:not(.im){display:none}.eti i{width:64px}.tx p{display:none}}
+@media(max-width:480px){.op button{padding:0 16px}.lis li{grid-template-columns:1fr auto 74px;gap:10px;font-size:18px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ButcherShop", "name": "Carnes Picazo", "url": "https://porquefalla-canal.github.io/webs-de-barrio/p/picazo-v75je/", "image": "https://porquefalla-canal.github.io/webs-de-barrio/p/picazo-v75je/img/og.jpg", "telephone": "+34 963 95 42 66", "address": {"@type": "PostalAddress", "streetAddress": "Carrer de Lluís Oliag, 50", "postalCode": "46006", "addressLocality": "València", "addressCountry": "ES"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "08:30", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "17:00", "closes": "20:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "08:30", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "17:00", "closes": "20:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "08:30", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "17:00", "closes": "20:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "08:30", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "17:00", "closes": "20:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "17:00", "closes": "20:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "14:30"}]}</script>
+</head>
+<body>
+<div class="pitch"><div class="w"><span><b>Propuesta <span class="lg">de web </span>para Carnes Picazo</b><span class="lg">, preparada por Webarri</span><span class="co">, con datos de ejemplo</span></span><span class="lg">Productos, precios, horario y fotos de ejemplo</span></div></div>
+<header><div class="w"><a class="logo" href="#inicio">Carnes Picazo</a><nav aria-label="Principal"><a href="#cuanto">Cuánto comprar</a><a href="#mostrador">Precios</a><a href="#visitanos">Horario</a><a class="b cta" href="#encargar" data-t="Hacer un encargo">Encargar</a></nav></div></header>
+<section class="hero" id="inicio"><div class="esc" id="esc">
+  <div class="pz a"><img src="img/entrecot.webp" width="1300" height="902" alt="" fetchpriority="high"></div><div class="pz b"><img src="img/chuletas.webp" width="1119" height="1022" alt=""></div><div class="pz c"><img src="img/filete.webp" width="760" height="947" alt="Pieza de ternera para filetes"></div>
+  <div class="tx"><h1>¿Qué te<br> pongo?</h1><p>Carnicería y charcutería en Monteolivete.</p><a class="b" href="#encargar">Hacer un encargo</a></div>
+  <div class="eti" aria-hidden="true"><b>Carnes Picazo</b><p id="en">Ternera para filetes</p><dl><div><dt>Peso</dt><dd id="ek">0,650 kg</dd></div><div><dt>Precio por kilo</dt><dd id="ep">15,90 €</dd></div><div class="im"><i></i><dd id="ei">10,34 €</dd></div></dl></div>
+  <span class="fej">Fotos y precios de ejemplo</span>
+</div></section>
+<section class="s cal" id="cuanto"><div class="w"><div><h2>¿Cuánta carne hace falta?</h2><div class="q"><div><b id="l1">Voy a hacer</b><div class="op" id="plan" role="group" aria-labelledby="l1"></div></div><div><b id="l2">Para</b><div class="cont" role="group" aria-labelledby="l2"><button type="button" id="menos" aria-label="Una persona menos">−</button><output id="n">6</output><button type="button" id="mas" aria-label="Una persona más">+</button></div></div></div></div><div class="lis" aria-live="polite"><ul id="lista"></ul><p class="t"><span>Unos</span><b id="tot"></b></p><a class="b" href="#encargar" id="pasa">Pasarlo a mi encargo</a></div></div></section>
+<section class="s carta" id="mostrador"><div class="w"><h2>Hoy en el mostrador</h2><div class="tabs" role="tablist" aria-label="Secciones del mostrador" id="tabs"></div><div class="ds corta4" data-mas="Ver todos" id="dishes" role="tabpanel"></div><p class="nota dup">Productos y precios de ejemplo. Se cambian desde el móvil en un minuto.</p></div></section>
+<section class="s enc" id="encargar"><div class="w"><div><h2>Encárgalo y pasa a por él</h2><p class="i">Cortado como lo quieras y sin esperar turno.</p></div><form id="f"><label>Qué necesitas<textarea id="que" required placeholder="1 kg de carne picada y 4 chuletas de cordero, finas"></textarea></label><div class="fila" style="grid-template-columns:1fr 1fr"><label>Día<input id="dia" type="date" required></label><label>Paso a las<select id="hora"></select></label></div><label>Nombre<input id="nombre" required autocomplete="name"></label><button class="b" type="submit">Encargar por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
+<section class="s vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de Lluís Oliag, 50<br>46006 València</p><p>4,6 en Google, con 113 reseñas.</p><p>Teléfono: <a href="tel:+34963954266">963 95 42 66</a></p><p class="bs"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Carnes%20Picazo%2C%20Carrer%20de%20Llu%C3%ADs%20Oliag%2C%2050%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="tel:+34963954266">Llamar</a></p></div></div></section>
+<div class="fija" data-oc="#f"><a class="b c" href="tel:+34963954266">Llamar</a><a class="b" href="#encargar">Hacer encargo</a></div>
+<footer><div class="w"><span>Carnes Picazo. Carrer de Lluís Oliag, 50, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const ahora=new Date(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
+const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,May=s=>s[0].toUpperCase()+s.slice(1);
+const eur=v=>v.toFixed(2).replace('.',',')+' €',hh=h=>`${Math.floor(h)%24}:${p2(Math.round(h%1*60))}`;
+/* H: 7 días desde lunes; cada día es una lista de tramos [abre,cierra] (cierra puede pasar de 24) */
+const estado=H=>{const ay=H[(dsem+6)%7];for(const[,b]of ay)if(b>24&&horaN<b-24)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
+ for(const[a,b]of H[dsem])if(horaN>=a&&horaN<b)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
+ for(const[a]of H[dsem])if(horaN<a)return{ab:false,t:`Abre hoy a las ${hh(a)}`};
+ for(let i=1;i<8;i++){const d=H[(dsem+i)%7];if(d.length)return{ab:false,t:`Cerrado. Abre ${i===1?'mañana':'el '+DIAS[((dsem+i)%7+1)%7]} a las ${hh(d[0][0])}`}}return{ab:false,t:'Cerrado'}};
+const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado',D=i=>DIAS[(i+1)%7],fila=(n,t,c)=>`<tr${c?' class="hoy"':''}><td>${n}</td><td>${t}</td></tr>`;let o='';
+ if(el.classList.contains('junto')){o=fila('Hoy, '+D(dsem),f(H[dsem]),1);for(let i=0;i<7;){let j=i;while(j<6&&f(H[j+1])===f(H[i]))j++;o+=fila(May(D(i))+(j>i?(j===i+1?' y ':' a ')+D(j):''),f(H[i]));i=j+1}}
+ else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
+const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
+const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
+const fecha=v=>v?v.split('-').reverse().join('/'):'';
+/* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
+const bajada=(H,E,pinta,monta,quita)=>{const mq=matchMedia('(prefers-reduced-motion:reduce)');let on=false,obj=0,act=-1,raf=0,t0=0;
+const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
+const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
+const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q){cancelAnimationFrame(raf);raf=0;quita()}}if(on)monta();lee()};
+addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
+/* fotos que no se ven al entrar: se piden cuando la página ya ha cargado */
+const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,{once:true});
+cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
+/* botón que enseña u oculta los alérgenos de una lista */
+const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
+/* carta por pestañas: {sección:[[plato,descripción,precio,alérgenos]]} */
+const carta=(C,aviso)=>{const K=Object.keys(C);let cur=K[0];const dib=()=>{$('tabs').innerHTML=K.map(k=>`<button type="button" role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('');$('dishes').innerHTML=C[cur].map(([n,d,p,a])=>`<article><h3>${esc(n)}</h3><i>${/€/.test(p)?p:p+' €'}</i>${d?`<p>${esc(d)}</p>`:''}<small class="al">${a?`Contiene ${a}`:'Por confirmar'}</small></article>`).join('')};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;$('dishes').classList.remove('abierta');dib();$('tabs').querySelector('[aria-selected=true]').focus({preventScroll:true})}};
+$('tabs').onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;cur=K[(K.indexOf(cur)+k+K.length)%K.length];dib();$('tabs').querySelector('[aria-selected=true]').focus()};dib();
+$('alb')&&alerg($('alb'),$('dishes'),aviso||'Alérgenos de ejemplo. Los definitivos los da la cocina.')};
+const kg=v=>v+' €/kg';
+carta({"Ternera":[["Entrecot de vaca","Con su grasa, cortado al momento.",kg("26,90")],["Filetes de primera","Finos o gruesos.",kg("15,90")],["Morcillo","Para guisar y para el puchero.",kg("12,90")],["Carne picada","La picamos delante de ti.",kg("10,90")]],"Cerdo":[["Lomo fresco","En filetes o en pieza.",kg("8,90")],["Secreto ibérico","Para la plancha.",kg("16,90")],["Costillas","Enteras o troceadas.",kg("7,50")],["Panceta","Fresca, en tiras.",kg("7,90")]],"Cordero y pollo":[["Chuletas de cordero","De palo o de riñonada.",kg("17,90")],["Pollo de corral","Entero o a cuartos.",kg("6,90")],["Conejo","Troceado para paella.",kg("9,90")],["Pechuga fileteada","",kg("8,50")]],"Embutido":[["Longaniza","",kg("9,90")],["Morcilla de cebolla","",kg("8,90")],["Blanquet","",kg("10,50")],["Jamón serrano","Cortado a máquina o a cuchillo.",kg("19,90")]]});
+/* cuánta carne: kilos por persona y precio */
+const P={"Barbacoa":[["Chuletas de cordero",.15,17.9],["Longaniza",.12,9.9],["Secreto ibérico",.12,16.9],["Panceta",.08,7.9]],"Puchero":[["Morcillo",.13,12.9],["Pollo de corral",.13,6.9],["Blanquet",.05,10.5],["Tocino",.04,5.5]],"Paella":[["Pollo de corral",.2,6.9],["Conejo",.13,9.9]],"Filetes":[["Filetes de primera",.18,15.9]]},K=Object.keys(P);let pl=K[0],n=6;const k3=v=>v.toFixed(2).replace('.',',')+' kg',gr=(g,n)=>Math.max(.1,Math.ceil(g*n*20)/20);
+const cal=()=>{$('plan').innerHTML=K.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===pl}">${k}</button>`).join('');let t=0;$('lista').innerHTML=P[pl].map(([x,g,p])=>{const q=gr(g,n);t+=q*p;return`<li><span>${x}</span><span>${k3(q)}</span><span>${eur(q*p)}</span></li>`}).join('');$('tot').textContent=eur(t);$('n').textContent=n;$('menos').disabled=n<2;$('mas').disabled=n>29};
+$('plan').onclick=e=>{const b=e.target.closest('button');if(b){pl=b.dataset.k;cal();$('plan').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};$('menos').onclick=()=>{n--;cal()};$('mas').onclick=()=>{n++;cal()};cal();
+$('pasa').onclick=()=>{$('que').value=P[pl].map(([x,g])=>`${k3(gr(g,n))} de ${x.toLowerCase()}`).join(', ')+'.'};
+/* portada: cada pieza cae sobre el papel y la balanza se asienta */
+{const pz=[...document.querySelectorAll('.pz')],D=[["Entrecot de vaca",.46,26.9],["Entrecot de ternera, dos",.72,19.9],["Ternera para filetes",.65,15.9]],Z=[[-1,-.5,.2,.36],[.19,.36,.54,.7],[.53,.7,2,3]];let V=0,W=0,ult='';
+const bal=t=>t<=0?0:t>=1?1:1-Math.exp(-5*t)*Math.cos(11*t);/* la aguja se pasa y vuelve */
+bajada($('inicio'),$('esc'),(p,e)=>{pz.forEach((x,i)=>{const[a,b,c,d]=Z[i],en=i?su(tr(p,a,b)):sal(e),sa=su(tr(p,c,d));x.style.visibility=en>.01&&sa<.99?'visible':'hidden';x.style.zIndex=i+1;x.style.transform=`translate3d(${sa*W*.75}px,${-(1-en)*V*(i?1:.1)}px,0) rotate(${(1-en)*-22+sa*24+(p-.5)*5}deg)`});
+const i=p<.29?0:p<.63?1:2,t=i?tr(p,Z[i][1]-.05,Z[i][1]+.1):e,[nm,kg,pr]=D[i],w=Math.max(0,kg*(i?bal(t):t)),s=i+w.toFixed(3);if(s!==ult){ult=s;$('en').textContent=nm;$('ek').textContent=w.toFixed(3).replace('.',',')+' kg';$('ep').textContent=eur(pr);$('ei').textContent=eur(w*pr)}},
+()=>{V=$('esc').offsetHeight;W=$('esc').offsetWidth},()=>{for(const x of pz)x.removeAttribute('style');ult='';$('en').textContent=D[2][0];$('ek').textContent='0,650 kg';$('ep').textContent='15,90 €';$('ei').textContent='10,34 €'})}
+const T=[[8.5,14],[17,20.5]],H=[T,T,T,T,T,[[8.5,14.5]],[]];horario(H,$('hours'));{let o='';for(let t=9;t<=20;t+=.5)if(t<=13.5||t>=17)o+=`<option${t===12?' selected':''}>${hh(t)}</option>`;$('hora').innerHTML=o}
+$('dia').min=iso(ahora);soloAbierto($('dia'),H);
+enviado($('f'),()=>`En la web real, esto abriría WhatsApp con el encargo ya escrito: «${$('que').value.trim().replace(/[.,;\s]*$/,'.')} Paso el ${fecha($('dia').value)} a las ${$('hora').value}, ${$('nombre').value.trim()}». En esta propuesta no se envía nada.`);
+}
+</script>
+<script>
+(()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
+(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
+const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
+const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
+p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];
+for(const a of links){const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();p.querySelector('.sm-links').appendChild(c)}
+if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
+document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
+btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
+
+for(const l of document.querySelectorAll('[data-mas]')){const b=document.createElement('button'),n=+(l.className.match(/corta(\d)/)||[0,99])[1];b.type='button';b.className='vermas';b.textContent=l.dataset.mas;b.onclick=()=>{l.classList.add('abierta');b.hidden=true;l.children[n]&&(l.children[n].querySelector('button')||l.children[n]).focus?.({preventScroll:true})};l.after(b);const v=()=>{b.hidden=l.classList.contains('abierta')||l.children.length<=n};new MutationObserver(v).observe(l,{childList:true});v()}
+</script>
+</body>
+</html>

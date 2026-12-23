@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mesón Briseño</title>
+<meta name="description" content="Cocina hondureña en la calle de la Senyera, València. Baleadas, sopas y platos típicos.">
+<meta name="claude:search" content="Propuesta de web para Mesón Briseño, bar y restaurante hondureño en Monteolivete, Valencia. Al bajar, la distancia hasta Honduras baja de 8.752 kilómetros a cero mientras van pasando los platos. Incluye una ayuda para elegir según lo que apetece, carta con baleadas, sopas y antojitos, pedido para llevar o mesa por WhatsApp, horario y dirección. Turquesa y amarilla, muy colorida.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Propuesta de web para Mesón Briseño">
+<meta property="og:description" content="Preparada por Webarri.">
+<meta property="og:image" content="https://porquefalla-canal.github.io/webs-de-barrio/p/briseno-2tqc5/img/og.jpg">
+<meta property="og:url" content="https://porquefalla-canal.github.io/webs-de-barrio/p/briseno-2tqc5/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0;min-width:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
+:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:grid;gap:6px;min-width:0;font-weight:600;font-size:15px}
+input,select,textarea{width:100%;min-width:0;min-height:52px;padding:10px 14px;background:#fff;border:1.5px solid var(--borde,#0003);border-radius:var(--rc,8px);font-weight:400;font-size:17px}
+textarea{min-height:96px;resize:vertical}
+.fila{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+form{display:grid;gap:14px}
+.ok{display:none;padding:14px 16px;border-radius:var(--rc,8px);background:var(--okbg,#e6f6ea);color:#103d1f;font-size:16px}
+.b{text-align:center;line-height:1.2}
+table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px solid var(--borde,#0002);vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pitch{font-size:14px;line-height:1.4}.pitch .w{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;padding-block:9px}
+.fej{position:absolute;right:10px;bottom:10px;background:#fff;color:#1a1a1a;font:500 12.5px/1.3 system-ui,sans-serif;padding:5px 9px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* menú lateral */
+.sm-btn{display:none;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:var(--rc,8px);background:var(--smb,#0001);color:inherit;font-weight:600;font-size:16px}
+.sm-btn svg{width:20px;height:20px}
+header nav a,.logo,.sm-btn{white-space:nowrap}
+header nav a.lang.lang{display:inline-grid!important;place-items:center;min-width:46px;min-height:46px;border-radius:var(--rc,8px);box-shadow:inset 0 0 0 1.5px var(--borde,#0003);font-weight:700;font-size:16px;text-decoration:none}
+@media(max-width:480px){.sm-btn{padding:0 13px;font-size:0;gap:0}.sm-btn svg{width:24px;height:24px}}
+@media(max-width:860px){.sm-btn{display:inline-flex}header nav a:not(.cta){display:none!important}}
+@media(max-width:369px){header nav .cta{display:none!important}}
+.sm-veil{position:fixed;inset:0;background:#0006;opacity:0;pointer-events:none;transition:opacity .25s;z-index:1000}
+.sm-panel{position:fixed;inset:0 0 0 auto;width:min(84vw,350px);background:var(--smp,#fff);color:var(--smi,#141414);z-index:1001;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.sm-open .sm-veil{opacity:1;pointer-events:auto}.sm-open .sm-panel{transform:none;visibility:visible}
+.sm-head{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 14px 24px;font-weight:700;font-size:18px}
+.sm-x{width:46px;height:46px;border:0;border-radius:var(--rc,8px);background:#0001;font-size:26px;line-height:1}
+.sm-links{display:flex;flex-direction:column;padding:4px 0;overflow:auto}
+.sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
+.sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
+body{overflow-x:clip}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
+/* menos cosas en el móvil: lo que ya está en los botones fijos no se repite, y las listas largas se despliegan */
+.pitch .co,.vermas{display:none}
+@media(max-width:860px){.pitch .lg{display:none}.pitch .co{display:inline}.pitch{font-size:13px}.pitch .w{padding-block:7px}.pitch span{gap:0}}
+@media(max-width:860px) and (min-height:480px){body:has(.fija) .dup{display:none!important}}
+@media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
+.vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
+@media(max-width:380px){.pitch{font-size:12px}}
+/* alérgenos: ocultos hasta que se piden */
+.alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
+.al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+/* piezas comunes de las propuestas nuevas; cada página las viste con sus variables */
+:root{color-scheme:light;--hh:80px}html{scroll-padding-top:calc(var(--hh) - 1px)}
+body{color:var(--tinta);background:var(--fondo,#fff)}
+.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:var(--rc);background:var(--pri);color:#fff;font-weight:700;font-size:18px;text-decoration:none}.b:hover{background:var(--prio)}.b.c{background:#fff;color:var(--pri);box-shadow:inset 0 0 0 2px currentColor}
+.pitch{background:#fff;color:#1b1b1b}
+header{position:sticky;top:0;z-index:20;background:var(--cab,#fff)}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
+.logo{text-decoration:none}nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}nav .cta{min-height:48px;padding:0 22px;font-size:17px}
+.hero{position:relative}.esc{position:relative;overflow:clip;height:calc(100svh - var(--hh));min-height:540px;max-height:1200px;--bar:0px;--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2))}
+.viva .esc{position:sticky;top:var(--hh);min-height:0}.esc .fej{z-index:9}
+.s{padding-block:clamp(54px,7.6vw,112px)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:26px 0 20px;scrollbar-width:none}.tabs button{flex:none;border:0;border-radius:var(--rc);min-height:54px;padding:0 22px;background:var(--tab,#fff);font-weight:700}.tabs [aria-selected=true]{background:var(--tabs,var(--pri));color:#fff}
+.ds{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,80px)}.ds article{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:18px 0;border-top:1.5px solid var(--linea,var(--borde));align-content:start}.ds h3{font-size:23px;line-height:1.15}.ds i{font-style:normal;font-weight:700;font-size:21px;color:var(--pri);white-space:nowrap}.ds p{color:var(--mut);max-width:46ch;grid-column:1/-1}
+.nota{color:var(--mut);font-size:15.5px;margin-top:22px}
+.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:20px}.dir{font-weight:700;font-size:clamp(23px,2.4vw,32px);line-height:1.2;margin-bottom:12px}.hoy td{font-weight:800;color:var(--pri)}.bs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+footer{background:var(--pieb,#fff);color:var(--piet,inherit)}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding-block:24px;font-size:15.5px}
+.cont{display:inline-grid;grid-template-columns:52px 56px 52px;align-items:center;text-align:center;border-radius:var(--rc);box-shadow:inset 0 0 0 1.5px var(--borde);background:#fff;color:var(--tinta)}.cont button{height:52px;border:0;background:none;font-size:26px;font-weight:700;line-height:1}.cont b,.cont output{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:860px){:root{--hh:66px}nav{gap:8px}.ds,.vis .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px) and (min-height:480px){.esc{--bar:calc(74px + env(safe-area-inset-bottom))}}
+@media(max-width:480px){nav .cta{padding:0 14px;font-size:16px}.tabs button{padding:0 18px}}
+:root{--pri:#063a4a;--prio:#0b5266;--tur:#35c3cc;--ama:#ffd21f;--tinta:#062d3a;--mut:#3f6570;--borde:#062d3a30;--linea:#062d3a44;--foco:#062d3a;--rc:12px;--cab:#35c3cc;--smb:#ffffff40;--smp:#35c3cc;--smi:#062d3a;--smc:#ffd21f;--smct:#062d3a;--tab:#fff;--pieb:#063a4a;--piet:#fff}
+body{font-family:Rubik,system-ui,sans-serif}
+h1,h2,.logo,.km{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.045em}h2{font-size:clamp(29px,4.1vw,58px)}h3{font-weight:700;letter-spacing:-.015em}
+.logo{font-size:clamp(19px,1.8vw,25px)}header .cta,.b.y{background:var(--ama);color:var(--tinta)}header .cta:hover,.b.y:hover{background:#ffe067}
+.esc{background:var(--tur);--l:clamp(66px,11svh,104px)}
+.tx{position:absolute;left:var(--g);top:calc((100% - var(--bar) - var(--l))*.5);translate:0 -50%;width:min(50vw,680px);z-index:3}.tx h1{font-size:clamp(26px,min(3vw,5.6svh),48px)}.km{display:block;font-weight:900;font-size:clamp(54px,min(8vw,16.5svh),126px);line-height:1;letter-spacing:-.07em;white-space:nowrap;margin-top:.04em}
+.no{position:relative;height:clamp(84px,14svh,120px);margin-top:clamp(12px,2.6svh,26px)}.no p{position:absolute;inset:0 auto auto 0;font-size:clamp(20px,1.9vw,27px);font-weight:600;line-height:1.3;visibility:hidden}.no p:last-child{visibility:visible}.no p b{display:inline-block;background:#fff;border-radius:8px;padding:2px 12px;margin-top:6px;font-size:.9em}
+.di{position:absolute;left:75%;top:calc((100% - var(--bar) - var(--l))*.52);width:var(--d);--d:min(44vw,calc((100svh - var(--hh) - var(--bar) - var(--l))*.9),720px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;overflow:hidden;border:clamp(9px,1.1vw,17px) solid var(--ama);background:var(--ama);visibility:hidden;will-change:transform}.di img{width:100%;height:100%;object-fit:cover}.di:nth-of-type(4){visibility:visible}
+.ruta{position:absolute;left:var(--g);right:var(--g);bottom:var(--bar);height:var(--l);display:grid;align-content:center;gap:8px;z-index:4}.ruta div{height:6px;border-radius:6px;background:#062d3a2e;position:relative}.ruta i{position:absolute;inset:0;border-radius:6px;background:var(--tinta);transform-origin:0 50%}.viva .ruta u{left:0}.ruta u{position:absolute;left:100%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--ama);border:5px solid var(--tinta);will-change:transform}.ruta p{display:flex;justify-content:space-between;font-weight:600;font-size:clamp(15px,1.25vw,18px)}
+.hero .fej{bottom:auto;top:12px}.viva .hero{height:420vh}
+.ape{background:var(--ama)}.ape .w{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,6vw,96px);align-items:center}.op{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}.op button{min-height:66px;border:0;border-radius:var(--rc);background:#fff;font-weight:600;font-size:18px;padding:8px 14px}.op [aria-pressed=true]{background:var(--pri);color:#fff}
+.re{background:#fff;border-radius:22px;overflow:hidden}.re figure{position:relative}.re img{width:100%;aspect-ratio:16/10;object-fit:cover}.re div{padding:clamp(18px,2.4vw,32px)}.re h3{font-size:clamp(24px,2.4vw,33px);line-height:1.15;display:flex;justify-content:space-between;gap:14px}.re h3 span:last-child{white-space:nowrap}.re p{margin-top:8px;color:var(--mut)}
+.carta{background:#e2f6f7}
+.ped{background:var(--tur)}.ped .w{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,6vw,90px);align-items:center}.ped p.i{font-size:20px;margin-top:16px;max-width:32ch}.ped form{background:#fff;border-radius:22px;padding:clamp(22px,3vw,42px)}.cual{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cual label{display:block;position:relative}.cual input{position:absolute;opacity:0;min-height:0;height:100%;width:100%;inset:0;cursor:pointer}.cual span{display:grid;place-items:center;min-height:54px;border-radius:var(--rc);background:#e2f6f7;font-size:17px}.cual input:checked+span{background:var(--pri);color:#fff}.cual input:focus-visible+span{outline:3px solid var(--foco);outline-offset:3px}
+@media(max-width:860px){.ape .w,.ped .w{grid-template-columns:minmax(0,1fr)}
+.esc{--l:62px}.tx{top:clamp(12px,2.6svh,26px);translate:none;width:auto;right:var(--g)}.tx h1{font-size:clamp(20px,min(6.4vw,4.2svh),42px)}.km{font-size:clamp(46px,min(16vw,10svh),112px)}
+.no{height:64px;margin-top:clamp(6px,1.4svh,14px)}.no p{right:0;left:0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:19px;line-height:1.2}.no p b{margin:0;flex:none}
+.di{left:50%;top:auto;bottom:calc(var(--bar) + var(--l) + 2px);translate:-50% 0;--d:min(88vw,calc((100svh - var(--hh) - var(--bar) - var(--l))*.6))}.hero .fej{top:auto;bottom:calc(var(--bar) + var(--l) + 6px);font-size:11.5px}}
+@media(max-width:860px){.ruta{bottom:calc(var(--bar) + 16px)}.di{bottom:calc(var(--bar) + var(--l) + 18px)}.hero .fej{bottom:calc(var(--bar) + var(--l) + 22px)}}
+@media(max-width:480px){.op button{font-size:17px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Bar Hondureño Mesón Briseño", "url": "https://porquefalla-canal.github.io/webs-de-barrio/p/briseno-2tqc5/", "image": "https://porquefalla-canal.github.io/webs-de-barrio/p/briseno-2tqc5/img/og.jpg", "telephone": "+34 656 76 77 17", "address": {"@type": "PostalAddress", "streetAddress": "Carrer de la Senyera", "postalCode": "46006", "addressLocality": "València", "addressCountry": "ES"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "12:00", "closes": "16:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "19:30", "closes": "23:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "12:00", "closes": "16:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "19:30", "closes": "23:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "12:00", "closes": "16:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "19:30", "closes": "23:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "12:00", "closes": "00:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "12:00", "closes": "00:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "20:00"}], "servesCuisine": "Hondureña"}</script>
+</head>
+<body>
+<div class="pitch"><div class="w"><span><b>Propuesta <span class="lg">de web </span>para Mesón Briseño</b><span class="lg">, preparada por Webarri</span><span class="co">, con datos de ejemplo</span></span><span class="lg">Carta, precios, horario y fotos de ejemplo</span></div></div>
+<header><div class="w"><a class="logo" href="#inicio">Mesón Briseño</a><nav aria-label="Principal"><a href="#elige">Qué pedir</a><a href="#carta">Carta</a><a href="#visitanos">Horario</a><a class="b cta" href="#pedir" data-t="Pedir o reservar">Pedir</a></nav></div></header>
+<section class="hero" id="inicio"><div class="esc" id="esc">
+  <figure class="di"><img src="img/sopa.webp" width="900" height="900" alt="" fetchpriority="high"></figure><figure class="di"><img src="img/pollo.webp" width="1000" height="1000" alt=""></figure><figure class="di"><img src="img/enchilada.webp" width="1000" height="1000" alt=""></figure><figure class="di"><img src="img/guisada.webp" width="1000" height="1000" alt="Carne guisada con tortilla de harina"></figure>
+  <div class="tx"><h1>Honduras está a <span class="km" id="km">0 km</span></h1><div class="no" id="no"><p>Sopa marinera <b>13,00 €</b></p><p>Pollo con tajadas <b>10,50 €</b></p><p>Enchiladas <b>6,50 €</b></p><p>En la calle de la Senyera</p></div></div>
+  <div class="ruta" aria-hidden="true"><div><i id="ri"></i><u id="ru"></u></div><p><span>Tegucigalpa</span><span>València</span></p></div><span class="fej">Fotos y precios de ejemplo</span>
+</div></section>
+<section class="s ape" id="elige"><div class="w"><div><h2>¿Primera vez? Dinos qué te apetece</h2><div class="op" id="op" role="group" aria-label="Qué te apetece"></div></div><article class="re" id="re" aria-live="polite"></article></div></section>
+<section class="s carta" id="carta"><div class="w"><h2>La carta</h2><div class="tabs" role="tablist" aria-label="Secciones de la carta" id="tabs"></div><div class="ds corta4" data-mas="Ver todos" id="dishes" role="tabpanel"></div><button type="button" class="alb" id="alb" aria-expanded="false">Ver alérgenos</button><p class="aln" hidden></p><p class="nota"><span class="dup">Platos y precios de ejemplo. Se cambian por los vuestros. </span>Si tienes alguna alergia, avísanos al pedir.</p></div></section>
+<section class="s ped" id="pedir"><div class="w"><div><h2>Para llevar o para quedarte</h2><p class="i">Escríbenos y te lo tenemos a tu hora.</p></div><form id="f"><div class="cual" role="group" aria-label="Cómo lo quieres"><label><input type="radio" name="c" value="llevar" checked><span>Para llevar</span></label><label><input type="radio" name="c" value="mesa"><span>Quiero mesa</span></label></div><label><span id="lq">Qué te preparamos</span><input id="que" required placeholder="Dos baleadas especiales"></label><div class="fila" style="grid-template-columns:1fr 1fr"><label>Día<input id="dia" type="date" required></label><label>Hora<select id="hora"></select></label></div><label>Nombre<input id="nombre" required autocomplete="name"></label><button class="b" type="submit">Enviar por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
+<section class="s vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de la Senyera<br>46006 València</p><p>4,8 en Google, con 136 reseñas.</p><p>Teléfono: <a href="tel:+34656767717">656 76 77 17</a></p><p class="bs"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mes%C3%B3n%20Brise%C3%B1o%2C%20Carrer%20de%20la%20Senyera%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="tel:+34656767717">Llamar</a></p></div></div></section>
+<div class="fija" data-oc="#f"><a class="b c" href="tel:+34656767717">Llamar</a><a class="b" href="#pedir">Pedir o reservar</a></div>
+<footer><div class="w"><span>Mesón Briseño. Carrer de la Senyera, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const ahora=new Date(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
+const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,May=s=>s[0].toUpperCase()+s.slice(1);
+const eur=v=>v.toFixed(2).replace('.',',')+' €',hh=h=>`${Math.floor(h)%24}:${p2(Math.round(h%1*60))}`;
+/* H: 7 días desde lunes; cada día es una lista de tramos [abre,cierra] (cierra puede pasar de 24) */
+const estado=H=>{const ay=H[(dsem+6)%7];for(const[,b]of ay)if(b>24&&horaN<b-24)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
+ for(const[a,b]of H[dsem])if(horaN>=a&&horaN<b)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
+ for(const[a]of H[dsem])if(horaN<a)return{ab:false,t:`Abre hoy a las ${hh(a)}`};
+ for(let i=1;i<8;i++){const d=H[(dsem+i)%7];if(d.length)return{ab:false,t:`Cerrado. Abre ${i===1?'mañana':'el '+DIAS[((dsem+i)%7+1)%7]} a las ${hh(d[0][0])}`}}return{ab:false,t:'Cerrado'}};
+const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado',D=i=>DIAS[(i+1)%7],fila=(n,t,c)=>`<tr${c?' class="hoy"':''}><td>${n}</td><td>${t}</td></tr>`;let o='';
+ if(el.classList.contains('junto')){o=fila('Hoy, '+D(dsem),f(H[dsem]),1);for(let i=0;i<7;){let j=i;while(j<6&&f(H[j+1])===f(H[i]))j++;o+=fila(May(D(i))+(j>i?(j===i+1?' y ':' a ')+D(j):''),f(H[i]));i=j+1}}
+ else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
+const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
+const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
+const fecha=v=>v?v.split('-').reverse().join('/'):'';
+/* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
+const bajada=(H,E,pinta,monta,quita)=>{const mq=matchMedia('(prefers-reduced-motion:reduce)');let on=false,obj=0,act=-1,raf=0,t0=0;
+const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
+const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
+const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q){cancelAnimationFrame(raf);raf=0;quita()}}if(on)monta();lee()};
+addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
+/* fotos que no se ven al entrar: se piden cuando la página ya ha cargado */
+const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,{once:true});
+cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
+/* botón que enseña u oculta los alérgenos de una lista */
+const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
+/* carta por pestañas: {sección:[[plato,descripción,precio,alérgenos]]} */
+const carta=(C,aviso)=>{const K=Object.keys(C);let cur=K[0];const dib=()=>{$('tabs').innerHTML=K.map(k=>`<button type="button" role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('');$('dishes').innerHTML=C[cur].map(([n,d,p,a])=>`<article><h3>${esc(n)}</h3><i>${/€/.test(p)?p:p+' €'}</i>${d?`<p>${esc(d)}</p>`:''}<small class="al">${a?`Contiene ${a}`:'Por confirmar'}</small></article>`).join('')};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;$('dishes').classList.remove('abierta');dib();$('tabs').querySelector('[aria-selected=true]').focus({preventScroll:true})}};
+$('tabs').onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;cur=K[(K.indexOf(cur)+k+K.length)%K.length];dib();$('tabs').querySelector('[aria-selected=true]').focus()};dib();
+$('alb')&&alerg($('alb'),$('dishes'),aviso||'Alérgenos de ejemplo. Los definitivos los da la cocina.')};
+carta({"Baleadas":[["Sencilla","Tortilla de harina con frijoles, queso y mantequilla.","3,00","gluten y leche"],["Con huevo","La sencilla, con huevo revuelto.","3,80","gluten, leche y huevo"],["Especial","Con carne asada, huevo y aguacate.","5,50","gluten, leche y huevo"],["De pollo","Con pollo desmechado y aguacate.","5,00","gluten y leche"]],
+"Platos":[["Pollo con tajadas","Pollo frito sobre plátano verde, con repollo y salsa.","10,50"],["Plato típico","Carne asada, chorizo, frijoles, arroz, plátano y queso.","13,00","leche"],["Carne guisada","Con arroz y tortillas de harina.","10,00","gluten"],["Pescado frito","Entero, con tajadas y ensalada.","14,00","pescado"]],
+"Sopas":[["Sopa marinera","Gambas, pescado y verduras en caldo de coco.","13,00","crustáceos y pescado"],["Sopa de caracol","Con leche de coco, yuca y plátano.","13,00","moluscos"],["Sopa de res","Con yuca, maíz y verduras.","10,00"]],
+"Antojitos":[["Enchiladas hondureñas","Tres tortillas crujientes con carne, repollo y huevo.","6,50","huevo"],["Yuca con chicharrón","Con repollo y chismol.","7,50"],["Pastelitos de carne","Cuatro, con salsa de tomate.","4,50"],["Tajadas con queso","Plátano frito y queso rallado.","4,00","leche"]],
+"Beber":[["Horchata hondureña","De arroz, morro y canela.","3,00"],["Refresco de tamarindo","","3,00"],["Cerveza hondureña","","3,20","gluten"],["Café de Honduras","","1,50"]]});
+/* qué pedir */
+const R=[["Algo con la mano","Enchiladas hondureñas","6,50","Tortilla crujiente con carne, repollo y huevo. Se comen solas.","enchilada"],["Vengo con hambre","Pollo con tajadas","10,50","Pollo frito sobre plátano verde, con repollo y salsa. Un plato para no cenar.","pollo"],["De cuchara","Sopa marinera","13,00","Gambas y verduras en caldo de coco, con su arroz.","sopa"],["Como en casa","Carne guisada","10,00","Cocinada despacio, con tortillas de harina para mojar.","guisada"]];let sel=0;
+const ver=()=>{$('op').innerHTML=R.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===sel}">${r[0]}</button>`).join('');const[,n,p,d,f]=R[sel];$('re').innerHTML=`<figure><img src="img/${f}.webp" alt="${n}"><span class="fej">Foto de ejemplo</span></figure><div><h3><span>${n}</span><span>${p} €</span></h3><p>${d}</p></div>`};
+$('op').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;ver();$('op').children[sel].focus({preventScroll:true})}};ver();
+/* portada: los kilómetros bajan mientras pasan los platos */
+{const di=[...document.querySelectorAll('.di')],no=[...$('no').children],Z=[[-1,-.5,.17,.29],[.19,.31,.43,.55],[.45,.57,.69,.81],[.71,.84,2,3]];let W=0,L=0,D=0,ult='';
+bajada($('inicio'),$('esc'),(p,e)=>{const t=su(tr(p,.03,.86)),k=Math.round(8752*(1-t)),x=(k>999?Math.floor(k/1000)+'.'+String(k%1000).padStart(3,'0'):k)+' km';if(x!==ult){ult=x;$('km').textContent=x}$('ri').style.transform=`scaleX(${t})`;$('ru').style.transform=`translate3d(${t*L}px,0,0)`;
+di.forEach((n,i)=>{const[a,b,c,d]=Z[i],en=i?su(tr(p,a,b)):sal(e),sa=su(tr(p,c,d)),q=(1-en)*W*.75-0,y=-sa*.9;n.style.visibility=en>.005&&sa<.995?'visible':'hidden';n.style.zIndex=i+1;n.style.transform=`translate3d(${i?q:q*.12}px,0,0) rotate(${(1-en)*(i?75:14)}deg) scale(${1-sa*.12})`});
+no.forEach((n,i)=>{const[a,b,c,d]=Z[i],o=(i?su(tr(p,a+.05,b)):1)*(1-su(tr(p,c,d-.06)));n.style.opacity=o;n.style.visibility=o>.02?'visible':'hidden'})},
+()=>{W=$('esc').offsetWidth;L=$('ri').parentNode.offsetWidth},()=>{for(const n of[...di,...no,$('ri'),$('ru')])n.removeAttribute('style');$('km').textContent='0 km';ult=''})}
+const H=[[],[[12,16.5],[19.5,23]],[[12,16.5],[19.5,23]],[[12,16.5],[19.5,23]],[[12,24]],[[12,24]],[[12,20]]];horario(H,$('hours'));{let o='';for(let t=12.5;t<=22.5;t+=.5)if(t<16.5||t>=20)o+=`<option${t===14?' selected':''}>${hh(t)}</option>`;$('hora').innerHTML=o}
+$('dia').min=iso(ahora);soloAbierto($('dia'),H);
+for(const r of $('f').c)r.onchange=()=>{const m=$('f').c.value==='mesa';$('lq').textContent=m?'Cuántos venís':'Qué te preparamos';$('que').placeholder=m?'Cuatro personas':'Dos baleadas especiales';$('que').value=''};
+enviado($('f'),()=>`En la web real, esto abriría WhatsApp con el mensaje ya escrito: «${$('f').c.value==='mesa'?'Quiero mesa: ':'Para llevar: '}${$('que').value.trim()}. El ${fecha($('dia').value)} a las ${$('hora').value}, ${$('nombre').value.trim()}». En esta propuesta no se envía nada.`);
+}
+</script>
+<script>
+(()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
+(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
+const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
+const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
+p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];
+for(const a of links){const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();p.querySelector('.sm-links').appendChild(c)}
+if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
+document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
+btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
+
+for(const l of document.querySelectorAll('[data-mas]')){const b=document.createElement('button'),n=+(l.className.match(/corta(\d)/)||[0,99])[1];b.type='button';b.className='vermas';b.textContent=l.dataset.mas;b.onclick=()=>{l.classList.add('abierta');b.hidden=true;l.children[n]&&(l.children[n].querySelector('button')||l.children[n]).focus?.({preventScroll:true})};l.after(b);const v=()=>{b.hidden=l.classList.contains('abierta')||l.children.length<=n};new MutationObserver(v).observe(l,{childList:true});v()}
+</script>
+</body>
+</html>

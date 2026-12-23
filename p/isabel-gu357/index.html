@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La Cocina de Isabel</title>
+<meta name="description" content="Pollos asados y comida casera para llevar en València. Menú de la semana y encargos.">
+<meta name="claude:search" content="Propuesta de web para La Cocina de Isabel, comida casera y pollos asados para llevar en Valencia. Un pollo se va dorando en la portada mientras avanza el reloj, de las once a la una y media. Incluye el menú de cada día de la semana, encargo con cantidades y hora de recogida por WhatsApp, horario y dirección. Verde, naranja y muy apetecible.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Propuesta de web para La Cocina de Isabel">
+<meta property="og:description" content="Preparada por Webarri.">
+<meta property="og:image" content="https://porquefalla-canal.github.io/webs-de-barrio/p/isabel-gu357/img/og.jpg">
+<meta property="og:url" content="https://porquefalla-canal.github.io/webs-de-barrio/p/isabel-gu357/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@700;800;900&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0;min-width:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
+:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:grid;gap:6px;min-width:0;font-weight:600;font-size:15px}
+input,select,textarea{width:100%;min-width:0;min-height:52px;padding:10px 14px;background:#fff;border:1.5px solid var(--borde,#0003);border-radius:var(--rc,8px);font-weight:400;font-size:17px}
+textarea{min-height:96px;resize:vertical}
+.fila{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+form{display:grid;gap:14px}
+.ok{display:none;padding:14px 16px;border-radius:var(--rc,8px);background:var(--okbg,#e6f6ea);color:#103d1f;font-size:16px}
+.b{text-align:center;line-height:1.2}
+table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px solid var(--borde,#0002);vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pitch{font-size:14px;line-height:1.4}.pitch .w{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;padding-block:9px}
+.fej{position:absolute;right:10px;bottom:10px;background:#fff;color:#1a1a1a;font:500 12.5px/1.3 system-ui,sans-serif;padding:5px 9px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* menú lateral */
+.sm-btn{display:none;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:var(--rc,8px);background:var(--smb,#0001);color:inherit;font-weight:600;font-size:16px}
+.sm-btn svg{width:20px;height:20px}
+header nav a,.logo,.sm-btn{white-space:nowrap}
+header nav a.lang.lang{display:inline-grid!important;place-items:center;min-width:46px;min-height:46px;border-radius:var(--rc,8px);box-shadow:inset 0 0 0 1.5px var(--borde,#0003);font-weight:700;font-size:16px;text-decoration:none}
+@media(max-width:480px){.sm-btn{padding:0 13px;font-size:0;gap:0}.sm-btn svg{width:24px;height:24px}}
+@media(max-width:860px){.sm-btn{display:inline-flex}header nav a:not(.cta){display:none!important}}
+@media(max-width:369px){header nav .cta{display:none!important}}
+.sm-veil{position:fixed;inset:0;background:#0006;opacity:0;pointer-events:none;transition:opacity .25s;z-index:1000}
+.sm-panel{position:fixed;inset:0 0 0 auto;width:min(84vw,350px);background:var(--smp,#fff);color:var(--smi,#141414);z-index:1001;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.sm-open .sm-veil{opacity:1;pointer-events:auto}.sm-open .sm-panel{transform:none;visibility:visible}
+.sm-head{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 14px 24px;font-weight:700;font-size:18px}
+.sm-x{width:46px;height:46px;border:0;border-radius:var(--rc,8px);background:#0001;font-size:26px;line-height:1}
+.sm-links{display:flex;flex-direction:column;padding:4px 0;overflow:auto}
+.sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
+.sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
+body{overflow-x:clip}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
+/* menos cosas en el móvil: lo que ya está en los botones fijos no se repite, y las listas largas se despliegan */
+.pitch .co,.vermas{display:none}
+@media(max-width:860px){.pitch .lg{display:none}.pitch .co{display:inline}.pitch{font-size:13px}.pitch .w{padding-block:7px}.pitch span{gap:0}}
+@media(max-width:860px) and (min-height:480px){body:has(.fija) .dup{display:none!important}}
+@media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
+.vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
+@media(max-width:380px){.pitch{font-size:12px}}
+/* alérgenos: ocultos hasta que se piden */
+.alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
+.al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+/* piezas comunes de las propuestas nuevas; cada página las viste con sus variables */
+:root{color-scheme:light;--hh:80px}html{scroll-padding-top:calc(var(--hh) - 1px)}
+body{color:var(--tinta);background:var(--fondo,#fff)}
+.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:var(--rc);background:var(--pri);color:#fff;font-weight:700;font-size:18px;text-decoration:none}.b:hover{background:var(--prio)}.b.c{background:#fff;color:var(--pri);box-shadow:inset 0 0 0 2px currentColor}
+.pitch{background:#fff;color:#1b1b1b}
+header{position:sticky;top:0;z-index:20;background:var(--cab,#fff)}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
+.logo{text-decoration:none}nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}nav .cta{min-height:48px;padding:0 22px;font-size:17px}
+.hero{position:relative}.esc{position:relative;overflow:clip;height:calc(100svh - var(--hh));min-height:540px;max-height:1200px;--bar:0px;--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2))}
+.viva .esc{position:sticky;top:var(--hh);min-height:0}.esc .fej{z-index:9}
+.s{padding-block:clamp(54px,7.6vw,112px)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:26px 0 20px;scrollbar-width:none}.tabs button{flex:none;border:0;border-radius:var(--rc);min-height:54px;padding:0 22px;background:var(--tab,#fff);font-weight:700}.tabs [aria-selected=true]{background:var(--tabs,var(--pri));color:#fff}
+.ds{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,80px)}.ds article{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:18px 0;border-top:1.5px solid var(--linea,var(--borde));align-content:start}.ds h3{font-size:23px;line-height:1.15}.ds i{font-style:normal;font-weight:700;font-size:21px;color:var(--pri);white-space:nowrap}.ds p{color:var(--mut);max-width:46ch;grid-column:1/-1}
+.nota{color:var(--mut);font-size:15.5px;margin-top:22px}
+.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:20px}.dir{font-weight:700;font-size:clamp(23px,2.4vw,32px);line-height:1.2;margin-bottom:12px}.hoy td{font-weight:800;color:var(--pri)}.bs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+footer{background:var(--pieb,#fff);color:var(--piet,inherit)}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding-block:24px;font-size:15.5px}
+.cont{display:inline-grid;grid-template-columns:52px 56px 52px;align-items:center;text-align:center;border-radius:var(--rc);box-shadow:inset 0 0 0 1.5px var(--borde);background:#fff;color:var(--tinta)}.cont button{height:52px;border:0;background:none;font-size:26px;font-weight:700;line-height:1}.cont b,.cont output{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:860px){:root{--hh:66px}nav{gap:8px}.ds,.vis .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px) and (min-height:480px){.esc{--bar:calc(74px + env(safe-area-inset-bottom))}}
+@media(max-width:480px){nav .cta{padding:0 14px;font-size:16px}.tabs button{padding:0 18px}}
+:root{--pri:#c8420a;--prio:#a23407;--ver:#0d5236;--men:#cdeed6;--tinta:#0d3324;--mut:#3f5f51;--borde:#0d332430;--linea:#0d523655;--foco:#0d5236;--rc:14px;--cab:#cdeed6;--smp:#cdeed6;--smi:#0d3324;--smc:#c8420a;--tab:#fff;--tabs:#0d5236;--pieb:#0d5236;--piet:#fff}
+body{font-family:Karla,system-ui,sans-serif;font-size:18px}
+h1,h2,h3,.logo,.dir{font-family:Besley,Georgia,serif;font-weight:900;line-height:1.02;letter-spacing:-.03em}h2{font-size:clamp(34px,4.6vw,64px)}h3,.dir{font-weight:700;letter-spacing:-.015em}
+.logo{font-size:clamp(20px,2vw,26px);font-weight:800}
+.esc{background:var(--men)}
+.pollo{position:absolute;left:62%;top:calc((100% - var(--bar))*.51);translate:-50% -50%;height:calc((100% - var(--bar))*.93);aspect-ratio:1105/1580;will-change:transform}.pollo img{position:absolute;inset:0;width:100%;height:100%;max-width:none}.pollo .som{position:absolute;inset:14% 2% 2%;border-radius:46%;background:#0d332455;filter:blur(38px);translate:0 5%}
+.tx{position:absolute;left:var(--g);top:calc((100% - var(--bar))*.5);translate:0 -50%;width:min(44vw,600px)}
+.hero h1{font-size:clamp(46px,min(6.3vw,12.5svh),104px);line-height:.93}.tx p{font-size:clamp(18px,1.6vw,22px);margin:clamp(12px,2.4svh,22px) 0 clamp(16px,3svh,28px);max-width:32ch}
+.rel{position:absolute;right:max(2vw,calc((100vw - 1500px)/2));bottom:calc(var(--bar) + 4%);text-align:right;color:var(--ver)}.rel b{display:block;font:900 clamp(70px,min(11.5vw,22svh),190px)/.8 Besley,serif;letter-spacing:-.06em}.rel span{display:block;font-weight:700;font-size:clamp(17px,1.5vw,21px);margin-top:clamp(12px,2svh,20px)}
+.hero .fej{right:auto;left:var(--g)}.viva .hero{height:300vh}
+.sem{background:var(--ver);color:#fff;--foco:#fff}.sem .tabs{display:grid;grid-template-columns:repeat(7,1fr)}.sem .tabs button{background:#ffffff1f;padding:8px 6px;line-height:1.15}.sem .tabs button small{display:block;font-size:14px;font-weight:500}.sem .tabs [aria-selected=true]{background:#ffc93f;color:var(--tinta)}
+.dia{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px);margin-top:26px}.dia h3{font-size:clamp(23px,2.2vw,30px);line-height:1.15}.dia p{color:#d5efdf;margin-top:8px}.dia div{border-top:2px solid #ffffff66;padding-top:16px;display:flex;flex-direction:column}.dia b{margin-top:auto;padding-top:12px;font-size:21px;color:#ffc93f}.sem .nota{color:#d5efdf}
+.enc .w{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}.pr{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:17px 0;border-top:1.5px solid var(--linea)}.pr h3{font-size:22px}.pr p{color:var(--mut);grid-column:1}.pr .cont{grid-column:2;grid-row:1/3;grid-template-columns:48px 34px 48px}.pr i{font-style:normal;font-weight:800;color:var(--pri)}
+#lis{margin-top:22px}.ped{background:var(--men);border-radius:var(--rc);padding:clamp(22px,2.8vw,38px);position:sticky;top:calc(var(--hh) + 20px)}.ped h2{font-size:clamp(28px,2.8vw,40px)}.ped ul{margin:4px 0}.ped li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1.5px dashed var(--borde);font-variant-numeric:tabular-nums}.ped .t{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:19px}.ped .t b{font:900 32px/1 Besley,serif}.ped .b{width:100%}.ped .fila{grid-template-columns:1fr 1fr}
+.cas{background:#ffc93f}.cas .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,90px);align-items:center}.cas p{font-size:20px;margin-top:18px;max-width:38ch}.cas figure{position:relative}.cas img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--rc)}
+@media(max-width:860px){.dia,.enc .w,.cas .w{grid-template-columns:minmax(0,1fr)}.dia{gap:16px}.dia b{padding-top:6px}.ped{position:static}
+.tx{top:clamp(10px,2.4svh,26px);translate:none;width:auto;right:var(--g);z-index:2}.hero h1{font-size:clamp(28px,min(10.3vw,6.6svh),68px);line-height:1}.hero h1 span{display:block;white-space:nowrap}.tx p,.tx .b{display:none}
+.pollo{left:50%;top:calc(100% - var(--bar) - 1%);translate:-50% -100%;height:calc((100% - var(--bar))*.68);max-height:134vw}.rel{right:var(--g);left:var(--g);bottom:auto;top:calc(clamp(10px,2.4svh,26px) + 2*clamp(28px,min(10.3vw,6.6svh),68px) + 1.6svh);display:flex;justify-content:space-between;align-items:end;gap:14px;z-index:2;text-align:left}.rel b{font-size:clamp(46px,min(16vw,9svh),96px)}.rel span{max-width:11ch;margin:0;line-height:1.15;text-align:right}.hero .fej{left:auto;right:10px;bottom:calc(var(--bar) + 10px);font-size:11.5px}
+.sem .tabs{display:flex}.sem .tabs button{min-width:84px;flex:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "La Cocina de Isabel", "url": "https://porquefalla-canal.github.io/webs-de-barrio/p/isabel-gu357/", "image": "https://porquefalla-canal.github.io/webs-de-barrio/p/isabel-gu357/img/og.jpg", "telephone": "+34 963 74 65 86", "address": {"@type": "PostalAddress", "streetAddress": "Av. d'Amado Granell Mesado, 29", "postalCode": "46013", "addressLocality": "València", "addressCountry": "ES"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "10:00", "closes": "16:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:00", "closes": "16:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "10:00", "closes": "16:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "16:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "16:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "16:30"}], "servesCuisine": "Comida casera para llevar"}</script>
+</head>
+<body>
+<div class="pitch"><div class="w"><span><b>Propuesta <span class="lg">de web </span>para La Cocina de Isabel</b><span class="lg">, preparada por Webarri</span><span class="co">, con datos de ejemplo</span></span><span class="lg">Platos, precios, horario y fotos de ejemplo</span></div></div>
+<header><div class="w"><a class="logo" href="#inicio">La Cocina de Isabel</a><nav aria-label="Principal"><a href="#semana">Menú de la semana</a><a href="#encargar">Pollos y platos</a><a href="#visitanos">Horario</a><a class="b cta" href="#encargar" data-t="Hacer un encargo">Encargar</a></nav></div></header>
+<section class="hero" id="inicio"><div class="esc" id="esc">
+  <div class="pollo" id="po"><span class="som"></span><img src="img/pal.webp" width="880" height="1262" alt="" id="i0"><img src="img/tos.webp" width="880" height="1262" alt="Pollo entero asado y dorado" id="i1" fetchpriority="high"></div>
+  <div class="tx"><h1><span>Hoy no cocines.</span> <span>Cocina Isabel.</span></h1><p>Pollos asados y comida casera para llevar.</p><a class="b" href="#encargar">Encargar para recoger</a></div>
+  <p class="rel" aria-hidden="true"><b id="hr">13:30</b><span id="que">Listo para llevar</span></p><span class="fej">Foto de ejemplo</span>
+</div></section>
+<section class="s sem" id="semana"><div class="w"><h2>¿Qué hay hoy para comer?</h2><div class="tabs" role="tablist" aria-label="Días de la semana" id="dias"></div><div class="dia" id="hoy" role="tabpanel" aria-live="polite"></div><p class="nota dup">Menú de ejemplo. Se cambia desde el móvil en un minuto.</p></div></section>
+<section class="s enc" id="encargar"><div class="w"><div><h2>Pide y pasa a recogerlo</h2><div id="lis"></div><p class="nota dup">Platos y precios de ejemplo.</p></div>
+  <form class="ped" id="f"><h2>Tu encargo</h2><ul id="ped" aria-live="polite"></ul><p class="t"><span>Total</span><b id="tot">0,00 €</b></p><div class="fila"><label>Día<input id="dia" type="date" required></label><label>Recoges a las<select id="hora"></select></label></div><label>Nombre<input id="nombre" required autocomplete="name"></label><button class="b" type="submit">Encargar por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
+<section class="s cas"><div class="w"><div><h2>Los domingos vuelan</h2><p>Encarga el pollo el sábado y el domingo pasas sin hacer cola. Lo tendrás caliente a la hora que nos digas.</p></div><figure><img src="img/mesa.webp" width="1300" height="867" alt="Pollo asado servido en una fuente" loading="lazy"><span class="fej">Foto de ejemplo. Aquí irá una de vuestro asador</span></figure></div></section>
+<section class="s vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Av. d'Amado Granell Mesado, 29<br>46013 València</p><p>4,7 en Google, con 211 reseñas.</p><p>Teléfono: <a href="tel:+34963746586">963 74 65 86</a></p><p class="bs"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=La%20Cocina%20de%20Isabel%2C%20Av.%20d%27Amado%20Granell%20Mesado%2C%2029%2C%2046013%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="tel:+34963746586">Llamar</a></p></div></div></section>
+<div class="fija" data-oc="#f"><a class="b c" href="tel:+34963746586">Llamar</a><a class="b" href="#encargar">Hacer encargo</a></div>
+<footer><div class="w"><span>La Cocina de Isabel. Av. d'Amado Granell Mesado, 29, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const ahora=new Date(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
+const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,May=s=>s[0].toUpperCase()+s.slice(1);
+const eur=v=>v.toFixed(2).replace('.',',')+' €',hh=h=>`${Math.floor(h)%24}:${p2(Math.round(h%1*60))}`;
+/* H: 7 días desde lunes; cada día es una lista de tramos [abre,cierra] (cierra puede pasar de 24) */
+const estado=H=>{const ay=H[(dsem+6)%7];for(const[,b]of ay)if(b>24&&horaN<b-24)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
+ for(const[a,b]of H[dsem])if(horaN>=a&&horaN<b)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
+ for(const[a]of H[dsem])if(horaN<a)return{ab:false,t:`Abre hoy a las ${hh(a)}`};
+ for(let i=1;i<8;i++){const d=H[(dsem+i)%7];if(d.length)return{ab:false,t:`Cerrado. Abre ${i===1?'mañana':'el '+DIAS[((dsem+i)%7+1)%7]} a las ${hh(d[0][0])}`}}return{ab:false,t:'Cerrado'}};
+const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado',D=i=>DIAS[(i+1)%7],fila=(n,t,c)=>`<tr${c?' class="hoy"':''}><td>${n}</td><td>${t}</td></tr>`;let o='';
+ if(el.classList.contains('junto')){o=fila('Hoy, '+D(dsem),f(H[dsem]),1);for(let i=0;i<7;){let j=i;while(j<6&&f(H[j+1])===f(H[i]))j++;o+=fila(May(D(i))+(j>i?(j===i+1?' y ':' a ')+D(j):''),f(H[i]));i=j+1}}
+ else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
+const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
+const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
+const fecha=v=>v?v.split('-').reverse().join('/'):'';
+/* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
+const bajada=(H,E,pinta,monta,quita)=>{const mq=matchMedia('(prefers-reduced-motion:reduce)');let on=false,obj=0,act=-1,raf=0,t0=0;
+const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
+const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
+const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q){cancelAnimationFrame(raf);raf=0;quita()}}if(on)monta();lee()};
+addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
+/* fotos que no se ven al entrar: se piden cuando la página ya ha cargado */
+const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,{once:true});
+cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
+/* botón que enseña u oculta los alérgenos de una lista */
+const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
+const D=[[],[["Lentejas con chorizo","Con verduras de la huerta.",4.5],["Merluza en salsa verde","Con guisantes y patata.",7],["Croquetas de pollo","Seis unidades.",5]],[["Arroz al horno","Con costilla y garbanzos.",6.5],["Albóndigas en salsa","Con patatas fritas.",6.5],["Ensaladilla rusa","Con atún y huevo.",4]],[["Crema de calabacín","Con picatostes.",4],["Pollo al ajillo","Con patatas panadera.",6.5],["Pimientos rellenos","De carne, con tomate.",6]],[["Macarrones gratinados","Con carne y queso.",5],["Bacalao con tomate","Con pimiento asado.",7.5],["Tortilla de patata","Entera, para cuatro.",8]],[["Paella valenciana","Con pollo, conejo y garrofón.",7],["Canelones de asado","Con bechamel.",6.5],["Ensalada de la casa","Con ventresca.",5]],[["Arroz con marisco","Con caldo de pescado.",8],["Canelones de asado","Con bechamel.",6.5],["Patatas asadas","Con ajo y perejil.",3.5]]];
+const H=[[],[[10,16]],[[10,16]],[[10,16]],[[10,16]],[[10,16.5]],[[10,16.5]]];let vd=dsem;
+const vd0=()=>{$('dias').innerHTML=DIAS.slice(1).concat(DIAS[0]).map((d,i)=>`<button type="button" role="tab" aria-selected="${i===vd}" data-i="${i}">${May(d)}${i===dsem?'<small>hoy</small>':''}</button>`).join('');$('hoy').innerHTML=D[vd].length?D[vd].map(([n,d,p])=>`<div><h3>${n}</h3><p>${d}</p><b>${eur(p)} la ración</b></div>`).join(''):'<div style="grid-column:1/-1"><h3>Los lunes cerramos</h3><p>Mira lo que hay el martes, o deja ya tu encargo.</p></div>'};
+$('dias').onclick=e=>{const b=e.target.closest('button');if(b){vd=+b.dataset.i;vd0();$('dias').querySelector('[aria-selected=true]').focus({preventScroll:true})}};vd0();{const t=$('dias'),a=t.querySelector('[aria-selected=true]');t.scrollLeft=a.offsetLeft-t.offsetLeft-16}
+/* encargo */
+const P=[["Pollo asado entero","Con su salsa.",11.5],["Medio pollo","Con su salsa.",6.5],["Patatas asadas","Ración para dos.",3.5],["Costillas a la barbacoa","Medio costillar.",9],["Croquetas de jamón","Seis unidades.",5],["Ensaladilla rusa","Ración para dos.",4.5]],Q=P.map((_,i)=>i===0?1:0);
+$('lis').innerHTML=P.map(([n,d,p],i)=>`<div class="pr"><h3>${n}</h3><p>${d} <i>${eur(p)}</i></p><div class="cont" role="group" aria-label="${n}"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar ${n}">−</button><output id="q${i}">0</output><button type="button" data-i="${i}" data-d="1" aria-label="Añadir ${n}">+</button></div></div>`).join('');
+const suma=()=>{let s=0;const l=P.map(([n,,p],i)=>{$('q'+i).textContent=Q[i];s+=p*Q[i];return Q[i]?`<li><span>${Q[i]} × ${n}</span><span>${eur(p*Q[i])}</span></li>`:''}).join('');$('ped').innerHTML=l||'<li><span>Elige algo de la lista.</span></li>';$('tot').textContent=eur(s);return s};
+$('lis').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;Q[i]=cl(Q[i]+ +b.dataset.d,0,20);suma()}};suma();
+{let h='';for(let t=12;t<=15.5;t+=.25)h+=`<option${t===13.5?' selected':''}>${hh(t)}</option>`;$('hora').innerHTML=h;let d=new Date(ahora);if(horaN>13)d.setDate(d.getDate()+1);while(!H[(d.getDay()+6)%7].length)d.setDate(d.getDate()+1);$('dia').value=iso(d)}
+/* portada: el pollo se dora mientras avanza el reloj */
+{let ult='';bajada($('inicio'),$('esc'),(p,e)=>{const t=su(tr(p,.04,.86)),m=Math.round((660+150*t)/5)*5,x=hh(m/60);$('i1').style.opacity=.12+.88*su(tr(t,.1,1));$('po').style.transform=`rotate(${-9+15*t}deg) scale(${.93+.07*t-.03*(1-e)})`;if(x!==ult){ult=x;$('hr').textContent=x;$('que').textContent=t<.08?'Entra en el asador':t<.55?'Dando vueltas':t<.98?'Cogiendo color':'Listo para llevar'}},()=>{},()=>{$('i1').removeAttribute('style');$('po').removeAttribute('style');$('hr').textContent='13:30';$('que').textContent='Listo para llevar'})}
+horario(H,$('hours'));$('dia').min=iso(ahora);soloAbierto($('dia'),H);
+enviado($('f'),()=>suma()?`En la web real, esto abriría WhatsApp con el encargo ya escrito: «${P.map(([n],i)=>Q[i]?`${Q[i]} × ${n}`:'').filter(Boolean).join(', ')}. Paso el ${fecha($('dia').value)} a las ${$('hora').value}, ${$('nombre').value.trim()}». En esta propuesta no se envía nada.`:'Añade al menos un plato para hacer el encargo.');
+}
+</script>
+<script>
+(()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
+(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
+const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
+const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
+p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];
+for(const a of links){const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();p.querySelector('.sm-links').appendChild(c)}
+if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
+document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
+btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
+
+for(const l of document.querySelectorAll('[data-mas]')){const b=document.createElement('button'),n=+(l.className.match(/corta(\d)/)||[0,99])[1];b.type='button';b.className='vermas';b.textContent=l.dataset.mas;b.onclick=()=>{l.classList.add('abierta');b.hidden=true;l.children[n]&&(l.children[n].querySelector('button')||l.children[n]).focus?.({preventScroll:true})};l.after(b);const v=()=>{b.hidden=l.classList.contains('abierta')||l.children.length<=n};new MutationObserver(v).observe(l,{childList:true});v()}
+</script>
+</body>
+</html>
