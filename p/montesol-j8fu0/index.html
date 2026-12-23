@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Pastelería Montesol</title>
 <meta name="description" content="Pastelería artesanal en Monteolivete, València, desde 1966. Encargos online.">
-<meta name="claude:search" content="Propuesta de web para Pastelería Montesol, pastelería artesanal de Monteolivete en Valencia desde 1966. Portada lila atada con cinta dorada como una caja de pasteles y una porción de tarta en grande, especialidades con foto, cuenta atrás para el roscón de Reyes, formulario de encargos, historia y horario de Navidad. Colores malva, lila y dorado.">
+<meta name="claude:search" content="Propuesta de web para la Pastelería Montesol de Valencia, abierta desde 1966. En la portada una porción de tarta se abre en capas y se monta sola al bajar, con lazos dorados sobre fondo lila. Debajo, especialidades, roscón, encargos por formulario, historia, horario y dirección.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Propuesta de web para Pastelería Montesol">
 <meta property="og:description" content="Preparada por Webarri.">
@@ -66,22 +66,26 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 @media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
 .vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
 @media(max-width:380px){.pitch{font-size:12px}}
-:root{color-scheme:light;--mal:#7c3f66;--malo:#5c2a4a;--lil:#ead3e4;--lilc:#f8eef5;--oro:#d9a93f;--oroc:#fbe9bd;--tinta:#35182b;--mut:#6d5163;--foco:#7c3f66;--borde:#7c3f6633;--rc:8px;--smp:#ead3e4;--smi:#35182b;--smc:#7c3f66}
+:root{color-scheme:light;--mal:#7c3f66;--malo:#5c2a4a;--lil:#ead3e4;--lilc:#f8eef5;--oro:#d9a93f;--oroc:#fbe9bd;--tinta:#35182b;--mut:#6d5163;--foco:#7c3f66;--borde:#7c3f6633;--rc:8px;--smp:#ead3e4;--smi:#35182b;--smc:#7c3f66;--hh:80px}
 body{font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.012em}h2{font-size:clamp(38px,5.2vw,72px)}
 .b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:8px;background:var(--mal);color:#fff;font-weight:700;text-decoration:none}.b:hover{background:var(--malo)}.b.c{background:#fff;color:var(--mal)}
 .pitch{background:var(--oro)}
-header{background:#fff;position:sticky;top:0;z-index:20}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:80px}
+header{background:#fff;position:sticky;top:0;z-index:20}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
 .logo{font:400 28px/1 "Alfa Slab One",serif;color:var(--mal);text-decoration:none;letter-spacing:.01em}
 nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:500}nav a:not(.cta):hover{color:var(--mal);text-decoration:underline;text-underline-offset:7px}nav .cta{min-height:48px;padding:0 22px}
-.hero{background:var(--lil);position:relative;overflow:hidden}
-.cin{position:absolute;background:linear-gradient(90deg,#d9a93f 0 22%,#f3d585 22% 78%,#d9a93f 78%)}.cin.v{top:0;bottom:0;width:34px;right:27%}.cin.h{left:0;right:0;height:34px;top:58%;background:linear-gradient(#d9a93f 0 22%,#f3d585 22% 78%,#d9a93f 78%)}
-.hero .w{position:relative;display:grid;grid-template-columns:1.08fr 1fr;min-height:min(720px,calc(100svh - 120px));align-items:center;gap:20px}
-.hero .t{background:#fff;padding:clamp(26px,4vw,60px);border-radius:8px;margin-block:44px;position:relative;z-index:2}
-.hero .sc{font:400 clamp(38px,3.6vw,54px)/1 Allura,cursive;color:var(--mal)}
-.hero h1{font-size:clamp(44px,5.7vw,84px);margin:10px 0 18px}.hero .t p:not(.sc){font-size:clamp(18px,1.5vw,21px);max-width:36ch;color:var(--mut)}
-.bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.hero .b.c{background:var(--lilc)}#status{margin-top:18px;font-weight:700;color:var(--mal)!important;font-size:17px!important}
-.hero figure{position:relative;z-index:1}.hero figure img{width:112%;max-width:none;margin-left:-8%;filter:drop-shadow(0 36px 28px #5c2a4a55)}.hero .fej{position:absolute;right:0;bottom:-34px}
+html{scroll-padding-top:calc(var(--hh) - 1px)}
+/* portada: la tarta se abre en capas al bajar, se monta una a una y llega el lazo */
+.hero{background:var(--lil)}.esc{position:relative;overflow:clip;background:var(--lil);height:min(760px,calc(100svh - var(--hh)));min-height:560px;--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2));--cw:min(48vw,calc((100svh - var(--hh))*.98),680px)}
+.cin{position:absolute;box-shadow:0 3px 10px #5c2a4a26;background:linear-gradient(90deg,#c08f2b,#e9c367 16%,#fbe6ab 42%,#e6bd5c 66%,#f3d890 84%,#bd8b27)}.cin.v{top:0;bottom:0;width:38px;right:calc(var(--g) + var(--cw)*.44)}.cin.h{left:0;right:0;height:38px;bottom:7%;background:linear-gradient(#c08f2b,#e9c367 16%,#fbe6ab 42%,#e6bd5c 66%,#f3d890 84%,#bd8b27)}
+.tarta{position:absolute;right:var(--g);top:52%;width:var(--cw);aspect-ratio:1500/1324;translate:0 -50%;z-index:2}.tarta>div{position:absolute;inset:0;transform-origin:46% 86%}
+.tarta img{position:absolute;max-width:none;height:auto;will-change:transform}.tarta .som{inset:auto 3% 5%;height:24%;background:radial-gradient(closest-side,#5c2a4a80,#5c2a4a00);transform:rotate(7deg)}
+.txt{position:absolute;inset:0;width:calc(100% - var(--g) - var(--cw));z-index:3}.txt>*{position:absolute;left:var(--g);right:0;top:50%;translate:0 -50%}
+.sc{font:400 clamp(36px,3.5vw,52px)/1 Allura,cursive;color:var(--mal)}.hero h1{font-size:clamp(44px,min(5.8vw,11.5svh),92px);margin:8px 0 16px}.hero .t p:not(.sc){font-size:clamp(18px,1.5vw,21px);max-width:34ch}
+.bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}#status{margin-top:18px;font-weight:700;color:var(--mal);font-size:17px!important}
+.pas{visibility:hidden}.pas li{font:400 clamp(44px,min(6.4vw,13svh),104px)/1.02 "DM Serif Display",serif;letter-spacing:-.02em;transition:opacity .35s;opacity:.2}.pas li.on{opacity:1}.pas p{font-size:clamp(18px,1.5vw,21px);margin-top:16px}
+.viva .hero{height:calc((100svh - var(--hh))*4.4)}.viva .esc{position:sticky;top:var(--hh);height:calc(100svh - var(--hh));min-height:0;max-height:none}
+.viva .cin.v{transform-origin:50% 0}.viva .cin.h{transform-origin:0 50%}
 .esp{padding-block:clamp(60px,9vw,130px)}
 .esp .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,4vw,54px) clamp(16px,2vw,28px);margin-top:36px}
 .esp article{grid-column:span 4}.esp article:nth-child(1){grid-column:span 7}.esp article:nth-child(2){grid-column:span 5}
@@ -94,16 +98,26 @@ nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-wei
 .his{padding-block:clamp(60px,9vw,130px)}.his .w{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}.his .n{font:400 clamp(120px,22vw,330px)/.78 "Alfa Slab One",serif;letter-spacing:-.05em;color:var(--lil)}.his p{font-size:20px;margin-top:16px;max-width:42ch}
 .vis{background:var(--lil);padding-block:clamp(60px,9vw,130px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:22px;font-size:clamp(36px,4.4vw,60px)}.nav{background:#fff;border-radius:8px;padding:18px 22px;margin-top:22px}.nav b{display:block;font:400 26px "DM Serif Display",serif}.dir{font:400 clamp(26px,2.9vw,38px)/1.2 "DM Serif Display",serif;margin-bottom:14px}.hoy td{font-weight:700;color:var(--mal)}
 footer{padding:26px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
-@media(max-width:860px){.hero .w,.enc .w,.his .w,.vis .w{grid-template-columns:minmax(0,1fr)}.hero .w{min-height:0;padding-bottom:64px}.hero .t{margin:22px 0 0;order:2}.hero figure{order:1;padding-top:24px}.hero figure img{width:86%;margin:0 auto -16px}.hero .fej{right:0;bottom:auto;top:12px}.cin.v{width:24px;right:20%}.cin.h{height:24px;top:28%}.esp article,.esp article:nth-child(n){grid-column:span 6}.esp article:nth-child(1){grid-column:1/-1}.ros .w{grid-template-columns:minmax(0,1fr)}.his .n{font-size:32vw}nav{gap:8px}}
+@media(max-width:860px){:root{--hh:72px}.enc .w,.his .w,.vis .w{grid-template-columns:minmax(0,1fr)}
+.esc{height:auto;min-height:0;display:flex;flex-direction:column;--cw:min(88vw,520px)}.txt{position:relative;inset:auto;width:auto;order:-1}html:not(.viva) .cin.v{display:none}.txt>*{position:relative;left:auto;top:auto;translate:none;padding:18px var(--g) 8px}.txt .pas{display:none}.tarta{position:relative;right:auto;top:auto;translate:none;margin:6px auto 26px}.cin.v{width:28px;right:36%}.cin.h{height:28px;bottom:15%}
+.sc{font-size:34px}.hero h1{font-size:clamp(36px,min(11vw,6.8svh),66px);margin:2px 0 6px}.hero .t p:not(.sc){font-size:17px}#status{margin-top:4px;font-size:16px!important}
+.viva .esc{display:block;--cw:min(90vw,calc((100svh - var(--hh) - var(--bar,0px))*.62),560px)}.viva .txt{position:absolute;inset:0 0 auto}.viva .txt>*{position:absolute;inset:0 0 auto}.viva .txt .pas{display:block;padding-top:14px}.pas li{font-size:clamp(32px,min(10.4vw,6.2svh),62px)}.pas p{display:none}
+.viva .tarta{position:absolute;left:50%;translate:-50% 0;margin:0;top:auto;bottom:calc(var(--bar,0px) + 4px)}.viva .cin.h{bottom:calc(var(--bar,0px) + 34px)}.hero .fej{font-size:11.5px;bottom:calc(var(--bar,0px) + 5px)}
+.esp article,.esp article:nth-child(n){grid-column:span 6}.esp article:nth-child(1){grid-column:1/-1}.ros .w{grid-template-columns:minmax(0,1fr)}.his .n{font-size:32vw}nav{gap:8px}}
 @media(max-width:520px){.logo{font-size:20px}nav .cta{padding:0 14px;font-size:16px}.esp img,.esp article:nth-child(-n+2) img{height:46vw}.esp article:nth-child(1) img{height:62vw}.esp h3{font-size:25px}.esp p{font-size:16px}}
 @media(max-width:680px){#cards article:not(:first-child) p{display:none}}
+@media(max-width:860px) and (min-height:480px){.esc{--bar:calc(74px + env(safe-area-inset-bottom))}}
+@media(max-width:860px) and (max-height:600px){#status{display:none}}
 </style>
 </head>
 <body>
 <div class="pitch"><div class="w"><span><b>Propuesta <span class="lg">de web </span>para <span class="lg">Pastelería </span>Montesol</b><span class="lg">, preparada por Webarri</span><span class="co">, con datos de ejemplo</span></span><span class="lg">Textos de productos, fotos y formulario de ejemplo</span></div></div>
 <header><div class="w"><a class="logo" href="#inicio">MONTESOL</a><nav aria-label="Principal"><a href="#especialidades">Especialidades</a><a href="#roscon">Roscón</a><a href="#historia">Historia</a><a href="#visitanos">Horario</a><a class="b cta" href="#encargos">Encargar</a></nav></div></header>
-<section class="hero" id="inicio"><i class="cin v"></i><i class="cin h"></i><div class="w"><div class="t"><p class="sc">Pastelería Montesol</p><h1>La pastelería del barrio desde 1966</h1><p>Milhojas montadas al momento, bombones, tartas y bollería artesana.</p><div class="bs dup"><a class="b" href="#encargos">Encargar una tarta</a><a class="b c" href="#especialidades">Ver especialidades</a></div><p id="status"></p></div>
-  <figure><img src="img/porcion.webp" width="874" height="711" alt="Porción de tarta de queso con arándanos" fetchpriority="high"><figcaption class="fej">Foto de ejemplo. Aquí irá una de vuestras tartas</figcaption></figure></div></section>
+<section class="hero" id="inicio"><div class="esc" id="esc"><i class="cin v" id="cv"></i><i class="cin h" id="ch"></i>
+  <div class="tarta" role="img" aria-label="Porción de tarta de varias capas con crema y chocolate"><div class="som"></div><div id="capas"><img src="img/m0.webp" width="930" height="370" alt="" style="left:3.200%;top:49.245%;width:83.800%"><img src="img/m1.webp" width="931" height="375" alt="" style="left:3.200%;top:43.429%;width:83.867%"><img src="img/m2.webp" width="933" height="376" alt="" style="left:3.200%;top:40.710%;width:84.067%"><img src="img/m3.webp" width="935" height="346" alt="" style="left:3.200%;top:36.178%;width:84.200%"><img src="img/m4.webp" width="941" height="336" alt="" style="left:3.067%;top:34.290%;width:84.733%"><img src="img/m5.webp" width="961" height="303" alt="" style="left:1.467%;top:30.287%;width:86.533%"><img src="img/m6.webp" width="969" height="333" alt="" style="left:1.467%;top:24.320%;width:87.267%"><img src="img/m7.webp" width="948" height="482" alt="" style="left:3.400%;top:2.266%;width:85.400%"></div></div>
+  <div class="txt"><div class="t" id="tit"><p class="sc">Pastelería Montesol</p><h1>La pastelería del barrio desde 1966</h1><p>Milhojas, tartas, bombones y bollería artesana.</p><div class="bs dup"><a class="b" href="#encargos">Encargar una tarta</a><a class="b c" href="#especialidades">Ver especialidades</a></div><p id="status"></p></div>
+  <div class="pas" id="pas"><ul id="pasos"><li>Capa,</li><li>crema,</li><li>más capas</li><li>y lazo.</li></ul><p>Montado al momento desde 1966.</p></div></div><span class="fej">Foto de ejemplo</span>
+</div></section>
 <section class="esp" id="especialidades"><div class="w"><h2>Lo que el barrio viene a buscar</h2><div class="g" id="cards"></div><p class="nota dup">Descripciones y fotos de ejemplo. Se completan con vuestros productos y precios.</p></div></section>
 <section class="ros" id="roscon"><div class="w"><div class="n" id="dias"></div><div><h2>días para Reyes</h2><p>El roscón se hace por encargo, para recoger el 5 o el 6 de enero. Con nata, con trufa o sin relleno.</p><a class="b dup" href="#encargos" id="qros">Encargar mi roscón</a></div></div></section>
 <section class="enc" id="encargos"><div class="w"><div class="t"><h2>Haz tu encargo</h2><p>Dinos qué quieres y para cuándo. Te confirmamos por WhatsApp y pasas a recogerlo, sin cola.</p></div>
@@ -137,6 +151,15 @@ const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(ob
 const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
 const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q)quita()}if(on)monta();lee()};
 addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
+/* Portada. n: cuántas capas han caído ya (de 0 a 7); las demás flotan separadas encima */
+{const E=$('esc'),G=$('capas'),im=[...G.children],T=$('tit'),P=$('pas'),li=[...$('pasos').children],cv=$('cv'),ch=$('ch'),mv=matchMedia('(max-width:860px)');let w=0,h=0,D=0,Y=0,by=0,tope=0;
+bajada($('inicio'),E,p=>{const ab=su(tr(p,.03,.2)),q=tr(p,.25,.8)*7,f=Math.floor(q),n=Math.min(7,f+su(q-f)),x=ab*(1-n/7);
+ im.forEach((m,i)=>{const l=Math.max(0,i-n)*ab,o=cl(l);m.style.transform=`translate3d(${(i%2?1:-1)*o*w*.018}px,${-l*D}px,0) rotate(${(i%2?1:-1)*o*1.4}deg)`});
+ G.style.transform=`translate3d(0,${by*x}px,0) scale(${1-ab*(1-Math.min(1,(Y+by*x-tope)/(h*.845+(7-n)*D)))})`;
+ const a=su(tr(p,.02,.1)),b=su(tr(p,.08,.16));T.style.cssText=`opacity:${1-a};transform:translate3d(0,${-40*a}px,0);visibility:${a>.98?'hidden':'visible'}`;P.style.cssText=`opacity:${b};transform:translate3d(0,${28*(1-b)}px,0);visibility:${b>.02?'visible':'hidden'}`;
+ [.16,.3,.44,.83].forEach((t,i)=>li[i].classList.toggle('on',p>=t));cv.style.transform=`scaleY(${su(tr(p,.82,.9))})`;ch.style.transform=`scaleX(${su(tr(p,.86,.95))})`},
+()=>{const m=mv.matches,H=E.offsetHeight-(m&&innerHeight>=480?74:0),t=G.parentNode;w=G.offsetWidth;h=G.offsetHeight;D=w*.1;Y=m?H-4-h*.14:H*.52+h*.36;by=m?0:Math.max(0,H*.92-Y);tope=m?P.offsetHeight-2:H*.05},
+()=>{for(const n of[G,T,P,cv,ch])n.removeAttribute('style');for(const m of im)m.style.transform=''})}
 const P=[["mil","Milhojas","La que todo el barrio conoce. Hojaldre crujiente y crema, montada al momento para que no pierda nada."],["tar","Tartas","Para cumpleaños, comuniones y cualquier celebración. Por encargo."],["bom","Bombones","En cajas para regalar, como ponía siempre nuestro papel."],["bol","Bollería","Recién hecha cada mañana, con su azúcar glas."],["pan","Pan y salado","Barras del día y bocadillos para llevar."]];
 $('cards').innerHTML=P.map(([i,n,d])=>`<article><img src="img/${i}.webp" alt="${n}" loading="lazy"><h3>${n}</h3><p>${d}</p></article>`).join('');
 const L=[8,20],H=[[L],[L],[L],[L],[L],[[8.5,14.5]],[[8.5,15]]];horario(H,$('hours'));$('status').textContent=estado(H).t;

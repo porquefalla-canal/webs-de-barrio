@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Horno Pastelería Martínez</title>
 <meta name="description" content="Pan y pastelería de obrador propio en Carrer de Císcar, València. Compra online y recoge.">
-<meta name="claude:search" content="Propuesta de renovación para Horno Pastelería Martínez, en el Eixample de Valencia. Portada con la foto real de su mostrador y un panel verde pistacho, tienda online con doce de sus productos, filtros y cesta con recogida o envío, especialidades de Navidad, opiniones de Google, horario y dirección. Fresca, clara y fácil de usar en el móvil.">
+<meta name="claude:search" content="Propuesta de renovación para el Horno Pastelería Martínez de Valencia. En la portada la cámara recorre su mostrador al bajar: el mural de azulejos, el pan y las bandejas de pastas. Debajo, productos con precio y cesta, encargos de Navidad, envío a domicilio, horario y dirección.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Propuesta de web para Horno Martínez">
 <meta property="og:description" content="Preparada por Webarri.">
@@ -66,19 +66,25 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 @media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
 .vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
 @media(max-width:380px){.pitch{font-size:12px}}
-:root{color-scheme:light;--pis:#cfe39c;--pisc:#f0f6dd;--ver:#3d6414;--vero:#2b480c;--tos:#9a4a16;--tinta:#1f2c10;--mut:#566344;--foco:#9a4a16;--borde:#3d641433;--rc:8px;--smp:#cfe39c;--smi:#1f2c10;--smc:#3d6414}
+:root{color-scheme:light;--pis:#cfe39c;--pisc:#f0f6dd;--ver:#3d6414;--vero:#2b480c;--tos:#9a4a16;--tinta:#1f2c10;--mut:#566344;--foco:#9a4a16;--borde:#3d641433;--rc:8px;--smp:#cfe39c;--smi:#1f2c10;--smc:#3d6414;--hh:80px}
 body{font-family:Mulish,system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3{font-family:"Zilla Slab",Rockwell,serif;font-weight:700;line-height:1;letter-spacing:-.025em}h2{font-size:clamp(38px,5vw,70px)}h3{letter-spacing:-.01em}
 .b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:8px;background:var(--ver);color:#fff;font-weight:800;text-decoration:none}.b:hover{background:var(--vero)}.b.c{background:#fff;color:var(--ver)}.b:disabled{background:#a5b392;cursor:default}
 .pitch{background:var(--tos);color:#fff}
-header{background:#fff;position:sticky;top:0;z-index:20}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:80px}
+header{background:#fff;position:sticky;top:0;z-index:20}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
 .logo{font:700 28px/1 "Zilla Slab",serif;letter-spacing:-.03em;text-decoration:none;color:var(--ver)}
 nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:700}nav a:not(.cta):hover{color:var(--ver);text-decoration:underline;text-underline-offset:7px}
 .cart{display:inline-flex;align-items:center;gap:10px;min-height:48px;border:0;border-radius:8px;background:var(--ver);color:#fff;font-weight:800;padding:0 10px 0 18px}.cart span{background:#fff;color:var(--ver);min-width:30px;height:30px;border-radius:6px;display:grid;place-items:center}
 .der{display:flex;align-items:center;gap:28px}
 .hero{position:relative;background:var(--pis)}.hero figure{position:relative;height:clamp(520px,calc(100svh - 200px),760px);overflow:hidden}.hero figure img{width:100%;height:100%;object-fit:cover;object-position:62% 38%;filter:brightness(1.1) saturate(1.04)}
-.hero .t{position:absolute;left:0;bottom:0;background:var(--pis);width:max(45%,calc((100vw - 1240px)/2 + 500px));padding:clamp(28px,3.4vw,50px) clamp(24px,3vw,46px) clamp(26px,3vw,44px) max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2))}
+.hero .t{position:absolute;left:0;bottom:0;background:var(--pis);width:max(45%,calc((100vw - 1240px)/2 + 500px));padding:clamp(28px,3.4vw,50px) clamp(24px,3vw,46px) clamp(40px,4.4vw,62px) max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2))}
 .hero h1{font-size:clamp(46px,min(5.7vw,10.5svh),92px);line-height:.92;letter-spacing:-.045em}.hero .t p{font-size:clamp(18px,1.5vw,21px);max-width:34ch;margin:16px 0 22px}
+html{scroll-padding-top:calc(var(--hh) - 1px)}
+/* portada: al bajar, la cámara se acerca al pan, recorre las bandejas y vuelve al mostrador entero */
+.es{display:none}.es h2,.es strong{display:block;font:700 clamp(40px,min(4.8vw,9svh),78px)/.94 "Zilla Slab",serif;letter-spacing:-.045em;text-wrap:balance}
+.viva .hero{height:calc((100svh - var(--hh))*4.2)}.viva .esc{position:sticky;top:var(--hh);height:calc(100svh - var(--hh));overflow:clip}
+.viva .hero figure{position:absolute;inset:0;height:auto}.viva .hero figure img{position:absolute;left:0;top:0;max-width:none;object-fit:fill;transform-origin:0 0;will-change:transform}
+.viva .hero .t{display:grid;align-items:center}.viva .es{display:block}.viva .hero .t>div{grid-area:1/1}
 .bs{display:flex;flex-wrap:wrap;gap:12px}.rot{width:100%;border-radius:8px;margin-bottom:22px;aspect-ratio:955/294;object-fit:cover}
 .dat{background:var(--ver);color:#fff}.dat .w{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:14px 40px;padding-block:22px}.dat b{font:700 26px/1.1 "Zilla Slab",serif;display:block}
 .tie{padding-block:clamp(56px,8vw,110px)}.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}.cab p{font-size:19px;margin-top:12px;max-width:42ch}
@@ -98,17 +104,22 @@ footer{padding:26px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6
 .its{flex:1;overflow:auto;padding:4px 20px}.its .it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--borde)}.its img{width:64px;height:64px;object-fit:cover;border-radius:6px}.its b{line-height:1.2;display:block}.its small{color:var(--mut);font-size:14px}.ct{display:flex;align-items:center;gap:4px}.ct button{width:42px;height:42px;border:0;border-radius:8px;background:var(--pisc);font-size:20px;font-weight:800}.ct span{min-width:24px;text-align:center;font-weight:800}
 .df{padding:16px 20px 20px;background:var(--pisc);display:grid;gap:12px}.tot{display:flex;justify-content:space-between;font:700 30px/1 "Zilla Slab",serif}
 @media(max-width:1000px){.gri{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.der{gap:8px}.nad .w,.opi .w,.vis .w{grid-template-columns:minmax(0,1fr)}.hero figure{height:min(86vw,52svh)}.hero figure img{object-position:66% 60%}.hero .t{position:static;width:auto;padding:22px clamp(18px,4.5vw,60px) 26px}.hero h1{font-size:clamp(40px,12.4vw,72px)}.hero .t p{margin:10px 0 0;font-size:17px}.hero .bs{margin-top:16px}.dat .w{grid-template-columns:1fr 1fr}.dat .w>div:last-child{grid-column:1/-1}}
+@media(max-width:860px){.der{gap:8px}.nad .w,.opi .w,.vis .w{grid-template-columns:minmax(0,1fr)}.hero figure{height:min(86vw,52svh)}.hero figure img{object-position:66% 60%}.hero .t{position:static;width:auto;padding:22px clamp(18px,4.5vw,60px) 26px}.hero h1{font-size:clamp(38px,min(12.2vw,8svh),72px)}.es strong{font-size:clamp(36px,min(11.4vw,7.6svh),68px)}.viva .esc{display:flex;flex-direction:column}.viva .hero figure{position:relative;inset:auto;flex:1 1 0;min-height:0}.viva .hero .t{padding-block:18px 20px;min-height:0;margin-bottom:var(--bar,0px)}.hero .t p{margin:10px 0 0;font-size:17px}.hero .bs{margin-top:16px}.dat .w{grid-template-columns:1fr 1fr}.dat .w>div:last-child{grid-column:1/-1}}
 @media(max-width:680px){.gri{grid-template-columns:minmax(0,1fr)}.pz{grid-template-columns:112px 1fr;gap:14px}.pz>img{width:112px;height:112px}}
 @media(max-width:345px){.logo{font-size:18px!important}.cart{padding-left:9px!important}}
 @media(max-width:480px){.logo{font-size:21px}.cart{padding:0 8px 0 12px;font-size:16px;gap:7px}}
 @media(max-width:680px){.pz p,.dat .w>div:not(:first-child){display:none}.dat .w{grid-template-columns:1fr!important;padding-block:16px!important}.dat .w>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}}
+@media(max-width:860px){:root{--hh:76px}}@media(max-width:860px) and (min-height:480px){.esc{--bar:calc(74px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
 <div class="pitch"><div class="w"><span><b>Propuesta <span class="lg">de renovación </span>para Horno <span class="lg">Pastelería </span>Martínez</b><span class="lg">, preparada por Webarri</span><span class="co">, con datos de ejemplo</span></span><span class="lg">Fotos y precios de vuestra web; horario y algunos textos de ejemplo</span></div></div>
 <header><div class="w"><a class="logo" href="#inicio">Horno Martínez</a><div class="der"><nav aria-label="Principal"><a href="#productos">Productos</a><a href="#temporada">Navidad</a><a href="#visitanos">Horario</a></nav><button type="button" class="cart dup" id="cartBtn" aria-haspopup="dialog">Cesta <span id="count">0</span></button></div></div></header>
-<section class="hero" id="inicio"><figure><img src="img/mostrador.webp" width="1912" height="930" width="1912" height="931" alt="El mostrador del horno, con las bandejas de pastas y el mural de azulejos al fondo" fetchpriority="high"></figure><div class="t"><h1>Todo sale de nuestro obrador</h1><p>Pan, croissants y dulces valencianos, horneados cada día en Carrer de Císcar.</p><div class="bs dup"><a class="b" href="#productos">Comprar online</a><a class="b c" href="#visitanos">Cómo llegar</a></div></div></section>
+<section class="hero" id="inicio"><div class="esc" id="esc"><figure id="fig"><img id="cam" src="img/mostrador.webp" width="1912" height="930" width="1914" height="931" alt="El mostrador del horno, con las bandejas de pastas y el mural de azulejos al fondo" fetchpriority="high"></figure>
+  <div class="t" id="t"><div><h1>Todo sale de nuestro obrador</h1><p>Pan y dulces valencianos, horneados cada día en Carrer de Císcar.</p><div class="bs dup"><a class="b" href="#productos">Comprar online</a><a class="b c" href="#visitanos">Cómo llegar</a></div></div>
+  <div class="es"><strong>Pan de cada mañana</strong><p>Pan de calabaza de masa madre, 2,20 €</p></div>
+  <div class="es"><strong>Pastas y dulces de siempre</strong><p>Coca de llanda, 2,40 € el medio kilo</p></div>
+  <div class="es"><strong>¿Qué te guardamos?</strong><p>Pide hoy y recógelo mañana, sin cola.</p></div></div></div></section>
 <section class="dat"><div class="w"><div><b id="ab"></b><span id="abT"></span></div><div><b>4,7 en Google</b>353 opiniones</div><div><b>Carrer de Císcar, 29</b>Eixample, València</div></div></section>
 <section class="tie" id="productos"><div class="w"><div class="cab"><div><h2>Pide hoy, recoge mañana</h2><p>También te lo llevamos a casa por 5 €.</p></div><div class="cats" id="cats" role="group" aria-label="Categorías"></div></div><div class="gri corta4" id="grid" data-mas="Ver los 12 productos"></div><p class="nota dup">Fotos, productos y precios de vuestra tienda actual. Descripciones de ejemplo. Aquí se ven 12 de vuestros productos.</p></div></section>
 <section class="nad" id="temporada"><div class="w"><img src="img/caja.jpg" width="595" height="790" alt="Caja de bollos rellenos con distintas coberturas" loading="lazy"><div><h2>Para estas Navidades</h2><ul><li><b>Roscón de Reyes</b>Reserva desde el 26 de diciembre.</li><li><b>Turrones y mantecados caseros</b>Hasta fin de existencias.</li><li><b>Caja surtida para regalar</b>Bollos rellenos variados.</li></ul><a class="b dup" href="#productos">Ver productos</a><p class="nota dup">La foto es vuestra. Los productos de temporada son de ejemplo.</p></div></div></section>
@@ -144,6 +155,15 @@ const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(ob
 const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
 const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q)quita()}if(on)monta();lee()};
 addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
+/* Portada. K: [p, zoom, punto de la foto que mira (x, y)] */
+{const E=$('esc'),F=$('fig'),I=$('cam'),ts=[...$('t').children],mv=matchMedia('(max-width:860px)');
+const K=[[0,1,.62,.4],[.08,1,.62,.4],[.24,1.95,.385,.16],[.36,2.05,.385,.16],[.5,1.85,.17,.82],[.78,1.85,.86,.82],[.94,1.02,.6,.45]],TX=[[-1,-.5,.05,.12],[.15,.22,.37,.43],[.45,.52,.78,.84],[.86,.94,2,3]];
+let W=0,H=0,bw=0,bh=0,cx=0,cy=0;
+bajada($('inicio'),E,p=>{let k=K.findIndex(x=>x[0]>p);if(k<0)k=K.length-1;const a=K[Math.max(0,k-1)],b=K[k],u=a===b?1:k===5?tr(p,a[0],b[0]):su(tr(p,a[0],b[0])),q=i=>a[i]+(b[i]-a[i])*u,z=q(1),w=bw*z,h=bh*z;
+ I.style.transform=`translate3d(${cl(cx-q(2)*w,W-w,0)}px,${cl(cy-q(3)*h,H-h,0)}px,0) scale(${z})`;
+ ts.forEach((n,i)=>{const[a,b,c,d]=TX[i],o=su(tr(p,a,b))*(1-su(tr(p,c,d)));n.style.cssText=`opacity:${o};transform:translate3d(0,${p<b?26*(1-su(tr(p,a,b))):-26*su(tr(p,c,d))}px,0);visibility:${o>.02?'visible':'hidden'}`})},
+()=>{W=F.offsetWidth;H=F.offsetHeight;const s=Math.max(W/1914,H/931);bw=1914*s;bh=931*s;I.style.width=bw+'px';I.style.height=bh+'px';cx=mv.matches?W/2:W*.7;cy=H*.5},
+()=>{for(const n of[I,...ts])n.removeAttribute('style')})}
 const P=[["coca","Coca de llanda","Bollería dulce","El bizcocho esponjoso típico de la tradición valenciana.",2.4,"½ kilo"],["croissant","Croissant de chocolate y pistacho","Bollería dulce","Hojaldrado, con relleno cremoso.",1,"unidad"],["boniato","Pastelitos de boniato","Bollería dulce","Receta tradicional que pasa de generación en generación.",15,""],["ensaimada","Ensaimada rellena","Bollería dulce","Masa suave y esponjosa, bien rellena.",19,""],["bizcochos","Bandeja de bizcochos","Bollería dulce","Surtido casero para el desayuno o la merienda.",12,""],["calabaza","Calabaza asada","Bollería dulce","Dulce y con un toque ahumado.",3.38,"½ kilo"],["saladitos","Bandeja de saladitos","Salado","39 piezas: empanadillas, panellets y preñados.",40,""],["surtido-salado","Surtido salado pequeño","Salado","25 piezas para picar o compartir.",22,""],["croissant-salado","Croissant salado","Salado","Crujiente y relleno, para un almuerzo ligero.",1,"unidad"],["tarta-chocolates","Tarta de 3 chocolates","Tartas","Trufa cocida, chocolate con leche y blanco.",22.5,""],["tarta-mousse","Tarta de mousse","Tartas","Cremosa y ligera, para celebrar.",20.5,""],["pan-calabaza","Pan de calabaza","Pan","De masa madre, con calabaza.",2.2,""]];
 let cat="Todo";const C={},pr=k=>P.find(x=>x[0]===k);
 const n=()=>Object.values(C).reduce((a,b)=>a+b,0),tot=()=>{const t=Object.entries(C).reduce((a,[k,q])=>a+pr(k)[4]*q,0);return t?t+ +$('mode').value:0};
