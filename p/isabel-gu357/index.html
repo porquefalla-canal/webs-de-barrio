@@ -123,14 +123,17 @@ h1,h2,h3,.logo,.dir{font-family:Besley,Georgia,serif;font-weight:900;line-height
 <section class="s enc" id="encargar"><div class="w"><div><h2>Pide y pasa a recogerlo</h2><div id="lis"></div><p class="nota dup">Platos y precios de ejemplo.</p></div>
   <form class="ped" id="f"><h2>Tu encargo</h2><ul id="ped" aria-live="polite"></ul><p class="t"><span>Total</span><b id="tot">0,00 €</b></p><div class="fila"><label>Día<input id="dia" type="date" required></label><label>Recoges a las<select id="hora"></select></label></div><label>Nombre<input id="nombre" required autocomplete="name"></label><button class="b" type="submit">Encargar por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
 <section class="s cas"><div class="w"><div><h2>Los domingos vuelan</h2><p>Encarga el pollo el sábado y el domingo pasas sin hacer cola. Lo tendrás caliente a la hora que nos digas.</p></div><figure><img src="img/mesa.webp" width="1300" height="867" alt="Pollo asado servido en una fuente" loading="lazy"><span class="fej">Foto de ejemplo. Aquí irá una de vuestro asador</span></figure></div></section>
-<section class="s vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Av. d'Amado Granell Mesado, 29<br>46013 València</p><p>4,7 en Google, con 211 reseñas.</p><p>Teléfono: <a href="tel:+34963746586">963 74 65 86</a></p><p class="bs"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=La%20Cocina%20de%20Isabel%2C%20Av.%20d%27Amado%20Granell%20Mesado%2C%2029%2C%2046013%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="tel:+34963746586">Llamar</a></p></div></div></section>
-<div class="fija" data-oc="#f"><a class="b c" href="tel:+34963746586">Llamar</a><a class="b" href="#encargar">Hacer encargo</a></div>
+<section class="s vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Av. d'Amado Granell Mesado, 29<br>46013 València</p><p>4,7 en Google, con 211 reseñas.</p><p>Teléfono: <a href="#" data-tel="+34963746586">963 74 65 86</a></p><p class="bs"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=La%20Cocina%20de%20Isabel%2C%20Av.%20d%27Amado%20Granell%20Mesado%2C%2029%2C%2046013%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="#" data-tel="+34963746586">Llamar</a></p></div></div></section>
+<div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="+34963746586">Llamar</a><a class="b" href="#encargar">Hacer encargo</a></div>
 <footer><div class="w"><span>La Cocina de Isabel. Av. d'Amado Granell Mesado, 29, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-const ahora=new Date(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
+/* hora de Valencia, esté donde esté quien mira la web */
+const mad=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid',hourCycle:'h23'}));
+const FES=['01-01','01-06','03-19','05-01','08-15','10-09','10-12','11-01','12-06','12-08','12-25'];
+const ahora=mad(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
 const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,May=s=>s[0].toUpperCase()+s.slice(1);
 const eur=v=>v.toFixed(2).replace('.',',')+' €',hh=h=>`${Math.floor(h)%24}:${p2(Math.round(h%1*60))}`;
 /* H: 7 días desde lunes; cada día es una lista de tramos [abre,cierra] (cierra puede pasar de 24) */
@@ -143,6 +146,15 @@ const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`)
  else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
 const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
 const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
+/* horas de una lista que valen ese día: dentro de un turno, «fin» horas antes de cerrar y «ya» horas después de ahora */
+const nh=t=>{const[h,m]=t.split(':');return +h+m/60},validas=(T,v,H,fin,ya)=>{const n=mad(),y=v===iso(n)?n.getHours()+n.getMinutes()/60+ya:-1,R=H[(new Date(v+'T12:00').getDay()+6)%7];return T.filter(t=>R.some(([a,b])=>nh(t)>=a&&nh(t)<=b-fin)&&nh(t)>=y)};
+const alVolver=f=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)f()});
+/* día y hora: la lista solo ofrece las horas de ese día; si la elegida deja de valer, se pide otra */
+const porHorario=(D,S,H,{fin=.5,ya=.5}={})=>{const T=[...S.options].map(o=>o.value);S.required=true;
+const pon=()=>{const v=D.value,L=v?validas(T,v,H,fin,ya):T,a=S.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;S.innerHTML=(L.includes(a)?'':'<option value="">Elige hora</option>')+L.map(t=>`<option>${t}</option>`).join('');S.value=L.includes(a)?a:'';D.setCustomValidity(c?'Ese día está cerrado. Elige otro.':L.length?'':'Para ese día ya no quedan horas. Elige otro.')};
+D.min=iso(ahora);D.addEventListener('change',()=>{pon();if(!D.validity.valid)D.reportValidity()});alVolver(pon);pon();return pon};
+/* sin selector de día: se ofrece el primer día con horas y la etiqueta dice cuál es */
+const proximo=(S,H,E,txt,{fin=.5,ya=.5,pronto}={})=>{const T=[...S.options].map(o=>o.value);const pon=()=>{const a=S.value;for(let i=0;i<8;i++){const d=mad();d.setDate(d.getDate()+i);const L=validas(T,iso(d),H,fin,ya);if(!L.length)continue;const y=!i&&pronto&&estado(H).ab;S.innerHTML=(y?`<option>${pronto}</option>`:'')+L.map(t=>`<option>${t}</option>`).join('');S.value=y&&(a===pronto||!L.includes(a))?pronto:L.includes(a)?a:L[0];S.dataset.dia=i===0?'hoy':i===1?'mañana':'el '+DIAS[d.getDay()];E.textContent=txt(S.dataset.dia);return}};alVolver(pon);pon()};
 const fecha=v=>v?v.split('-').reverse().join('/'):'';
 /* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
@@ -161,30 +173,38 @@ const H=[[],[[10,16]],[[10,16]],[[10,16]],[[10,16]],[[10,16.5]],[[10,16.5]]];let
 const vd0=()=>{$('dias').innerHTML=DIAS.slice(1).concat(DIAS[0]).map((d,i)=>`<button type="button" role="tab" aria-selected="${i===vd}" data-i="${i}">${May(d)}${i===dsem?'<small>hoy</small>':''}</button>`).join('');$('hoy').innerHTML=D[vd].length?D[vd].map(([n,d,p])=>`<div><h3>${n}</h3><p>${d}</p><b>${eur(p)} la ración</b></div>`).join(''):'<div style="grid-column:1/-1"><h3>Los lunes cerramos</h3><p>Mira lo que hay el martes, o deja ya tu encargo.</p></div>'};
 $('dias').onclick=e=>{const b=e.target.closest('button');if(b){vd=+b.dataset.i;vd0();$('dias').querySelector('[aria-selected=true]').focus({preventScroll:true})}};vd0();{const t=$('dias'),a=t.querySelector('[aria-selected=true]');t.scrollLeft=a.offsetLeft-t.offsetLeft-16}
 /* encargo */
-const P=[["Pollo asado entero","Con su salsa.",11.5],["Medio pollo","Con su salsa.",6.5],["Patatas asadas","Ración para dos.",3.5],["Costillas a la barbacoa","Medio costillar.",9],["Croquetas de jamón","Seis unidades.",5],["Ensaladilla rusa","Ración para dos.",4.5]],Q=P.map((_,i)=>i===0?1:0);
+const P=[["Pollo asado entero","Con su salsa.",11.5],["Medio pollo","Con su salsa.",6.5],["Patatas asadas","Ración para dos.",3.5],["Costillas a la barbacoa","Medio costillar.",9],["Croquetas de jamón","Seis unidades.",5],["Ensaladilla rusa","Ración para dos.",4.5]],Q=P.map(()=>0);
 $('lis').innerHTML=P.map(([n,d,p],i)=>`<div class="pr"><h3>${n}</h3><p>${d} <i>${eur(p)}</i></p><div class="cont" role="group" aria-label="${n}"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar ${n}">−</button><output id="q${i}">0</output><button type="button" data-i="${i}" data-d="1" aria-label="Añadir ${n}">+</button></div></div>`).join('');
 const suma=()=>{let s=0;const l=P.map(([n,,p],i)=>{$('q'+i).textContent=Q[i];s+=p*Q[i];return Q[i]?`<li><span>${Q[i]} × ${n}</span><span>${eur(p*Q[i])}</span></li>`:''}).join('');$('ped').innerHTML=l||'<li><span>Elige algo de la lista.</span></li>';$('tot').textContent=eur(s);return s};
 $('lis').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;Q[i]=cl(Q[i]+ +b.dataset.d,0,20);suma()}};suma();
 {let h='';for(let t=12;t<=15.5;t+=.25)h+=`<option${t===13.5?' selected':''}>${hh(t)}</option>`;$('hora').innerHTML=h;let d=new Date(ahora);if(horaN>13)d.setDate(d.getDate()+1);while(!H[(d.getDay()+6)%7].length)d.setDate(d.getDate()+1);$('dia').value=iso(d)}
 /* portada: el pollo se dora mientras avanza el reloj */
 {let ult='';bajada($('inicio'),$('esc'),(p,e)=>{const t=su(tr(p,.04,.86)),m=Math.round((660+150*t)/5)*5,x=hh(m/60);$('i1').style.opacity=.12+.88*su(tr(t,.1,1));$('po').style.transform=`rotate(${-9+15*t}deg) scale(${.93+.07*t-.03*(1-e)})`;if(x!==ult){ult=x;$('hr').textContent=x;$('que').textContent=t<.08?'Entra en el asador':t<.55?'Dando vueltas':t<.98?'Cogiendo color':'Listo para llevar'}},()=>{},()=>{$('i1').removeAttribute('style');$('po').removeAttribute('style');$('hr').textContent='13:30';$('que').textContent='Listo para llevar'})}
-horario(H,$('hours'));$('dia').min=iso(ahora);soloAbierto($('dia'),H);
+horario(H,$('hours'));porHorario($('dia'),$('hora'),H,{fin:.5});
 enviado($('f'),()=>suma()?`En la web real, esto abriría WhatsApp con el encargo ya escrito: «${P.map(([n],i)=>Q[i]?`${Q[i]} × ${n}`:'').filter(Boolean).join(', ')}. Paso el ${fecha($('dia').value)} a las ${$('hora').value}, ${$('nombre').value.trim()}». En esta propuesta no se envía nada.`:'Añade al menos un plato para hacer el encargo.');
 }
 </script>
 <script>
 (()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
+/* mientras un panel está abierto, el resto de la página no se puede tocar ni con el teclado */
+window.encierra=(p,o,fuera=[])=>{for(const x of document.body.children)if(x!==p&&!fuera.includes(x)&&!/^(SCRIPT|STYLE)$/.test(x.tagName)&&!x.matches('.sm-panel,.sm-veil,[role=status]'))x.inert=o;
+p.onkeydown=o?e=>{if(e.key!=='Tab')return;const l=[...p.querySelectorAll('a[href],button:not(:disabled),input,select,textarea')].filter(x=>x.offsetParent),a=l[0],z=l[l.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}:null};
 (()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
-const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
+const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.inert=true;
 p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];
 for(const a of links){const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();p.querySelector('.sm-links').appendChild(c)}
-if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
-document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
+if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');Object.assign(c.dataset,cta.dataset);c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
+document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;encierra(p,o);document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
 btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
 
 for(const l of document.querySelectorAll('[data-mas]')){const b=document.createElement('button'),n=+(l.className.match(/corta(\d)/)||[0,99])[1];b.type='button';b.className='vermas';b.textContent=l.dataset.mas;b.onclick=()=>{l.classList.add('abierta');b.hidden=true;l.children[n]&&(l.children[n].querySelector('button')||l.children[n]).focus?.({preventScroll:true})};l.after(b);const v=()=>{b.hidden=l.classList.contains('abierta')||l.children.length<=n};new MutationObserver(v).observe(l,{childList:true});v()}
+</script>
+<script>
+/* Solo en las muestras: los botones de llamar no marcan, lo explican. No va en la web que se entrega. */
+(()=>{const en=document.documentElement.lang==='en',d=document.createElement('div');let t;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));translate:-50% 0;z-index:1100;width:max-content;max-width:min(430px,calc(100vw - 32px));padding:14px 18px;border-radius:8px;background:#161616;color:#fff;font:600 16px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px #0005;opacity:0;visibility:hidden;transition:opacity .2s';document.body.append(d);
+addEventListener('click',e=>{const a=e.target.closest('a[data-tel]');if(!a)return;e.preventDefault();const n=a.dataset.tel.replace(/^\+34/,'').replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/,'$1 $2 $3 $4');d.textContent=en?`On the real site this button calls ${n}. This is only a sample, so it does not call.`:`En la web real, este botón llama al ${n}. Aquí no llama, porque es una muestra.`;d.style.opacity=1;d.style.visibility='visible';clearTimeout(t);t=setTimeout(()=>{d.style.opacity=0;d.style.visibility='hidden'},5000)})})();
 </script>
 </body>
 </html>

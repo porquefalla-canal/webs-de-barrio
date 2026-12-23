@@ -120,17 +120,20 @@ html:not(.viva) .bo{width:min(94%,1500px);height:auto;left:50%;translate:-50% 0;
   <span class="fej">Fotos y precios de ejemplo</span>
 </div></section>
 <section class="s mon" id="monta"><div class="w"><div><h2>Monta tu bocadillo</h2><div class="gru"><b id="g1">Pan</b><div class="op" id="pan" role="group" aria-labelledby="g1"></div></div><div class="gru"><b id="g2">Relleno</b><div class="op" id="rel" role="group" aria-labelledby="g2"></div></div><div class="gru"><b id="g3">Le añado</b><div class="op" id="ext" role="group" aria-labelledby="g3"></div></div></div>
-  <form class="ped" id="f"><h3 id="nom" aria-live="polite"></h3><p class="t"><span>Listo en 10 minutos</span><b id="tot"></b></p><div class="fila" style="grid-template-columns:1fr 1fr"><label>Recojo a las<select id="hora"></select></label><label>Nombre<input id="nombre" required autocomplete="name"></label></div><button class="b" type="submit">Pedir por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
+  <form class="ped" id="f"><h3 id="nom" aria-live="polite"></h3><p class="t"><span>Listo en 10 minutos</span><b id="tot"></b></p><div class="fila" style="grid-template-columns:1fr 1fr"><label><span id="lh">Recojo a las</span><select id="hora"></select></label><label>Nombre<input id="nombre" required autocomplete="name"></label></div><button class="b" type="submit">Pedir por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
 <section class="bra"><div class="w"><div><h2>Bravas con el alioli de la casa</h2><p>Patata cortada a mano y frita al momento.</p><p class="pre">5,50 €</p></div><img src="img/bravas.webp" width="1100" height="510" alt="Plato de patatas bravas" loading="lazy"></div></section>
 <section class="s carta" id="carta"><div class="w"><h2>Lo que hay en la barra</h2><div class="tabs" role="tablist" aria-label="Secciones de la carta" id="tabs"></div><div class="ds corta4" data-mas="Ver todos" id="dishes" role="tabpanel"></div><button type="button" class="alb" id="alb" aria-expanded="false">Ver alérgenos</button><p class="aln" hidden></p><p class="nota"><span class="dup">Platos y precios de ejemplo. Se cambian por los vuestros. </span>Si tienes alguna alergia, avísanos al pedir.</p></div></section>
-<section class="s vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de Pere Aleixandre, 26<br>46006 València</p><p>4,3 en Google, con 175 reseñas.</p><p>Teléfono: <a href="tel:+34681182084">681 18 20 84</a></p><p class="bs"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bar%20Cervecer%C3%ADa%20Navarro%2C%20Carrer%20de%20Pere%20Aleixandre%2C%2026%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="tel:+34681182084">Llamar</a></p></div></div></section>
-<div class="fija" data-oc="#f"><a class="b c" href="tel:+34681182084">Llamar</a><a class="b" href="#monta">Pedir bocadillo</a></div>
+<section class="s vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de Pere Aleixandre, 26<br>46006 València</p><p>4,3 en Google, con 175 reseñas.</p><p>Teléfono: <a href="#" data-tel="+34681182084">681 18 20 84</a></p><p class="bs"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bar%20Cervecer%C3%ADa%20Navarro%2C%20Carrer%20de%20Pere%20Aleixandre%2C%2026%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="#" data-tel="+34681182084">Llamar</a></p></div></div></section>
+<div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="+34681182084">Llamar</a><a class="b" href="#monta">Pedir bocadillo</a></div>
 <footer><div class="w"><span>Bar Cervecería Navarro. Carrer de Pere Aleixandre, 26, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-const ahora=new Date(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
+/* hora de Valencia, esté donde esté quien mira la web */
+const mad=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid',hourCycle:'h23'}));
+const FES=['01-01','01-06','03-19','05-01','08-15','10-09','10-12','11-01','12-06','12-08','12-25'];
+const ahora=mad(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
 const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,May=s=>s[0].toUpperCase()+s.slice(1);
 const eur=v=>v.toFixed(2).replace('.',',')+' €',hh=h=>`${Math.floor(h)%24}:${p2(Math.round(h%1*60))}`;
 /* H: 7 días desde lunes; cada día es una lista de tramos [abre,cierra] (cierra puede pasar de 24) */
@@ -143,6 +146,15 @@ const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`)
  else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
 const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
 const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
+/* horas de una lista que valen ese día: dentro de un turno, «fin» horas antes de cerrar y «ya» horas después de ahora */
+const nh=t=>{const[h,m]=t.split(':');return +h+m/60},validas=(T,v,H,fin,ya)=>{const n=mad(),y=v===iso(n)?n.getHours()+n.getMinutes()/60+ya:-1,R=H[(new Date(v+'T12:00').getDay()+6)%7];return T.filter(t=>R.some(([a,b])=>nh(t)>=a&&nh(t)<=b-fin)&&nh(t)>=y)};
+const alVolver=f=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)f()});
+/* día y hora: la lista solo ofrece las horas de ese día; si la elegida deja de valer, se pide otra */
+const porHorario=(D,S,H,{fin=.5,ya=.5}={})=>{const T=[...S.options].map(o=>o.value);S.required=true;
+const pon=()=>{const v=D.value,L=v?validas(T,v,H,fin,ya):T,a=S.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;S.innerHTML=(L.includes(a)?'':'<option value="">Elige hora</option>')+L.map(t=>`<option>${t}</option>`).join('');S.value=L.includes(a)?a:'';D.setCustomValidity(c?'Ese día está cerrado. Elige otro.':L.length?'':'Para ese día ya no quedan horas. Elige otro.')};
+D.min=iso(ahora);D.addEventListener('change',()=>{pon();if(!D.validity.valid)D.reportValidity()});alVolver(pon);pon();return pon};
+/* sin selector de día: se ofrece el primer día con horas y la etiqueta dice cuál es */
+const proximo=(S,H,E,txt,{fin=.5,ya=.5,pronto}={})=>{const T=[...S.options].map(o=>o.value);const pon=()=>{const a=S.value;for(let i=0;i<8;i++){const d=mad();d.setDate(d.getDate()+i);const L=validas(T,iso(d),H,fin,ya);if(!L.length)continue;const y=!i&&pronto&&estado(H).ab;S.innerHTML=(y?`<option>${pronto}</option>`:'')+L.map(t=>`<option>${t}</option>`).join('');S.value=y&&(a===pronto||!L.includes(a))?pronto:L.includes(a)?a:L[0];S.dataset.dia=i===0?'hoy':i===1?'mañana':'el '+DIAS[d.getDay()];E.textContent=txt(S.dataset.dia);return}};alVolver(pon);pon()};
 const fecha=v=>v?v.split('-').reverse().join('/'):'';
 /* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
@@ -157,7 +169,7 @@ cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.datas
 /* botón que enseña u oculta los alérgenos de una lista */
 const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
 /* carta por pestañas: {sección:[[plato,descripción,precio,alérgenos]]} */
-const carta=(C,aviso)=>{const K=Object.keys(C);let cur=K[0];const dib=()=>{$('tabs').innerHTML=K.map(k=>`<button type="button" role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('');$('dishes').innerHTML=C[cur].map(([n,d,p,a])=>`<article><h3>${esc(n)}</h3><i>${/€/.test(p)?p:p+' €'}</i>${d?`<p>${esc(d)}</p>`:''}<small class="al">${a?`Contiene ${a}`:'Por confirmar'}</small></article>`).join('')};
+const carta=(C,aviso,ini)=>{const K=Object.keys(C);let cur=ini||K[0];const dib=()=>{$('tabs').dataset.cur=cur;$('tabs').innerHTML=K.map(k=>`<button type="button" role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('');$('dishes').innerHTML=C[cur].map(([n,d,p,a])=>`<article><h3>${esc(n)}</h3><i>${/€/.test(p)?p:p+' €'}</i>${d?`<p>${esc(d)}</p>`:''}<small class="al">${a?`Contiene ${a}`:'Por confirmar'}</small></article>`).join('')};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;$('dishes').classList.remove('abierta');dib();$('tabs').querySelector('[aria-selected=true]').focus({preventScroll:true})}};
 $('tabs').onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;cur=K[(K.indexOf(cur)+k+K.length)%K.length];dib();$('tabs').querySelector('[aria-selected=true]').focus()};dib();
 $('alb')&&alerg($('alb'),$('dishes'),aviso||'Alérgenos de ejemplo. Los definitivos los da la cocina.')};
@@ -170,7 +182,7 @@ const L=new Intl.ListFormat('es',{type:'conjunction'});
 const dib=()=>{for(const g in G)$(g).innerHTML=G[g].map(([n,p],i)=>`<button type="button" data-i="${i}" aria-pressed="${g==='ext'?S.ext.has(i):S[g]===i}">${n}${p?` <span>${g==='rel'?'':'+'}${eur(p)}</span>`:''}</button>`).join('')};
 const pide=()=>{const x=[...S.ext].sort().map(i=>G.ext[i][0].toLowerCase()),t=G.pan[S.pan][1]+G.rel[S.rel][1]+[...S.ext].reduce((a,i)=>a+G.ext[i][1],0);$('nom').textContent=`${G.rel[S.rel][0]}${x.length?' con '+L.format(x):''}, en ${['barra','pan integral','pan sin gluten'][S.pan]}`;$('tot').textContent=eur(t)};
 for(const g in G)$(g).onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(g==='ext')S.ext.has(i)?S.ext.delete(i):S.ext.add(i);else S[g]=i;dib();$(g).children[i].focus({preventScroll:true});pide()};dib();pide();
-{let o='<option>Cuanto antes</option>';for(let t=9;t<=22.5;t+=.5)o+=`<option>${hh(t)}</option>`;$('hora').innerHTML=o}
+{let o='';for(let t=9;t<=22.5;t+=.5)o+=`<option>${hh(t)}</option>`;$('hora').innerHTML=o}
 /* portada: el bocadillo se recorre de punta a punta y al final se ve entero */
 {let W=0,V=0,w=0,h=0,top=0;const et=[...document.querySelectorAll('.et')],X=[.33,.56,.79],mv=matchMedia('(max-width:860px)');
 bajada($('inicio'),$('esc'),(p,e)=>{const m=mv.matches,g=m?20:Math.max(60,(W-1240)/2),x0=g*.6+(1-e)*120,x1=W-w-g*.2,t=tr(p,.05,.66),z=su(tr(p,.7,.93)),x=x0+(x1-x0)*t,an=m?-.92:0,cA=Math.cos(an),sA=Math.sin(-an),L=m?Math.min(W*.99/(cA+sA*h/w),V*.73/(sA+cA*h/w)):Math.min(W*.93,1900),f=L/w,s=1+(f-1)*z,r=an*z,cx=x+w/2+(W/2-x-w/2)*z,cy=top+h/2+(V*(m?.6:.56)-top-h/2)*z;/* gira y se aleja alrededor de su centro */
@@ -179,23 +191,31 @@ const a=1-su(tr(p,.7,.78)),b=su(tr(p,.84,.94));$('t0').style.cssText=`opacity:${
 et.forEach((n,i)=>{const px=(x+X[i]*w)/W,o=su(tr(1-Math.abs(px-.5)*2,m?-.1:.05,m?.35:.4))*(1-su(tr(p,.68,.74)));n.style.opacity=o;n.style.visibility=o>.02?'visible':'hidden'})},
 ()=>{const E=$('esc'),B=$('bo');W=E.offsetWidth;V=E.offsetHeight-(parseFloat(getComputedStyle(E).getPropertyValue('--bar'))||0);w=B.offsetWidth;h=B.offsetHeight;top=B.offsetTop},
 ()=>{for(const n of[$('bo'),$('t0'),$('t1'),...et])for(const q of['transform','opacity','visibility'])n.style.removeProperty(q)})}
-const H=[[[8,17]],[[8,17]],[[8,17]],[[8,23]],[[8,24]],[[9,24]],[]];horario(H,$('hours'));
-enviado($('f'),()=>`En la web real, esto abriría WhatsApp con el pedido ya escrito: «${$('nom').textContent}. ${$('hora').value==='Cuanto antes'?'Lo antes posible':'Paso a las '+$('hora').value}, ${$('nombre').value.trim()}». En esta propuesta no se envía nada.`);
+const H=[[[8,17]],[[8,17]],[[8,17]],[[8,23]],[[8,24]],[[9,24]],[]];horario(H,$('hours'));proximo($('hora'),H,$('lh'),d=>`Recojo ${d}, a las`,{fin:.25,ya:.17,pronto:'Cuanto antes'});
+enviado($('f'),()=>`En la web real, esto abriría WhatsApp con el pedido ya escrito: «${$('nom').textContent}. ${$('hora').value==='Cuanto antes'?'Lo antes posible':'Paso '+$('hora').dataset.dia+' a las '+$('hora').value}, ${$('nombre').value.trim()}». En esta propuesta no se envía nada.`);
 }
 </script>
 <script>
 (()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
+/* mientras un panel está abierto, el resto de la página no se puede tocar ni con el teclado */
+window.encierra=(p,o,fuera=[])=>{for(const x of document.body.children)if(x!==p&&!fuera.includes(x)&&!/^(SCRIPT|STYLE)$/.test(x.tagName)&&!x.matches('.sm-panel,.sm-veil,[role=status]'))x.inert=o;
+p.onkeydown=o?e=>{if(e.key!=='Tab')return;const l=[...p.querySelectorAll('a[href],button:not(:disabled),input,select,textarea')].filter(x=>x.offsetParent),a=l[0],z=l[l.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}:null};
 (()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
-const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
+const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.inert=true;
 p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];
 for(const a of links){const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();p.querySelector('.sm-links').appendChild(c)}
-if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
-document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
+if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');Object.assign(c.dataset,cta.dataset);c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
+document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;encierra(p,o);document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
 btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
 
 for(const l of document.querySelectorAll('[data-mas]')){const b=document.createElement('button'),n=+(l.className.match(/corta(\d)/)||[0,99])[1];b.type='button';b.className='vermas';b.textContent=l.dataset.mas;b.onclick=()=>{l.classList.add('abierta');b.hidden=true;l.children[n]&&(l.children[n].querySelector('button')||l.children[n]).focus?.({preventScroll:true})};l.after(b);const v=()=>{b.hidden=l.classList.contains('abierta')||l.children.length<=n};new MutationObserver(v).observe(l,{childList:true});v()}
+</script>
+<script>
+/* Solo en las muestras: los botones de llamar no marcan, lo explican. No va en la web que se entrega. */
+(()=>{const en=document.documentElement.lang==='en',d=document.createElement('div');let t;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));translate:-50% 0;z-index:1100;width:max-content;max-width:min(430px,calc(100vw - 32px));padding:14px 18px;border-radius:8px;background:#161616;color:#fff;font:600 16px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px #0005;opacity:0;visibility:hidden;transition:opacity .2s';document.body.append(d);
+addEventListener('click',e=>{const a=e.target.closest('a[data-tel]');if(!a)return;e.preventDefault();const n=a.dataset.tel.replace(/^\+34/,'').replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/,'$1 $2 $3 $4');d.textContent=en?`On the real site this button calls ${n}. This is only a sample, so it does not call.`:`En la web real, este botón llama al ${n}. Aquí no llama, porque es una muestra.`;d.style.opacity=1;d.style.visibility='visible';clearTimeout(t);t=setTimeout(()=>{d.style.opacity=0;d.style.visibility='hidden'},5000)})})();
 </script>
 </body>
 </html>

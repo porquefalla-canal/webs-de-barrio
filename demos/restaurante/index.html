@@ -11,6 +11,7 @@
 <meta property="og:description" content="Restaurante con carta y reservas. Web de ejemplo hecha por Webarri.">
 <meta property="og:image" content="https://porquefalla-canal.github.io/webs-de-barrio/demos/restaurante/img/og.jpg">
 <meta property="og:url" content="https://porquefalla-canal.github.io/webs-de-barrio/demos/restaurante/">
+<link rel="canonical" href="https://porquefalla-canal.github.io/webs-de-barrio/demos/restaurante/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -142,16 +143,19 @@ footer{background:var(--agua);padding:26px 0;font-size:15px}footer .w{display:fl
 <section class="mesa" id="reservar"><img src="img/terraza.webp" width="1800" height="1350" alt="Terraza de restaurante con mesas preparadas frente al agua" loading="lazy"><div class="w"><form id="f"><h2>Reserva tu mesa</h2><div class="g">
   <div><div class="fila"><label>Personas<select id="pax"></select></label><label>Día<input id="dia" type="date" required></label></div><label>Dónde<select id="zona"><option>Donde haya sitio</option><option>Terraza</option><option>Comedor</option><option>Barra</option></select></label></div>
   <fieldset><legend>Hora. Te decimos cuándo suele haber más sitio.</legend><div class="hs" id="hs"></div></fieldset></div>
-  <div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label><label>Algo que debamos saber<input id="com" placeholder="Trona, alergias, celebración"></label></div>
+  <div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required pattern="[+0-9 .\-]{9,18}" title="Nueve números, o con el prefijo si es de otro país" autocomplete="tel"></label><label>Algo que debamos saber<input id="com" placeholder="Trona, celebración"></label></div>
   <button class="b" type="submit" id="go">Reservar</button><div class="ok" role="status"></div></form></div></section>
-<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table></div><div><h2>Dónde estamos</h2><p class="dir">Carrer del Port, 3<br>46024 València</p><p>Terraza con toldo, comedor accesible y cambiador para bebés.</p><p class="dup" style="margin-top:24px"><a class="b" href="tel:555246810">Llamar al 555 246 810</a></p></div></div></section>
-<div class="fija" data-oc="#f"><a class="b c" href="tel:555246810">Llamar</a><a class="b" href="#reservar">Reservar mesa</a></div>
+<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table></div><div><h2>Dónde estamos</h2><p class="dir">Carrer del Port, 3<br>46024 València</p><p>Terraza con toldo, comedor accesible y cambiador para bebés.</p><p class="dup" style="margin-top:24px"><a class="b" href="#" data-tel="555246810">Llamar al 555 246 810</a></p></div></div></section>
+<div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="555246810">Llamar</a><a class="b" href="#reservar">Reservar mesa</a></div>
 <footer><div class="w"><span>Taberna Marea, cocina marinera</span><span>Web de demostración. Negocio ficticio.</span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-const ahora=new Date(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
+/* hora de Valencia, esté donde esté quien mira la web */
+const mad=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid',hourCycle:'h23'}));
+const FES=['01-01','01-06','03-19','05-01','08-15','10-09','10-12','11-01','12-06','12-08','12-25'];
+const ahora=mad(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
 const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,May=s=>s[0].toUpperCase()+s.slice(1);
 const eur=v=>v.toFixed(2).replace('.',',')+' €',hh=h=>`${Math.floor(h)%24}:${p2(Math.round(h%1*60))}`;
 /* H: 7 días desde lunes; cada día es una lista de tramos [abre,cierra] (cierra puede pasar de 24) */
@@ -164,6 +168,15 @@ const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`)
  else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
 const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
 const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
+/* horas de una lista que valen ese día: dentro de un turno, «fin» horas antes de cerrar y «ya» horas después de ahora */
+const nh=t=>{const[h,m]=t.split(':');return +h+m/60},validas=(T,v,H,fin,ya)=>{const n=mad(),y=v===iso(n)?n.getHours()+n.getMinutes()/60+ya:-1,R=H[(new Date(v+'T12:00').getDay()+6)%7];return T.filter(t=>R.some(([a,b])=>nh(t)>=a&&nh(t)<=b-fin)&&nh(t)>=y)};
+const alVolver=f=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)f()});
+/* día y hora: la lista solo ofrece las horas de ese día; si la elegida deja de valer, se pide otra */
+const porHorario=(D,S,H,{fin=.5,ya=.5}={})=>{const T=[...S.options].map(o=>o.value);S.required=true;
+const pon=()=>{const v=D.value,L=v?validas(T,v,H,fin,ya):T,a=S.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;S.innerHTML=(L.includes(a)?'':'<option value="">Elige hora</option>')+L.map(t=>`<option>${t}</option>`).join('');S.value=L.includes(a)?a:'';D.setCustomValidity(c?'Ese día está cerrado. Elige otro.':L.length?'':'Para ese día ya no quedan horas. Elige otro.')};
+D.min=iso(ahora);D.addEventListener('change',()=>{pon();if(!D.validity.valid)D.reportValidity()});alVolver(pon);pon();return pon};
+/* sin selector de día: se ofrece el primer día con horas y la etiqueta dice cuál es */
+const proximo=(S,H,E,txt,{fin=.5,ya=.5,pronto}={})=>{const T=[...S.options].map(o=>o.value);const pon=()=>{const a=S.value;for(let i=0;i<8;i++){const d=mad();d.setDate(d.getDate()+i);const L=validas(T,iso(d),H,fin,ya);if(!L.length)continue;const y=!i&&pronto&&estado(H).ab;S.innerHTML=(y?`<option>${pronto}</option>`:'')+L.map(t=>`<option>${t}</option>`).join('');S.value=y&&(a===pronto||!L.includes(a))?pronto:L.includes(a)?a:L[0];S.dataset.dia=i===0?'hoy':i===1?'mañana':'el '+DIAS[d.getDay()];E.textContent=txt(S.dataset.dia);return}};alVolver(pon);pon()};
 const fecha=v=>v?v.split('-').reverse().join('/'):'';
 /* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
@@ -221,25 +234,33 @@ $('pax').innerHTML=[...Array(10)].map((_,i)=>`<option${i===1?' selected':''}>${i
 $('ps').innerHTML=[2,3,4,5,6].map(n=>`<a href="#reservar" data-n="${n}" aria-label="Reservar para ${n}">${n}</a>`).join('');$('ps').onclick=e=>{const a=e.target.closest('a');if(a)$('pax').value=a.dataset.n};
 const C=[13,16.5],H=[[],[C],[C],[C,[20,23.5]],[C,[20,24]],[C,[20,24]],[[13,17]]];
 const HS=[["13:00",0],["13:30",2],["14:00",2],["14:30",1],["15:00",0],["20:30",0],["21:00",1],["21:30",2],["22:00",1]],TX=["Hay sitio","Queda poco","Casi lleno"];let hora="13:00";
-const dh=()=>{const v=$('dia').value,T=v&&H[(new Date(v+'T12:00').getDay()+6)%7],va=h=>!T||!T.length||T.some(([a,b])=>+h.split(':')[0]>=a&&+h.split(':')[0]<b),L=HS.filter(x=>va(x[0]));if(!L.some(x=>x[0]===hora))hora=L[0][0];$('hs').innerHTML=L.map(([h,o])=>`<button type="button" aria-pressed="${h===hora}" class="${o===2?'lleno':''}" data-h="${h}">${h}<small>${TX[o]}</small></button>`).join('');$('go').textContent=`Reservar a las ${hora}`};dh();
+const dh=()=>{const v=$('dia').value,T=v&&H[(new Date(v+'T12:00').getDay()+6)%7],ok=T&&T.length?validas(HS.map(x=>x[0]),v,H,1.5,1):null,L=HS.filter(x=>!ok||!ok.length||ok.includes(x[0]));$('dia').setCustomValidity(T&&!T.length?'Ese día está cerrado. Elige otro.':ok&&!ok.length?'Para ese día ya no quedan horas. Elige otro.':'');if(!L.some(x=>x[0]===hora))hora=L[0][0];$('hs').innerHTML=L.map(([h,o])=>`<button type="button" aria-pressed="${h===hora}" class="${o===2?'lleno':''}" data-h="${h}">${h}<small>${TX[o]}</small></button>`).join('');$('go').textContent=`Reservar a las ${hora}`};dh();
 $('hs').onclick=e=>{const b=e.target.closest('button');if(b){hora=b.dataset.h;dh()}};
-$('dia').min=iso(ahora);soloAbierto($('dia'),H);$('dia').addEventListener('change',dh);horario(H,$('hours'));
-enviado($('f'),()=>`Gracias, ${$('nombre').value.trim()}. En la web real, el restaurante recibiría tu mesa para ${$('pax').value} el ${fecha($('dia').value)} a las ${hora} y te confirmaría por WhatsApp. En esta demo no se envía nada.`);
+$('dia').min=iso(ahora);alVolver(dh);$('dia').addEventListener('change',()=>{dh();if(!$('dia').validity.valid)$('dia').reportValidity()});horario(H,$('hours'));
+enviado($('f'),()=>`Gracias, ${$('nombre').value.trim()}. En la web real, el restaurante recibiría tu mesa para ${$('pax').value} el ${fecha($('dia').value)} a las ${hora}${$('zona').selectedIndex?`, en ${$('zona').value.toLowerCase()}`:''}${$('com').value.trim()?` (${$('com').value.trim()})`:''}, y te confirmaría por WhatsApp. En esta demo no se envía nada.`);
 }
 </script>
 <script>
 (()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
+/* mientras un panel está abierto, el resto de la página no se puede tocar ni con el teclado */
+window.encierra=(p,o,fuera=[])=>{for(const x of document.body.children)if(x!==p&&!fuera.includes(x)&&!/^(SCRIPT|STYLE)$/.test(x.tagName)&&!x.matches('.sm-panel,.sm-veil,[role=status]'))x.inert=o;
+p.onkeydown=o?e=>{if(e.key!=='Tab')return;const l=[...p.querySelectorAll('a[href],button:not(:disabled),input,select,textarea')].filter(x=>x.offsetParent),a=l[0],z=l[l.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}:null};
 (()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
-const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
+const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.inert=true;
 p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];
 for(const a of links){const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();p.querySelector('.sm-links').appendChild(c)}
-if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
-document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
+if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');Object.assign(c.dataset,cta.dataset);c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
+document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;encierra(p,o);document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
 btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
 
 for(const l of document.querySelectorAll('[data-mas]')){const b=document.createElement('button'),n=+(l.className.match(/corta(\d)/)||[0,99])[1];b.type='button';b.className='vermas';b.textContent=l.dataset.mas;b.onclick=()=>{l.classList.add('abierta');b.hidden=true;l.children[n]&&(l.children[n].querySelector('button')||l.children[n]).focus?.({preventScroll:true})};l.after(b);const v=()=>{b.hidden=l.classList.contains('abierta')||l.children.length<=n};new MutationObserver(v).observe(l,{childList:true});v()}
+</script>
+<script>
+/* Solo en las muestras: los botones de llamar no marcan, lo explican. No va en la web que se entrega. */
+(()=>{const en=document.documentElement.lang==='en',d=document.createElement('div');let t;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));translate:-50% 0;z-index:1100;width:max-content;max-width:min(430px,calc(100vw - 32px));padding:14px 18px;border-radius:8px;background:#161616;color:#fff;font:600 16px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px #0005;opacity:0;visibility:hidden;transition:opacity .2s';document.body.append(d);
+addEventListener('click',e=>{const a=e.target.closest('a[data-tel]');if(!a)return;e.preventDefault();const n=a.dataset.tel.replace(/^\+34/,'').replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/,'$1 $2 $3 $4');d.textContent=en?`On the real site this button calls ${n}. This is only a sample, so it does not call.`:`En la web real, este botón llama al ${n}. Aquí no llama, porque es una muestra.`;d.style.opacity=1;d.style.visibility='visible';clearTimeout(t);t=setTimeout(()=>{d.style.opacity=0;d.style.visibility='hidden'},5000)})})();
 </script>
 </body>
 </html>

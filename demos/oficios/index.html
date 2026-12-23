@@ -11,6 +11,7 @@
 <meta property="og:description" content="Fontanería y electricidad. Web de ejemplo hecha por Webarri.">
 <meta property="og:image" content="https://porquefalla-canal.github.io/webs-de-barrio/demos/oficios/img/og.jpg">
 <meta property="og:url" content="https://porquefalla-canal.github.io/webs-de-barrio/demos/oficios/">
+<link rel="canonical" href="https://porquefalla-canal.github.io/webs-de-barrio/demos/oficios/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -126,7 +127,7 @@ footer{background:var(--narc);padding:24px 0;font-size:16px}
 </head>
 <body>
 <div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap"><span>Web de ejemplo hecha por Webarri</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">Volver a Webarri</a></div>
-<header><div class="w"><a class="logo" href="#inicio">Llave <b>Fija</b></a><nav aria-label="Principal"><a href="#precios">Precios</a><a href="#zona">Zona</a><a href="#calcular">Calcular</a><a href="#presupuesto">Presupuesto</a><a class="b cta" href="tel:+34600000000" data-t="Llamar al 600 000 000">600 000 000</a></nav></div></header>
+<header><div class="w"><a class="logo" href="#inicio">Llave <b>Fija</b></a><nav aria-label="Principal"><a href="#precios">Precios</a><a href="#zona">Zona</a><a href="#calcular">Calcular</a><a href="#presupuesto">Presupuesto</a><a class="b cta" href="#" data-tel="+34600000000" data-t="Llamar al 600 000 000">600 000 000</a></nav></div></header>
 <section class="hero" id="inicio"><div class="esc" id="esc">
   <div class="luz"></div><div class="haz" id="haz"></div><div class="osc" id="osc"></div><div class="lin" id="lin"></div>
   <img class="tec" id="tec" src="img/tecnico.webp" width="900" height="881" alt="Electricista con casco y guantes trabajando" style="visibility:hidden">
@@ -138,21 +139,24 @@ footer{background:var(--narc);padding:24px 0;font-size:16px}
   <div class="tx mom"><time>10:40</time><h2>Vuelve la luz</h2><p>Y el precio sigue siendo el mismo.</p></div>
   <div class="pre-c" id="pc"><small>Precio cerrado</small><b>85 €</b></div>
 </div></section>
-<section class="cal" id="calcular"><div class="w"><div class="tt"><h2>¿Cuánto me va a costar?</h2><p>Díganos qué ha pasado y le damos una idea ahora mismo.</p><a class="tel" href="tel:+34600000000">600 000 000</a><small id="avail"></small></div>
+<section class="cal" id="calcular"><div class="w"><div class="tt"><h2>¿Cuánto me va a costar?</h2><p>Díganos qué ha pasado y le damos una idea ahora mismo.</p><a class="tel" href="#" data-tel="+34600000000">600 000 000</a><small id="avail"></small></div>
   <div class="calc"><fieldset><legend>Qué ha pasado</legend><div class="op" id="prob"></div></fieldset><fieldset><legend>Para cuándo</legend><div class="op" id="when"></div></fieldset><div class="est" aria-live="polite"><b id="est"></b><span id="estnote"></span></div><a class="b" href="#presupuesto" id="go">Pedir que vengan</a></div></div></section>
 <section class="gar"><div class="w"><ul><li>Instaladores autorizados</li><li>Seguro de responsabilidad civil</li><li>Presupuesto y factura por escrito</li><li>Tarjeta, Bizum o efectivo</li></ul></div></section>
 <section class="pre" id="precios"><div class="w"><h2>Lo que cuesta cada cosa</h2><div class="g" id="svc"></div><p class="nota">Precios desde, con IVA, inventados para esta demo. El precio final se da por escrito antes de empezar.</p></div></section>
 <section class="zona" id="zona"><div class="w"><div><h2>Cuánto tardamos en llegar</h2><p>Salimos desde Monteolivete. Son los tiempos habituales en horario laboral.</p><div class="chk"><input id="zin" placeholder="Su barrio o código postal" aria-label="Su barrio o código postal"><button class="b" id="zbtn" type="button">Mirar</button></div><div id="zres" role="status"></div></div><ul class="min corta4" id="zones" data-mas="Ver todos los barrios"></ul></div></section>
-<section class="ped" id="presupuesto"><div class="w"><div class="t"><h2>Pida presupuesto</h2><p>Respondemos en menos de una hora, en horario laboral. La visita cuesta 35 € y se descuenta si acepta.</p><a class="tel" href="tel:+34600000000" style="font-size:clamp(44px,5vw,72px)">600 000 000</a></div>
-  <form id="f"><div class="fila"><label>Tipo de trabajo<select id="tipo"><option>Fontanería</option><option>Electricidad</option><option>Termo o calentador</option><option>Otro</option></select></label><label>Para cuándo<select id="urg"><option>Esta semana</option><option>Hoy</option><option>Urgente</option></select></label></div><label>Qué ocurre<textarea id="desc" required placeholder="Pierde agua el grifo de la cocina y hay humedad debajo"></textarea></label><label>Foto, si la tiene<input id="foto" type="file" accept="image/*"></label><div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label></div><label>Dirección o barrio<input id="dir" autocomplete="street-address"></label><button class="b" type="submit">Pedir presupuesto</button><div class="ok" role="status"></div></form></div></section>
+<section class="ped" id="presupuesto"><div class="w"><div class="t"><h2>Pida presupuesto</h2><p>Respondemos en menos de una hora, en horario laboral. La visita cuesta 35 € y se descuenta si acepta.</p><a class="tel" href="#" data-tel="+34600000000" style="font-size:clamp(44px,5vw,72px)">600 000 000</a></div>
+  <form id="f"><div class="fila"><label>Tipo de trabajo<select id="tipo"><option>Fontanería</option><option>Electricidad</option><option>Termo o calentador</option><option>Otro</option></select></label><label>Para cuándo<select id="urg"><option>Esta semana</option><option>Hoy</option><option>Urgente</option></select></label></div><label>Qué ocurre<textarea id="desc" required placeholder="Pierde agua el grifo de la cocina y hay humedad debajo"></textarea></label><label>Foto, si la tiene<input id="foto" type="file" accept="image/*"></label><div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required pattern="[+0-9 .\-]{9,18}" title="Nueve números, o con el prefijo si es de otro país" autocomplete="tel"></label></div><label>Dirección o barrio<input id="dir" autocomplete="street-address"></label><button class="b" type="submit">Pedir presupuesto</button><div class="ok" role="status"></div></form></div></section>
 <section class="fin"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota">Urgencias a cualquier hora, con recargo de noche y en festivo.</p></div><div><h2>Antes de llamar</h2><details open><summary>¿Cobran por venir a verlo?</summary><p>La visita cuesta 35 €. Si acepta el presupuesto, se los descontamos.</p></details><details><summary>¿Hacen boletines eléctricos?</summary><p>Sí. Emitimos el certificado para dar de alta la luz o subir la potencia.</p></details><details><summary>¿Qué garantía dan?</summary><p>Doce meses en mano de obra, más la del fabricante en las piezas. Va por escrito en la factura.</p></details><details><summary>¿Trabajan con el seguro del hogar?</summary><p>Le preparamos el informe y las fotos para que reclame a su aseguradora.</p></details></div></div></section>
 <footer><div class="w">Llave Fija es una empresa ficticia. Datos, precios y teléfono inventados para la demo.</div></footer>
-<div class="fija" data-oc="#f"><a class="b c" href="tel:+34600000000">Llamar</a><a class="b" href="#presupuesto">Pedir precio</a></div>
+<div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="+34600000000">Llamar</a><a class="b" href="#presupuesto">Pedir precio</a></div>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-const ahora=new Date(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
+/* hora de Valencia, esté donde esté quien mira la web */
+const mad=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid',hourCycle:'h23'}));
+const FES=['01-01','01-06','03-19','05-01','08-15','10-09','10-12','11-01','12-06','12-08','12-25'];
+const ahora=mad(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
 const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,May=s=>s[0].toUpperCase()+s.slice(1);
 const eur=v=>v.toFixed(2).replace('.',',')+' €',hh=h=>`${Math.floor(h)%24}:${p2(Math.round(h%1*60))}`;
 /* H: 7 días desde lunes; cada día es una lista de tramos [abre,cierra] (cierra puede pasar de 24) */
@@ -165,6 +169,15 @@ const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`)
  else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
 const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
 const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
+/* horas de una lista que valen ese día: dentro de un turno, «fin» horas antes de cerrar y «ya» horas después de ahora */
+const nh=t=>{const[h,m]=t.split(':');return +h+m/60},validas=(T,v,H,fin,ya)=>{const n=mad(),y=v===iso(n)?n.getHours()+n.getMinutes()/60+ya:-1,R=H[(new Date(v+'T12:00').getDay()+6)%7];return T.filter(t=>R.some(([a,b])=>nh(t)>=a&&nh(t)<=b-fin)&&nh(t)>=y)};
+const alVolver=f=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)f()});
+/* día y hora: la lista solo ofrece las horas de ese día; si la elegida deja de valer, se pide otra */
+const porHorario=(D,S,H,{fin=.5,ya=.5}={})=>{const T=[...S.options].map(o=>o.value);S.required=true;
+const pon=()=>{const v=D.value,L=v?validas(T,v,H,fin,ya):T,a=S.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;S.innerHTML=(L.includes(a)?'':'<option value="">Elige hora</option>')+L.map(t=>`<option>${t}</option>`).join('');S.value=L.includes(a)?a:'';D.setCustomValidity(c?'Ese día está cerrado. Elige otro.':L.length?'':'Para ese día ya no quedan horas. Elige otro.')};
+D.min=iso(ahora);D.addEventListener('change',()=>{pon();if(!D.validity.valid)D.reportValidity()});alVolver(pon);pon();return pon};
+/* sin selector de día: se ofrece el primer día con horas y la etiqueta dice cuál es */
+const proximo=(S,H,E,txt,{fin=.5,ya=.5,pronto}={})=>{const T=[...S.options].map(o=>o.value);const pon=()=>{const a=S.value;for(let i=0;i<8;i++){const d=mad();d.setDate(d.getDate()+i);const L=validas(T,iso(d),H,fin,ya);if(!L.length)continue;const y=!i&&pronto&&estado(H).ab;S.innerHTML=(y?`<option>${pronto}</option>`:'')+L.map(t=>`<option>${t}</option>`).join('');S.value=y&&(a===pronto||!L.includes(a))?pronto:L.includes(a)?a:L[0];S.dataset.dia=i===0?'hoy':i===1?'mañana':'el '+DIAS[d.getDay()];E.textContent=txt(S.dataset.dia);return}};alVolver(pon);pon()};
 const fecha=v=>v?v.split('-').reverse().join('/'):'';
 /* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
@@ -200,22 +213,30 @@ const dz=()=>$('zones').innerHTML=Z.map((z,i)=>`<li class="${i===zi?'on':''}"><s
 const nm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace('ruzafa','russafa').replace('ensanche',"l'eixample").replace('montolivet','monteolivete').replace(/penya roja|penarroja|pena roja/,'penya-roja'),mir=()=>{const v=nm($('zin').value);if(!v)return;zi=Z.findIndex(z=>nm(z[0]).includes(v)||v.includes(nm(z[0])));$('zres').textContent=zi>=0?`Llegamos a ${Z[zi][0]} en unos ${Z[zi][1]} minutos.`:CP.includes(v)?'Ese código postal está en nuestra zona habitual.':'Queda fuera de la zona habitual. Llámenos: vamos a toda València con un pequeño suplemento.';dz()};
 $('zbtn').onclick=mir;$('zin').onkeydown=e=>{if(e.key==='Enter')mir()};
 const L=[8,19],H=[[L],[L],[L],[L],[L],[[9,14]],[]];horario(H,$('hours'));$('avail').textContent=estado(H).ab?'Hay técnicos disponibles ahora':'Ahora atendemos urgencias, a cualquier hora';
-enviado($('f'),()=>`Gracias, ${$('nombre').value.trim()}. En la web real, la empresa recibiría su solicitud de ${$('tipo').value.toLowerCase()} por WhatsApp, con la foto. En esta demo no se envía nada.`);
+enviado($('f'),()=>`Gracias, ${$('nombre').value.trim()}. En la web real, la empresa recibiría esta solicitud por correo${$('foto').files.length?', con la foto':''}: ${$('tipo').value.toLowerCase()}, ${$('urg').value.toLowerCase()}. ${$('desc').value.trim().replace(/[.\s]*$/,'.')} Le llamaría al ${$('tel').value.trim()}${$('dir').value.trim()?` y sabría dónde es: ${$('dir').value.trim()}`:''}. En esta demo no se envía nada.`);
 }
 </script>
 <script>
 (()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
+/* mientras un panel está abierto, el resto de la página no se puede tocar ni con el teclado */
+window.encierra=(p,o,fuera=[])=>{for(const x of document.body.children)if(x!==p&&!fuera.includes(x)&&!/^(SCRIPT|STYLE)$/.test(x.tagName)&&!x.matches('.sm-panel,.sm-veil,[role=status]'))x.inert=o;
+p.onkeydown=o?e=>{if(e.key!=='Tab')return;const l=[...p.querySelectorAll('a[href],button:not(:disabled),input,select,textarea')].filter(x=>x.offsetParent),a=l[0],z=l[l.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}:null};
 (()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
-const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
+const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.inert=true;
 p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];
 for(const a of links){const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();p.querySelector('.sm-links').appendChild(c)}
-if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
-document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
+if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');Object.assign(c.dataset,cta.dataset);c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
+document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;encierra(p,o);document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
 btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
 
 for(const l of document.querySelectorAll('[data-mas]')){const b=document.createElement('button'),n=+(l.className.match(/corta(\d)/)||[0,99])[1];b.type='button';b.className='vermas';b.textContent=l.dataset.mas;b.onclick=()=>{l.classList.add('abierta');b.hidden=true;l.children[n]&&(l.children[n].querySelector('button')||l.children[n]).focus?.({preventScroll:true})};l.after(b);const v=()=>{b.hidden=l.classList.contains('abierta')||l.children.length<=n};new MutationObserver(v).observe(l,{childList:true});v()}
+</script>
+<script>
+/* Solo en las muestras: los botones de llamar no marcan, lo explican. No va en la web que se entrega. */
+(()=>{const en=document.documentElement.lang==='en',d=document.createElement('div');let t;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));translate:-50% 0;z-index:1100;width:max-content;max-width:min(430px,calc(100vw - 32px));padding:14px 18px;border-radius:8px;background:#161616;color:#fff;font:600 16px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px #0005;opacity:0;visibility:hidden;transition:opacity .2s';document.body.append(d);
+addEventListener('click',e=>{const a=e.target.closest('a[data-tel]');if(!a)return;e.preventDefault();const n=a.dataset.tel.replace(/^\+34/,'').replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/,'$1 $2 $3 $4');d.textContent=en?`On the real site this button calls ${n}. This is only a sample, so it does not call.`:`En la web real, este botón llama al ${n}. Aquí no llama, porque es una muestra.`;d.style.opacity=1;d.style.visibility='visible';clearTimeout(t);t=setTimeout(()=>{d.style.opacity=0;d.style.visibility='hidden'},5000)})})();
 </script>
 </body>
 </html>
