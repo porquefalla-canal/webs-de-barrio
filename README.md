@@ -1,8 +1,8 @@
-# Webs de Barrio
+# Webarri
 
-Web de Webs de Barrio: diseño de páginas web para negocios locales en Valencia (Monteolivete).
+Diseño de páginas web para negocios locales en València (Monteolivete).
 
 - `index.html`: la web principal.
-- `demos/`: tres webs de ejemplo para negocios ficticios (panadería, peluquería y restaurante).
+- `demos/`: webs de ejemplo para negocios ficticios.
 
-Para cambiar los datos de contacto, edita `CONTACTO` al final de `index.html`.
+Los datos de contacto están en `CONTACTO`, al final de `index.html`.
