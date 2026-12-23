@@ -242,7 +242,7 @@ const pinta=(p,e)=>{
  TE.style.transform=movil?`translate3d(0,${d0*(1-su(tr(p,.04,.2)))}px,0)`:'';BA.style.opacity=p>.03?0:1};
 const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
 const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
-const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;R.classList.toggle('viva',q);if(!q)for(const n of[T,P,TO,TE,CA,HI,BA,...pl]){n.style.transform=n.style.opacity=n.style.visibility=''}}
+const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;R.classList.toggle('viva',q);if(!q){cancelAnimationFrame(raf);raf=0;for(const n of[T,P,TO,TE,CA,HI,BA,...pl]){n.style.transform=n.style.opacity=n.style.visibility=''}}}
  movil=mv.matches;if(on&&movil){TE.style.setProperty('--pt',P.offsetHeight+'px');d0=Math.max(0,T.offsetHeight-P.offsetHeight)}lee()};
 addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()}
 enviado($('f'),()=>`En la web real, este botón abriría WhatsApp con el mensaje ya escrito: «Reserva para ${$('pax').value} personas, ${$('tipo').value.toLowerCase()} el ${fecha($('dia').value)}, a nombre de ${$('nombre').value.trim()}». En esta propuesta no se envía nada.`);
