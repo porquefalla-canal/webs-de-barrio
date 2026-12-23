@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Restaurante JM</title>
 <meta name="description" content="Set lunch, almuerzos and table bookings in Monteolivete, València.">
-<meta name="claude:search" content="Propuesta de web para Restaurante JM, restaurante tradicional de Monteolivete en Valencia. En la portada, al bajar, la mesa se va sirviendo sobre un mantel verde: ensalada, primero, segundo, postre y café, hasta llegar al precio del menú. Después, el menú del día impreso como una carta de papel, marisco, almuerzos, reserva de mesa, horario y dirección. Botones de llamar y reservar siempre a mano en el móvil.">
+<meta name="claude:search" content="Propuesta de web para Restaurante JM, restaurante tradicional de Monteolivete en Valencia. Portada de una pantalla con la mesa servida sobre un mantel verde. Al bajar, el plato del centro sale de la mesa y acompaña hasta el menú del día; después, otros platos ruedan hasta su hueco junto al marisco, los almuerzos, la reserva y la dirección, sin tapar el texto. Botones de menú y reserva siempre a mano en el móvil.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Website proposal for Restaurante JM">
 <meta property="og:description" content="Prepared by Webarri, with sample data.">
@@ -85,40 +85,32 @@ header .w{display:flex;justify-content:space-between;align-items:center;gap:14px
 .logo .sc{font-size:36px;color:var(--ver)}
 nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{color:var(--ver);text-decoration:underline;text-underline-offset:7px}nav .cta{min-height:48px;padding:0 22px}@media(max-width:1000px){nav{gap:17px}nav .cta{padding:0 18px}}
 html{scroll-padding-top:calc(var(--hh) - 1px)}
-.hero{--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2));--bar:0px;background:var(--verc);position:relative}
-.esc{display:grid;grid-template-columns:46% 1fr;position:relative;overflow:clip}
-.txt{padding:clamp(28px,4vw,56px) clamp(18px,2.4vw,36px) clamp(28px,4vw,56px) var(--g)}
+.hero{--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2));background:var(--verc);position:relative}
+.esc{display:grid;grid-template-columns:46% 1fr;position:relative;overflow:clip;min-height:clamp(480px,calc(100svh - var(--hh) - 86px),900px)}
+.txt{padding:clamp(28px,4vw,56px) clamp(18px,2.4vw,36px) clamp(28px,4vw,56px) var(--g);align-self:center}
 .hero h1{font-size:clamp(45px,min(6.5vw,12.4svh),98px);line-height:.98;color:var(--vero);max-width:9.5ch}
 .hero .t p{font-size:clamp(18.5px,1.6vw,22px);line-height:1.45;margin:18px 0 24px;max-width:34ch}
 .bs{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
 .hero .bs .sol{flex:1 0 auto;max-width:max-content;display:grid;align-content:center;background:#f6dc97;color:#3d2b02;font-weight:700;font-size:17px;line-height:1.2;margin:0;padding:9px 16px;border-left:5px solid var(--oro);min-height:56px}
-.pas{margin-top:34px;color:var(--vero)}
-.pas li{font:600 clamp(37px,min(5.4vw,10.6svh),73px)/1.1 "Playfair Display",serif;letter-spacing:-.015em}
-.tot{display:flex;flex-wrap:wrap;gap:4px clamp(20px,2.6vw,38px);margin-top:clamp(12px,2.6svh,26px);padding-top:clamp(10px,2.2svh,20px);border-top:2px solid var(--oro);max-width:460px}
-.tot p{font-size:17px;line-height:1.3}.tot b{display:block;font:700 clamp(34px,min(4vw,7.4svh),56px)/1.1 "Playfair Display",serif;color:var(--ver)}
-.tot .beb{flex-basis:100%;color:var(--mut);font-size:16px}
-.tela{position:relative;min-height:640px}
+.tela{position:relative;min-height:420px}
 .pano{position:absolute;inset:0;overflow:hidden;background:var(--ver)}
-.area{position:absolute;inset:0 0 var(--bar) 0;container-type:size}
+.area{position:absolute;inset:0;container-type:size}
 .caja{--l:min(50vw,80vh);--l:min(95cqw,95cqh);--a:1;position:absolute;left:50%;top:50%;width:var(--l);height:calc(var(--l)*var(--a));translate:-50% -50%}
-.cam{position:absolute;inset:0;transform-origin:0 0}
-.hilo{position:absolute;inset:-150%;transform-origin:37.5% 37.5%;background:linear-gradient(90deg,#ffffff14 50%,#0000 0),linear-gradient(#ffffff14 50%,#0000 0);background-size:calc(var(--l)/6) calc(var(--l)/6)}
+.hilo{position:absolute;inset:-150%;background:linear-gradient(90deg,#ffffff14 50%,#0000 0),linear-gradient(#ffffff14 50%,#0000 0);background-size:calc(var(--l)/6) calc(var(--l)/6)}
 .pl{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);--d:var(--dd);width:calc(var(--d)*1%);aspect-ratio:1;translate:-50% -50%;will-change:transform}
 .pl::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,#03170d 74%,#03170d00);opacity:.5;transform:translate(3.5%,6%)}
 .pl img{position:relative;width:100%;height:100%;object-fit:contain}
 .tela .fej{right:12px;top:12px;bottom:auto;z-index:2}
-.baja{display:none}
-.viva .hero{height:calc((100svh - var(--hh))*3.7)}
-.viva .esc{position:sticky;top:var(--hh);height:calc(100svh - var(--hh))}
-.viva .txt{position:relative;padding-block:0;z-index:3}
-.viva .hero .t,.viva .pas{position:absolute;inset:0 clamp(18px,2.4vw,36px) 0 var(--g);margin:0;display:flex;flex-direction:column;justify-content:center}
-.viva .pas{opacity:0;visibility:hidden}
-.viva .pas li{opacity:.24;transition:opacity .35s}.viva .pas li.on{opacity:1}
-.viva .tela{min-height:0}
-.viva .baja{display:block;position:absolute;left:50%;bottom:56px;translate:-50% 0;z-index:2;color:#fff;font-weight:600;font-size:16px;white-space:nowrap;background:var(--vero);padding:7px 14px;border-radius:3px;transition:opacity .3s}
-.carta{padding-bottom:clamp(20px,3vw,40px)}
+/* platos que ruedan hasta su hueco al bajar. Sin movimiento, están ya en su sitio */
+.rd{position:absolute;width:var(--d);aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:3;will-change:transform}
+.rd::before{content:"";position:absolute;inset:-7%;border-radius:50%;background:radial-gradient(closest-side,#03170d 76%,#03170d00);opacity:.34;transform:translate(2.5%,5%)}
+.rd img{position:relative;width:100%;height:100%;object-fit:contain;will-change:transform}
+.via{left:0;top:0;display:none}.viva .via{display:block}.viva .pl.va{visibility:hidden}
+.solo-m{display:none}
+.carta,.mar,.alm,.res,.vis{overflow-x:clip}
+.carta{position:relative;padding-bottom:clamp(20px,3vw,40px)}
 .carta .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:clamp(24px,4vw,60px)}
-.sala{position:relative;margin-left:calc(-1*max(clamp(18px,4.5vw,60px),(100vw - 1240px)/2));min-height:100%}
+.sala{position:relative;overflow:clip;margin-left:calc(-1*max(clamp(18px,4.5vw,60px),(100vw - 1240px)/2));min-height:100%}
 .sala img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
 .sala .fej{right:auto;left:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2))}
 .hoja{background:#fff;padding:12px;margin:clamp(36px,5vw,72px) 0;position:relative;z-index:2;box-shadow:0 24px 50px -22px #124a3066}
@@ -133,7 +125,12 @@ html{scroll-padding-top:calc(var(--hh) - 1px)}
 .nota{color:var(--mut);font-size:15.5px}
 .alm{padding-bottom:clamp(60px,8vw,120px)}
 .alm .w{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(28px,5vw,80px);align-items:start}
-.alm figure{position:relative}.alm figure img{width:100%;aspect-ratio:4/4.3;object-fit:cover}
+.lis{position:relative}.lis .rd{--f:clamp(32px,4vw,56px);--d:clamp(180px,26vw,340px);left:calc(var(--hu,5.6)*var(--f) + var(--d)/2);top:50%}
+.combo .rd{--d:clamp(104px,13vw,168px);left:calc(var(--d)*.32);top:calc(var(--d)*-.5 + 2px)}
+.res{position:relative}.res>.rd{--d:clamp(170px,19vw,250px);left:34%;top:0}
+.vis .bs{position:relative}.vis .rd{--d:200px;left:calc(100% - 10px);top:40%}@media(min-width:861px) and (max-width:1120px){.vis .rd{display:none}}
+.pr{position:relative}
+.alm figure{position:relative;overflow:clip}.alm figure img{width:100%;aspect-ratio:4/4.3;object-fit:cover}
 .combo{background:var(--ver);color:#fff;padding:24px 28px;margin:-90px 0 0 clamp(20px,5vw,70px);position:relative}.combo b{font:600 26px "Playfair Display",serif}.combo i{float:right;font:700 40px/1 "Playfair Display",serif;color:#f6dc97}.combo p{margin-top:6px}
 .alm h2+p{font-size:20px;margin:14px 0 26px}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--ver)}.tabs button{flex:none;border:0;background:none;min-height:50px;padding:0 18px;font-weight:700}.tabs [aria-selected=true]{background:var(--ver);color:#fff}
@@ -141,14 +138,12 @@ html{scroll-padding-top:calc(var(--hh) - 1px)}
 .res{background:var(--verc);padding-block:clamp(56px,8vw,110px)}.res .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,90px);align-items:center}.res .t p{font-size:20px;margin-top:16px;max-width:36ch}.res form{background:#fff;padding:clamp(20px,3vw,38px)}
 .vis{padding-block:clamp(56px,8vw,110px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:20px}.dir{font:600 clamp(25px,2.7vw,36px)/1.25 "Playfair Display",serif;margin-bottom:14px}.hoy td{font-weight:700;color:var(--ver)}
 footer{background:var(--verc);padding:26px 0;font-size:15.5px}footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:900px){.carta .w,.alm .w,.res .w,.vis .w,.mar .w{grid-template-columns:minmax(0,1fr)}.sala{margin-inline:calc(-1*clamp(18px,4.5vw,60px));min-height:0}.sala img{position:static;height:clamp(260px,46vw,400px);object-position:50% 62%}.sala .fej{bottom:auto;top:10px}.hoja{margin:-90px 0 0}}
-@media(max-width:860px){:root{--hh:68px}.viva .hero{height:calc((100svh - var(--hh))*2.5)}
-.hero{--bar:calc(74px + env(safe-area-inset-bottom))}.esc{grid-template-columns:minmax(0,1fr)}.txt{padding:22px var(--g) 26px}.tela{min-height:min(100vw,620px)}.tela .area{bottom:0}.caja{--a:.8;--l:min(90vw,60vh);--l:min(95cqw,120cqh)}.pl{--d:var(--dm)}.tela .fej{font-size:11.5px;padding:4px 8px;right:8px;top:8px}.fej .lg,.viva .baja{display:none}
+@media(max-width:900px){.lis .rd{--d:clamp(150px,51vw,300px)}.res>.rd{--d:clamp(96px,34vw,200px);left:calc(100% - 52px)}.carta .w,.alm .w,.res .w,.vis .w,.mar .w{grid-template-columns:minmax(0,1fr)}.sala{margin-inline:calc(-1*clamp(18px,4.5vw,60px));min-height:0}.sala img{position:static;height:clamp(270px,46vw,400px);object-position:50% 62%}.sala .fej{bottom:auto;top:10px}.hoja{margin:-90px 0 0}}
+@media(max-width:860px){:root{--hh:68px}
+.esc{display:flex;flex-direction:column;min-height:calc(100svh - var(--hh) - 130px - env(safe-area-inset-bottom))}.txt{padding:22px var(--g) 20px;align-self:stretch}.tela{flex:1;min-height:min(74vw,400px,max(80svh,240px))}.caja{--a:.8;--l:min(90vw,60vh);--l:min(95cqw,120cqh)}.pl{--d:var(--dm)}.tela .fej{font-size:11.5px;padding:4px 8px;right:8px;top:8px}.fej .lg{display:none}
 .hero h1{font-size:clamp(36px,min(11.8vw,7.2svh),66px)}.hero .t p{margin:12px 0 18px}.bs .res-b{display:none}.bs{gap:10px}.bs .b{padding:0 14px}.hero .bs .sol{flex:1 1 130px;max-width:240px;font-size:16px;line-height:1.2;margin:0;padding:6px 12px}
-.pas{margin-top:26px}.tot{margin-top:8px;padding-top:8px;max-width:none}.tot p{font-size:15.5px}.tot b{display:inline;font-size:30px;margin-right:4px}.tot .beb{display:none}
-.viva .txt{position:absolute;inset:0 0 auto}.viva .hero .t,.viva .pas{inset:0 0 auto;padding:20px var(--g) 22px}
-.viva .pas{padding-block:14px 16px}.viva .pas li{font-size:clamp(28px,min(9.4vw,5.6svh),54px)}
-.viva .tela{position:absolute;inset:var(--pt,240px) 0 0}.viva .tela .area{inset:14px 0 var(--bar)}}
+.solo-m{display:block}.pr .rd{--d:128px;left:calc(100% - 44px);top:52%}.pr .nota{max-width:calc(100% - 126px)}
+.vis .rd{--d:136px;left:calc(100% - 58px)}}
 @media(max-width:480px){.logo{gap:7px}.logo .sc{font-size:25px}.oval{width:58px;height:40px;font-size:20px}nav{gap:8px}nav .cta{padding:0 14px}}
 @media(max-width:350px){.logo .sc{font-size:20px}.oval{width:48px;height:36px;font-size:17px}header .w{gap:6px}nav{gap:6px}}
 </style>
@@ -160,30 +155,29 @@ footer{background:var(--verc);padding:26px 0;font-size:15.5px}footer .w{display:
 <section class="hero" id="inicio"><div class="esc" id="esc">
   <div class="txt">
     <div class="t" id="tit"><h1>Home cooking, different every day</h1><p>Set lunch, big sandwiches and seafood at Monteolivete’s long-standing local.</p><div class="bs"><a class="b dup" href="#menu">See today’s menu</a><a class="b c res-b" href="#grupos">Book a table</a><p class="sol">“Solete” award, Repsol Guide</p></div></div>
-    <div class="pas" id="pas"><ul id="pasos" aria-label="What the set lunch includes"><li>Salad,</li><li>starter,</li><li>main course</li><li>and dessert or coffee</li></ul><div class="tot" id="tot"><p><b data-pr="sala">14 €</b> at the restaurant</p><p><b data-pr="llevar">13 €</b> to take away</p><p class="beb">Drinks are extra.</p></div></div>
   </div>
   <div class="tela" id="tela"><div class="pano"><div class="area"><div class="caja"><div class="hilo" id="hilo"></div></div></div></div>
-    <div class="area"><div class="caja"><div class="cam" id="cam">
+    <div class="area"><div class="caja" id="caja">
       <div class="pl" style="--x:19;--y:25;--dd:40;--dm:36"><img src="../img/ensalada.webp" width="900" height="900" alt="Salad with tomato and lettuce, seen from above" fetchpriority="high"></div>
       <div class="pl" style="--x:80;--y:19;--dd:36;--dm:32"><img src="../img/crema.webp" width="640" height="640" alt="Bowl of creamy soup with seeds"></div>
-      <div class="pl" style="--x:54;--y:54;--dd:46;--dm:41"><img src="../img/pescado.webp" width="760" height="755" alt="Grilled fish with vegetables"></div>
+      <div class="pl va" style="--x:54;--y:54;--dd:46;--dm:41"><img src="../img/pescado.webp" width="760" height="755" alt="Grilled fish with vegetables"></div>
       <div class="pl" style="--x:17;--y:80;--dd:36;--dm:33"><img src="../img/postre.webp" width="620" height="595" alt="Crêpes with cream and strawberries"></div>
       <div class="pl" style="--x:87;--y:84;--dd:28;--dm:26"><img src="../img/cafe.webp" width="460" height="465" alt="Cup of coffee on its saucer"></div>
-    </div></div></div>
-    <span class="fej">Sample photos</span><span class="baja" id="baja" aria-hidden="true">Scroll and we’ll set the table</span></div>
+    </div></div>
+    <span class="fej">Sample photos</span></div>
 </div></section>
-<section class="carta" id="menu"><div class="w">
+<section class="carta" id="menu"><div class="rd via" id="via" aria-hidden="true"><img src="../img/pescado.webp" width="760" height="755" alt=""></div><div class="w">
   <figure class="sala"><img src="../img/sala.webp" width="1700" height="1135" alt="Dining room with set tables next to a large window" loading="lazy"><figcaption class="fej">Sample photo</figcaption></figure>
-  <article class="hoja"><div><p class="sc">Restaurante JM</p><h2>Set lunch</h2><p class="f" id="fmenu">Friday 16 October, as an example</p><div id="courses"></div><div class="pr2"><div><b data-pr="sala">14 €</b><span>at the restaurant</span></div><div><b data-pr="llevar">13 €</b><span>to take away</span></div></div><p class="f" style="margin:16px 0 0">If you have any allergies, tell us when you order.</p></div></article>
-</div><div class="w" style="display:block"><p class="nota" id="pru">The restaurant updates this menu from a phone. <a href="../panel/">Try it</a> (in Spanish)</p></div></section>
-<section class="mar" id="mar"><div class="w"><div><h2>From the sea, whatever came in today</h2><p>Ask at the bar what arrived today, or book and we’ll keep it for you.</p><a class="b c dup" href="#grupos">Book a table</a></div><ul><li>Seafood stew</li><li>Tellina clams</li><li>Small scallops</li><li>Octopus</li></ul><p class="nm dup">Dishes customers mention in their reviews.</p></div></section>
+  <article class="hoja" id="hoja"><div><p class="sc">Restaurante JM</p><h2>Set lunch</h2><p class="f" id="fmenu">Friday 16 October, as an example</p><div id="courses"></div><div class="pr2"><div><b data-pr="sala">14 €</b><span>at the restaurant</span></div><div><b data-pr="llevar">13 €</b><span>to take away</span></div></div><p class="f" style="margin:16px 0 0">Includes salad, and dessert or coffee. Drinks are extra.</p><p class="f" style="margin:6px 0 0">If you have any allergies, tell us when you order.</p></div></article>
+</div><div class="w pr" style="display:block"><div class="rd solo-m" aria-hidden="true"><img src="../img/crema.webp" width="640" height="640" alt=""></div><p class="nota" id="pru">The restaurant updates this menu from a phone. <a href="../panel/">Try it</a> (in Spanish)</p></div></section>
+<section class="mar" id="mar"><div class="w"><div><h2>From the sea, whatever came in today</h2><p>Ask at the bar what arrived today, or book and we’ll keep it for you.</p><a class="b c dup" href="#grupos">Book a table</a></div><div class="lis" style="--hu:6.6"><ul><li>Seafood stew</li><li>Tellina clams</li><li>Small scallops</li><li>Octopus</li></ul><div class="rd" data-l="1" aria-hidden="true"><img src="../img/almejas.webp" width="760" height="758" alt=""></div></div><p class="nm dup">Dishes customers mention in their reviews.</p></div></section>
 <section class="alm" id="almuerzo"><div class="w">
-  <div><figure><img src="../img/bocadillo.webp" width="1100" height="733" alt="Baguette sandwich with lettuce and tomato on a wooden board" loading="lazy"><span class="fej" style="top:10px;bottom:auto">Sample photo</span></figure><div class="combo"><i>6,50 €</i><b>The full almuerzo</b><p>Any sandwich, peanuts and olives, a drink, and a cremaet or coffee.</p></div></div>
+  <div><figure><img src="../img/bocadillo.webp" width="1100" height="733" alt="Baguette sandwich with lettuce and tomato on a wooden board" loading="lazy"><span class="fej" style="top:10px;bottom:auto">Sample photo</span></figure><div class="combo"><div class="rd" aria-hidden="true"><img src="../img/cafe.webp" width="460" height="465" alt=""></div><i>6,50 €</i><b>The full almuerzo</b><p>Any sandwich, peanuts and olives, a drink, and a cremaet or coffee.</p></div></div>
   <div><h2>Almuerzo, the Valencian way</h2><p>The mid-morning meal Valencians never skip: a hot sandwich, peanuts, olives and a coffee with rum.</p><div class="tabs" id="tabs" role="tablist" aria-label="Almuerzo menu"></div><div id="items" role="tabpanel"></div><button type="button" class="alb" id="alb" aria-expanded="false">Show allergens</button><p class="aln" hidden></p><p class="nota dup" style="margin-top:18px">Sample sandwiches and prices.</p></div>
 </div></section>
-<section class="res" id="grupos"><div class="w"><div class="t"><h2>Book your table</h2><p>Weekday lunches, family celebrations or a seafood stew for two.</p><p>We’ll confirm your table on WhatsApp.</p></div>
+<section class="res" id="grupos"><div class="rd" aria-hidden="true"><img src="../img/postre.webp" width="620" height="595" alt=""></div><div class="w"><div class="t"><h2>Book your table</h2><p>Weekday lunches, family celebrations or a seafood stew for two.</p><p>We’ll confirm your table on WhatsApp.</p></div>
   <form id="f"><div class="fila" style="grid-template-columns:1fr 1fr"><label>People<input id="pax" type="number" min="1" max="20" value="4"></label><label>Date<input id="dia" type="date" required></label><label>For<select id="tipo"><option value="Comida">Lunch</option><option value="Almuerzo">Almuerzo</option></select></label><label>Time<select id="hora" required></select></label></div><div class="fila"><label>Name<input id="nombre" required autocomplete="name"></label><label>Phone<input id="tel" type="tel" required pattern="[+0-9 .\-]{9,18}" title="Nine digits, or include your country code" autocomplete="tel"></label></div><details class="mc"><summary>Add a comment</summary><label><span class="vh">Comments</span><textarea id="com" placeholder="Celebration, high chair, quiet table"></textarea></label></details><label class="tr" aria-hidden="true">Web<input id="trampa" tabindex="-1" autocomplete="off"></label><button class="b" type="submit" id="env">Request booking</button><div class="ok" role="status"></div><p class="pv" id="pv">We only use your name and phone number for this booking, and delete them after 30 days.</p></form></div></section>
-<section class="vis" id="visitanos"><div class="w"><div><h2>Opening hours</h2><table id="hours" class="junto"></table><p class="nota dup" style="margin-top:14px">Sample hours.</p></div><div><h2>Where we are</h2><p class="dir">Calle Pedro Aleixandre, 38<br>Monteolivete, València</p><p>Phone: <a href="#" data-tel="+34963739532" style="font-weight:700">963 73 95 32</a></p><p class="bs" style="margin-top:22px;padding:0"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurante%20JM%2C%20Calle%20Pedro%20Aleixandre%2038%2C%20Val%C3%A8ncia" target="_blank" rel="noopener">Get directions</a><a class="b c dup" href="#grupos">Book a table</a></p></div></div></section>
+<section class="vis" id="visitanos"><div class="w"><div><h2>Opening hours</h2><table id="hours" class="junto"></table><p class="nota dup" style="margin-top:14px">Sample hours.</p></div><div><h2>Where we are</h2><p class="dir">Calle Pedro Aleixandre, 38<br>Monteolivete, València</p><p>Phone: <a href="#" data-tel="+34963739532" style="font-weight:700">963 73 95 32</a></p><p class="bs" style="margin-top:22px;padding:0"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurante%20JM%2C%20Calle%20Pedro%20Aleixandre%2038%2C%20Val%C3%A8ncia" target="_blank" rel="noopener">Get directions</a><a class="b c dup" href="#grupos">Book a table</a><span class="rd" aria-hidden="true"><img src="../img/ensalada.webp" width="900" height="900" alt=""></span></p></div></div></section>
 <div class="fija" data-oc="#f"><a class="b c" href="#menu">Today's menu</a><a class="b" href="#grupos">Book a table</a></div>
 <footer><div class="w"><span>Restaurante JM. Monteolivete, València</span><span>Design proposal by Webarri · WhatsApp +34 627 264 723</span></div></footer>
 <script>
@@ -264,29 +258,32 @@ const cer=!H[(new Date(r.hoy+'T12:00').getDay()+6)%7].length||r.cierres.includes
 const trae=async()=>{const r=await pide();if(r.ok){EST=r;pintaMenu(r);horas();if(CX.modo!=='muestra')mete(GU,r)}else if(CX.modo==='real'&&!mira(GU,null)){$('courses').innerHTML='';$('fmenu').textContent=`We could not load the menu. Please call ${TEL}.`}};
 if(CX.modo!=='muestra'){const g=mira(GU,null);if(g)pintaMenu({...g,hoy:iso(ahora)});else if(CX.modo==='real'){$('courses').innerHTML='';$('fmenu').textContent='Loading the menu…'}}
 trae();addEventListener('pageshow',e=>{if(e.persisted)trae()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)trae()});
-/* Portada: la mesa se sirve al bajar. Sin JS o con «reducir movimiento» se ve la mesa ya puesta. */
-{const R=document.documentElement,H=$('inicio'),E=$('esc'),T=$('tit'),P=$('pas'),TO=$('tot'),TE=$('tela'),CA=$('cam'),HI=$('hilo'),BA=$('baja'),pl=[...CA.children],li=[...$('pasos').children],mq=matchMedia('(prefers-reduced-motion:reduce)'),mv=matchMedia('(max-width:860px)');
-const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
-/* de dónde llega cada plato (en % de la mesa), giro y tramo de la bajada */
-const V=[[70,18,40,0,0],[34,-88,-38,.2,.4],[96,16,46,.4,.6],[-10,92,-40,.6,.78],[40,70,60,.68,.86]];
-/* cámara: tramo, zoom, punto de la mesa que mira y dónde lo coloca */
-const K=[[0,1.78,19,25,50,46],[.2,1.66,19,25,46,47],[.4,1.36,50,22,50,38],[.6,1.14,52,38,50,44],[.8,1,50,50,50,50]];
-let on=false,obj=0,act=-1,raf=0,t0=0,d0=0,movil=false;
-const pinta=(p,e)=>{
- let k=K.findIndex(x=>x[0]>p);k=k<0?K.length-1:k;const a=K[Math.max(0,k-1)],b=K[k],m=a===b?1:su(tr(p,a[0],b[0])),q=i=>a[i]+(b[i]-a[i])*m,z=q(1),x=q(4)-z*q(2),y=q(5)-z*q(3);
- CA.style.transform=`translate3d(${x}%,${y}%,0) scale(${z})`;HI.style.transform=`translate3d(${x/4}%,${y/4}%,0) scale(${z})`;
- pl.forEach((n,i)=>{const[dx,dy,g,s,f]=V[i],u=i?sal(tr(p,s,f)):e,r=1-u,w=100/n.style.getPropertyValue('--dd');n.style.transform=`translate3d(${dx*r*w}%,${dy*r*w}%,0) rotate(${g*r}deg) scale(${1+.3*r})`;n.style.opacity=cl(u*7)});
- const s=su(tr(p,.03,.15)),c=su(tr(p,.13,.22));
- T.style.cssText=`opacity:${1-s};transform:translate3d(0,${-46*s}px,0);visibility:${s>.98?'hidden':'visible'}`;
- P.style.cssText=`opacity:${c};transform:translate3d(0,${30*(1-c)}px,0);visibility:${c>.02?'visible':'hidden'}`;
- [.13,.3,.5,.68].forEach((v,i)=>li[i].classList.toggle('on',p>=v));
- const o=su(tr(p,.8,.9));TO.style.cssText=`opacity:${o};transform:translate3d(0,${16*(1-o)}px,0)`;
- TE.style.transform=movil?`translate3d(0,${d0*(1-su(tr(p,.04,.2)))}px,0)`:'';BA.style.opacity=p>.03?0:1};
-const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
-const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
-const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;R.classList.toggle('viva',q);if(!q){cancelAnimationFrame(raf);raf=0;for(const n of[T,P,TO,TE,CA,HI,BA,...pl]){n.style.transform=n.style.opacity=n.style.visibility=''}}}
- movil=mv.matches;if(on&&movil){TE.style.setProperty('--pt',P.offsetHeight+'px');d0=Math.max(0,T.offsetHeight-P.offsetHeight)}lee()};
-addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()}
+/* Los platos acompañan al bajar: nunca paran la página ni tapan el texto. Con «reducir movimiento» se quedan en su sitio. */
+{const R=document.documentElement,CJ=$('caja'),HI=$('hilo'),VI=$('via'),HO=$('hoja'),pl=[...CJ.children],va=pl.findIndex(n=>n.matches('.va')),rd=[...document.querySelectorAll('.rd:not(.via)')],fo=[...document.querySelectorAll('.sala img,.alm figure img')],mq=matchMedia('(prefers-reduced-motion:reduce)');
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3,G=180/Math.PI;
+/* portada: de dónde llega cada plato al abrir (en % de su tamaño), giro, y cuánto se queda atrás al bajar */
+const V=[[-150,-40,-90,-.05],[130,-70,80,-.1],[0,150,60,0],[-150,60,90,.05],[150,60,-120,.1]];
+let on=false,W=0,A=0,S=0,t0=0,raf=0,D=[],F=[],P=null;
+const mide=()=>{if(!on)return;const y=scrollY,q=e=>{const c=e.getBoundingClientRect();return{x:c.left,y:c.top+y,w:c.width,h:c.height}};W=R.clientWidth;A=innerHeight;
+D=rd.map(n=>{const o=n.offsetParent;if(!o)return null;const c=q(o),x=c.x+o.clientLeft+n.offsetLeft,r=n.offsetWidth/2,i=+n.dataset.l||(x<W/2?-1:1);return{y:c.y+o.clientTop+n.offsetTop,r,i,d:(i>0?W-x:x)+r+14}});
+F=fo.map(n=>{const c=q(n.parentElement);return[c.y,c.h]});
+const c=q(CJ),a=pl[va],h=q(HO),o=q(VI.offsetParent),m=innerWidth<=900,d0=a.offsetWidth,d1=m?Math.min(150,W*.38):Math.min(250,W*.18);
+const p0=[c.x+a.offsetLeft-o.x,c.y+a.offsetTop-o.y,d0],p1=m?[W-d1*.5-14-o.x,h.y-d1*.5+3-o.y,d1]:[h.x-d1*.42-o.x,h.y+d1*.75-o.y,d1],p2=m?p1:[p1[0],h.y+h.h-d1*.62-o.y,d1];
+const s1=Math.max(120,p1[1]+o.y-A*(m?.42:.5)),s2=Math.max(s1+1,p2[1]+o.y-A*.55);VI.style.setProperty('--d',d1+'px');P={p0,p1,p2,s1,s2,d1,m};raf||(raf=requestAnimationFrame(pinta))};
+const pinta=t=>{t0||(t0=t);const Y=scrollY,T=(t-t0)/1000;S+=(Y-S)*.22;if(Math.abs(Y-S)<.4)S=Y;
+/* la mesa, al abrir y al irse */
+if(S<A*1.2)pl.forEach((n,i)=>{if(i===va)return;const[x,y,g,k]=V[i],u=1-sal(cl((T-.05-i*.08)/.75));n.style.transform=`translate3d(${x*u}%,calc(${y*u}% + ${S*k}px),0)`;n.firstElementChild.style.transform=`rotate(${g*u+S*k*.5}deg)`});
+if(S<A*1.2)HI.style.transform=`translate3d(0,${S*.05}px,0)`;
+/* el plato del centro sale de la mesa y baja contigo hasta el menú */
+if(P){const{p0,p1,p2,s1,s2,d1,m}=P,a=su(cl(S/s1)),ax=su(cl(S/s1*1.7)),b=cl((S-s1)/(s2-s1)),q=i=>p0[i]+(p1[i]-p0[i])*(i?a:ax)+(p2[i]-p1[i])*b,u=1-sal(cl((T-.2)/.75)),z=q(2)/d1;
+VI.style.transform=`translate3d(${q(0)}px,${q(1)+u*d1*1.4}px,0) scale(${z})`;VI.firstElementChild.style.transform=`rotate(${u*60+a*200+(m?cl((S-s1)/A)*70:b*(p2[1]-p1[1])/d1*2*G*.6)}deg)`}
+/* los demás ruedan desde el borde hasta su hueco; giran lo que ruedan */
+rd.forEach((n,k)=>{const d=D[k];if(!d)return;const v=(S+A-d.y)/A;if(v<-.4||v>1.5)return;const x=d.i*d.d*((1-sal(cl((v-.02)/.46)))+.3*cl(v-.72));n.style.transform=`translate3d(${x}px,0,0)`;n.firstElementChild.style.transform=`rotate(${x/d.r*G+v*24*d.i}deg)`});
+/* las fotos grandes se mueven un poco dentro de su marco */
+fo.forEach((n,k)=>{const[y,h]=F[k],v=(S+A-y)/(A+h);if(v>-.1&&v<1.1)n.style.transform=`translate3d(0,${(v-.5)*7}%,0) scale(1.09)`});
+raf=on&&(S!==Y||T<1.6)?requestAnimationFrame(pinta):0};
+const pon=()=>{on=!mq.matches;R.classList.toggle('viva',on);if(on){S=scrollY;mide()}else{cancelAnimationFrame(raf);raf=0;for(const n of[HI,...pl,...rd,...fo]){n.style.transform='';if(n.firstElementChild)n.firstElementChild.style.transform=''}}};
+addEventListener('scroll',()=>{if(on&&!raf)raf=requestAnimationFrame(pinta)},{passive:true});addEventListener('resize',mide);new ResizeObserver(mide).observe(document.body);mq.addEventListener('change',pon);document.fonts&&document.fonts.ready.then(mide);pon()}
 /* reserva */
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,12);let ID=nid();if(CX.modo==='muestra')$('pv').textContent='This is a sample: what you type stays on this phone.';if(CX.modo==='real')$('pru').hidden=true;
 $('f').addEventListener('submit',async e=>{e.preventDefault();const b=$('env'),o=$('f').querySelector('.ok'),v=i=>$(i).value.trim(),t=b.textContent;if(b.disabled)return;b.disabled=true;b.textContent='Sending…';
