@@ -40,6 +40,7 @@ table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px so
 .sm-btn{display:none;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:var(--rc,8px);background:var(--smb,#0001);color:inherit;font-weight:600;font-size:16px}
 .sm-btn svg{width:20px;height:20px}
 header nav a,.logo,.sm-btn{white-space:nowrap}
+header nav a.lang.lang{display:inline-grid!important;place-items:center;min-width:46px;min-height:46px;border-radius:var(--rc,8px);box-shadow:inset 0 0 0 1.5px var(--borde,#0003);font-weight:700;font-size:16px;text-decoration:none}
 @media(max-width:480px){.sm-btn{padding:0 13px;font-size:0;gap:0}.sm-btn svg{width:24px;height:24px}}
 @media(max-width:860px){.sm-btn{display:inline-flex}header nav a:not(.cta){display:none!important}}
 @media(max-width:369px){header nav .cta{display:none!important}}
@@ -52,21 +53,51 @@ header nav a,.logo,.sm-btn{white-space:nowrap}
 .sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
 .sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
 body{overflow-x:clip}
-:root{color-scheme:light;--nar:#ff7a12;--naro:#b84a00;--narc:#fff0e2;--tinta:#1d2733;--mut:#52606f;--az:#0a4d8c;--foco:#0a4d8c;--borde:#1d273326;--rc:4px;--smp:#ff7a12;--smi:#1d2733;--smc:#1d2733}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
+/* menos cosas en el móvil: lo que ya está en los botones fijos no se repite, y las listas largas se despliegan */
+.pitch .co,.vermas{display:none}
+@media(max-width:860px){.pitch .lg{display:none}.pitch .co{display:inline}.pitch{font-size:13px}.pitch .w{padding-block:7px}.pitch span{gap:0}}
+@media(max-width:860px) and (min-height:480px){body:has(.fija) .dup{display:none!important}}
+@media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
+.vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
+@media(max-width:380px){.pitch{font-size:12px}}
+/* alérgenos: ocultos hasta que se piden */
+.alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
+.al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+:root{color-scheme:light;--nar:#ff7a12;--naro:#b84a00;--narc:#fff0e2;--tinta:#1d2733;--mut:#52606f;--az:#0a4d8c;--foco:#0a4d8c;--borde:#1d273326;--rc:4px;--smp:#ff7a12;--smi:#1d2733;--smc:#1d2733;--hh:78px;--g:clamp(18px,4.5vw,60px);--iz:max(var(--g),calc(50vw - 620px))}
+html{scroll-padding-top:var(--hh)}
 body{font-family:Barlow,system-ui,sans-serif;font-size:18px;color:var(--tinta);background:#fff}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:.96;letter-spacing:-.01em}h2{font-size:clamp(40px,5.4vw,76px)}
 .b{display:inline-grid;place-items:center;min-height:58px;padding:0 28px;border:0;border-radius:4px;background:var(--tinta);color:#fff;font-weight:700;font-size:19px;text-decoration:none}.b:hover{background:var(--az)}.b.c{background:#fff;color:var(--tinta)}
 header{position:sticky;top:0;z-index:20;background:#fff}
-header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:78px}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:var(--hh)}
 .logo{font:800 34px/1 "Barlow Condensed",sans-serif;letter-spacing:-.01em;text-decoration:none}.logo b{color:var(--naro)}
 nav{display:flex;gap:26px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{color:var(--naro)}nav .cta{min-height:50px;padding:0 20px;font-size:20px;background:var(--nar);color:var(--tinta)}nav .cta:hover{background:var(--tinta);color:#fff}
-.hero{background:linear-gradient(104deg,var(--nar) 0 61%,#fff 61.1% 62.6%,var(--tinta) 62.7% 64.2%,#fff 64.3% 65.8%,var(--nar) 65.9%)}
-.hero .w{display:grid;grid-template-columns:1.1fr minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(34px,5vw,76px)}
-.hero h1{font-size:clamp(56px,8.6vw,132px);line-height:.84;font-weight:800;letter-spacing:-.02em}
-.hero p{font-size:clamp(19px,1.7vw,23px);font-weight:500;max-width:32ch;margin:22px 0 24px}
+/* portada: se va la luz, llega el técnico y vuelve; el precio no se mueve */
+.hero{position:relative;background:var(--nar)}
+.esc{--bar:0px;--lx:73%;--eh:clamp(540px,100svh - var(--hh),1200px);--lh:calc(var(--eh)*.52);position:relative;overflow:hidden;height:calc(100svh - var(--hh));min-height:540px;max-height:1200px;background:var(--nar)}
+.luz,.osc{position:absolute;inset:0}
+.luz{background:radial-gradient(70% 74% at var(--lx) 62%,#ffc36b 0,#ffa03c 34%,#ff7a1200 78%)}
+.osc{background:#17356f;opacity:0}
+.lam{position:absolute;z-index:3;left:var(--lx);top:0;height:var(--lh);aspect-ratio:810/1240;transform:translateX(-50%)}.lam img{position:absolute;inset:0;width:100%;height:100%;max-width:none}.lam .ap{opacity:0}
+.haz{position:absolute;z-index:1;left:var(--lx);top:calc(var(--lh)*.93);width:calc(var(--lh)*2.6);height:calc(var(--eh)*.72);transform:translateX(-50%);background:linear-gradient(#fff2c9e6,#fff2c900 82%);clip-path:polygon(38.6% 0,61.4% 0,96% 100%,4% 100%);filter:blur(1px)}
+.tec{position:absolute;z-index:4;left:calc(var(--lx) + 3vw);bottom:0;height:50%;width:auto;max-width:none;transform:translateX(-50%)}
+.lin{position:absolute;z-index:2;inset:0;background:radial-gradient(36vw 36vw at calc(var(--lx) + 6vw) 74%,#ffb04fe0,#ffb04f00 70%);opacity:0}
+.tx{position:absolute;z-index:5;inset:0 auto var(--bar) 0;width:calc(var(--iz) + min(51vw,840px));padding:24px 0 24px var(--iz);display:grid;align-content:center;justify-items:start}
+.tx h1{font-size:clamp(56px,min(9vw,18.6svh),156px);line-height:.84;font-weight:800;letter-spacing:-.02em}
+.tx p{font-size:clamp(19px,1.7vw,23px);font-weight:500;line-height:1.4;max-width:32ch;margin-top:20px}.bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.mom{align-content:start;padding-top:clamp(24px,10svh,110px);visibility:hidden}.mom time{font:800 clamp(60px,min(8vw,17svh),140px)/.84 "Barlow Condensed",sans-serif;letter-spacing:-.02em}.mom h2{font-size:clamp(42px,min(5vw,11svh),86px);margin-top:14px}.mom p{margin-top:12px}
+.pre-c{position:absolute;z-index:5;left:var(--iz);bottom:calc(var(--bar) + clamp(20px,9svh,90px));background:#fff;color:var(--tinta);border-radius:6px;padding:16px 24px 18px;visibility:hidden}.pre-c small{display:block;font-size:17px;font-weight:600}.pre-c b{display:block;font:800 clamp(64px,min(8.6vw,18svh),150px)/.86 "Barlow Condensed",sans-serif;letter-spacing:-.02em}
+.viva .hero{height:500vh}.viva .esc{position:sticky;top:var(--hh)}
+.cal{padding-block:clamp(52px,7vw,100px);background:var(--narc)}.cal .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px clamp(28px,6vw,90px);align-items:center}.cal .tt p{font-size:20px;margin:16px 0 26px;max-width:34ch}
 .tel{display:block;width:fit-content;font:800 clamp(50px,6.6vw,96px)/.9 "Barlow Condensed",sans-serif;text-decoration:none;letter-spacing:-.01em}.tel:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
 .tel+small{display:block;font-size:18px;font-weight:600;margin-top:10px}
-.calc{background:#fff;border-radius:6px;padding:clamp(20px,2.8vw,36px)}.calc h2{font-size:clamp(32px,3.2vw,44px);margin-bottom:16px}.calc legend{font-weight:600;margin:0 0 8px}
+.calc{background:#fff;border-radius:6px;padding:clamp(20px,2.8vw,36px)}.calc legend{font-weight:600;margin:0 0 8px}
 .op{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}.op button{min-height:62px;border:2px solid var(--borde);border-radius:4px;background:#fff;font-weight:600;line-height:1.15;padding:6px}.op button:hover{border-color:var(--nar)}.op [aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
 .est{background:var(--narc);border-radius:4px;padding:16px 18px;margin-bottom:14px}.est b{display:block;font:800 clamp(44px,5vw,64px)/1 "Barlow Condensed",sans-serif}.est span{font-size:16px}
 .calc .b{width:100%}
@@ -78,32 +109,45 @@ nav{display:flex;gap:26px;align-items:center}nav a{text-decoration:none;font-wei
 .zona{background:var(--narc);padding-block:clamp(60px,8vw,120px)}.zona .w{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,6vw,90px);align-items:start}
 .zona p{font-size:20px;margin:18px 0 22px;max-width:36ch}.chk{display:flex;gap:8px}.chk .b{flex:none}#zres{margin-top:14px;font-weight:600;min-height:28px}
 .min li{display:grid;grid-template-columns:150px 1fr 74px;gap:14px;align-items:center;padding:8px 0;font-weight:600}.min i{height:22px;background:var(--nar);border-radius:2px;display:block}.min li.on i{background:var(--az)}.min b{text-align:right}
-.como{padding-block:clamp(60px,8vw,120px)}.como .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center}.como img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:30% 50%;border-radius:6px}
-.como ol{counter-reset:n;margin-top:28px}.como li{counter-increment:n;display:grid;grid-template-columns:58px 1fr;padding:16px 0;border-top:1px solid var(--borde)}.como li::before{content:counter(n);font:800 54px/.9 "Barlow Condensed",sans-serif;color:var(--nar);grid-row:1/3}.como li b{font-size:21px}.como li span{color:var(--mut)}
 .ped{background:var(--nar);padding-block:clamp(60px,8vw,120px)}.ped .w{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,6vw,90px);align-items:start}.ped .t p{font-size:20px;font-weight:500;margin:18px 0 26px;max-width:32ch}
 .ped form{background:#fff;border-radius:6px;padding:clamp(20px,3vw,40px)}
 .fin{padding-block:clamp(60px,8vw,120px)}.fin .w{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,6vw,90px)}.fin h2{margin-bottom:22px;font-size:clamp(36px,4.2vw,56px)}.hoy td{font-weight:700;color:var(--naro)}
 details{border-bottom:1px solid var(--borde)}summary{cursor:pointer;font-weight:600;font-size:20px;padding:16px 0}details p{padding:0 0 18px;color:var(--mut);max-width:60ch}
 footer{background:var(--narc);padding:24px 0;font-size:16px}
-.dock{display:none}
-@media(max-width:900px){.hero .w,.pre .g,.zona .w,.como .w,.ped .w,.fin .w{grid-template-columns:minmax(0,1fr)}.gar ul{grid-template-columns:1fr 1fr}.hero{background:var(--nar)}}
-@media(max-width:720px){nav{gap:10px}nav .cta{display:none}.min li{grid-template-columns:118px 1fr 62px;gap:10px;font-size:17px}.dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:30;background:#fff;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--borde)}.dock .b{min-height:54px;padding:0}.dock .b+.b{background:#0b7a3e}footer{padding-bottom:96px}}
+@media(max-width:900px){.cal .w,.pre .g,.zona .w,.ped .w,.fin .w{grid-template-columns:minmax(0,1fr)}.gar ul{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){nav{gap:10px}.min li{grid-template-columns:118px 1fr 62px;gap:10px;font-size:17px}.gar{display:none}.min.corta4{margin-top:4px}}
+@media(max-width:860px){:root{--hh:66px}.esc{--lx:80%;--lh:calc(var(--eh)*.32)}.tx p{max-width:11.5em!important}
+.tx{width:auto;right:0;padding:clamp(18px,4svh,34px) var(--g) 0;align-content:start}.tx h1{font-size:clamp(50px,min(17vw,10.6svh),120px);margin-top:calc((100svh - var(--hh) - var(--bar))*.36)}.tx p{margin-top:12px;font-size:19px}
+.mom{padding-top:clamp(16px,3.4svh,30px)}.mom time{font-size:clamp(52px,min(17vw,10.4svh),120px)}.mom h2{font-size:clamp(34px,min(10.6vw,6.6svh),72px);max-width:6.4em}.mom p{max-width:15em;font-size:18px;margin-top:8px}
+.tec{height:44%;left:61%;bottom:var(--bar)}.pre-c{left:var(--g);bottom:auto;top:max(calc((100% - var(--bar))*.345),208px);padding:10px 16px 12px}.pre-c small{font-size:15px}.pre-c b{font-size:clamp(50px,min(16vw,10svh),110px)}.lin{background:radial-gradient(80vw 80vw at 74% 66%,#ffb04fe0,#ffb04f00 70%)}
+.viva .hero{height:430vh}.cal .tt p{margin-bottom:0}.cal .tel,.cal .tel+small,.ped .tel{display:none}}
+@media(max-width:860px) and (min-height:480px){.esc{--bar:74px}}
 </style>
 </head>
 <body>
 <div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap"><span>Web de ejemplo hecha por Webarri</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">Volver a Webarri</a></div>
-<header><div class="w"><a class="logo" href="#inicio">Llave <b>Fija</b></a><nav aria-label="Principal"><a href="#precios">Precios</a><a href="#zona">Zona</a><a href="#como">Cómo trabajamos</a><a href="#presupuesto">Presupuesto</a><a class="b cta" href="tel:+34600000000" data-t="Llamar al 600 000 000">600 000 000</a></nav></div></header>
-<section class="hero" id="inicio"><div class="w"><div><h1>Precio cerrado antes de empezar</h1><p>Fontanería y electricidad en València. Técnicos propios, factura y un año de garantía.</p><a class="tel" href="tel:+34600000000">600 000 000</a><small id="avail"></small></div>
-  <div class="calc"><h2>¿Cuánto me va a costar?</h2><fieldset><legend>Qué ha pasado</legend><div class="op" id="prob"></div></fieldset><fieldset><legend>Para cuándo</legend><div class="op" id="when"></div></fieldset><div class="est" aria-live="polite"><b id="est"></b><span id="estnote"></span></div><a class="b" href="#presupuesto" id="go">Pedir que vengan</a></div></div></section>
+<header><div class="w"><a class="logo" href="#inicio">Llave <b>Fija</b></a><nav aria-label="Principal"><a href="#precios">Precios</a><a href="#zona">Zona</a><a href="#calcular">Calcular</a><a href="#presupuesto">Presupuesto</a><a class="b cta" href="tel:+34600000000" data-t="Llamar al 600 000 000">600 000 000</a></nav></div></header>
+<section class="hero" id="inicio"><div class="esc" id="esc">
+  <div class="luz"></div><div class="haz" id="haz"></div><div class="osc" id="osc"></div><div class="lin" id="lin"></div>
+  <img class="tec" id="tec" src="img/tecnico.webp" width="900" height="881" alt="Electricista con casco y guantes trabajando" style="visibility:hidden">
+  <div class="lam" id="lam" aria-hidden="true"><img src="img/lam-on.webp" width="640" height="980" alt="" fetchpriority="high"><img class="ap" id="ap" src="img/lam-off.webp" width="640" height="980" alt=""></div>
+  <div class="tx" id="tit"><h1>Precio cerrado antes de empezar</h1><p class="dup">Fontanería y electricidad en València. Técnicos propios, factura y un año de garantía.</p><div class="bs dup"><a class="b" href="#calcular">Calcular mi precio</a></div></div>
+  <div class="tx mom"><time>9:10</time><h2>Se va la luz</h2><p>Nos llama o nos manda una foto.</p></div>
+  <div class="tx mom"><time>9:15</time><h2>Ya sabe el precio</h2><p>Se lo mandamos por escrito.</p></div>
+  <div class="tx mom"><time>10:00</time><h2>Llega el técnico</h2><p>Con las piezas en la furgoneta.</p></div>
+  <div class="tx mom"><time>10:40</time><h2>Vuelve la luz</h2><p>Y el precio sigue siendo el mismo.</p></div>
+  <div class="pre-c" id="pc"><small>Precio cerrado</small><b>85 €</b></div>
+</div></section>
+<section class="cal" id="calcular"><div class="w"><div class="tt"><h2>¿Cuánto me va a costar?</h2><p>Díganos qué ha pasado y le damos una idea ahora mismo.</p><a class="tel" href="tel:+34600000000">600 000 000</a><small id="avail"></small></div>
+  <div class="calc"><fieldset><legend>Qué ha pasado</legend><div class="op" id="prob"></div></fieldset><fieldset><legend>Para cuándo</legend><div class="op" id="when"></div></fieldset><div class="est" aria-live="polite"><b id="est"></b><span id="estnote"></span></div><a class="b" href="#presupuesto" id="go">Pedir que vengan</a></div></div></section>
 <section class="gar"><div class="w"><ul><li>Instaladores autorizados</li><li>Seguro de responsabilidad civil</li><li>Presupuesto y factura por escrito</li><li>Tarjeta, Bizum o efectivo</li></ul></div></section>
 <section class="pre" id="precios"><div class="w"><h2>Lo que cuesta cada cosa</h2><div class="g" id="svc"></div><p class="nota">Precios desde, con IVA, inventados para esta demo. El precio final se da por escrito antes de empezar.</p></div></section>
-<section class="zona" id="zona"><div class="w"><div><h2>Cuánto tardamos en llegar</h2><p>Salimos desde Monteolivete. Son los tiempos habituales en horario laboral.</p><div class="chk"><input id="zin" placeholder="Su barrio o código postal" aria-label="Su barrio o código postal"><button class="b" id="zbtn" type="button">Mirar</button></div><div id="zres" role="status"></div></div><ul class="min" id="zones"></ul></div></section>
-<section class="como" id="como"><div class="w"><img src="img/electricista.webp" width="1300" height="868" alt="Electricista con casco y guantes trabajando en un cuadro" loading="lazy"><div><h2>Sin sorpresas en la factura</h2><ol><li><b>Nos cuenta la avería</b><span>Por teléfono, WhatsApp o el formulario. Con una foto, mejor.</span></li><li><b>Le damos el precio</b><span>Por escrito y antes de tocar nada.</span></li><li><b>Lo arreglamos</b><span>Un técnico nuestro, el día acordado.</span></li><li><b>Factura y garantía</b><span>Doce meses en mano de obra y piezas.</span></li></ol></div></div></section>
+<section class="zona" id="zona"><div class="w"><div><h2>Cuánto tardamos en llegar</h2><p>Salimos desde Monteolivete. Son los tiempos habituales en horario laboral.</p><div class="chk"><input id="zin" placeholder="Su barrio o código postal" aria-label="Su barrio o código postal"><button class="b" id="zbtn" type="button">Mirar</button></div><div id="zres" role="status"></div></div><ul class="min corta4" id="zones" data-mas="Ver todos los barrios"></ul></div></section>
 <section class="ped" id="presupuesto"><div class="w"><div class="t"><h2>Pida presupuesto</h2><p>Respondemos en menos de una hora, en horario laboral. La visita cuesta 35 € y se descuenta si acepta.</p><a class="tel" href="tel:+34600000000" style="font-size:clamp(44px,5vw,72px)">600 000 000</a></div>
   <form id="f"><div class="fila"><label>Tipo de trabajo<select id="tipo"><option>Fontanería</option><option>Electricidad</option><option>Termo o calentador</option><option>Otro</option></select></label><label>Para cuándo<select id="urg"><option>Esta semana</option><option>Hoy</option><option>Urgente</option></select></label></div><label>Qué ocurre<textarea id="desc" required placeholder="Pierde agua el grifo de la cocina y hay humedad debajo"></textarea></label><label>Foto, si la tiene<input id="foto" type="file" accept="image/*"></label><div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label></div><label>Dirección o barrio<input id="dir" autocomplete="street-address"></label><button class="b" type="submit">Pedir presupuesto</button><div class="ok" role="status"></div></form></div></section>
-<section class="fin"><div class="w"><div><h2>Horario</h2><table id="hours"></table><p class="nota">Urgencias a cualquier hora, con recargo de noche y en festivo.</p></div><div><h2>Antes de llamar</h2><details open><summary>¿Cobran por venir a verlo?</summary><p>La visita cuesta 35 €. Si acepta el presupuesto, se los descontamos.</p></details><details><summary>¿Hacen boletines eléctricos?</summary><p>Sí. Emitimos el certificado para dar de alta la luz o subir la potencia.</p></details><details><summary>¿Qué garantía dan?</summary><p>Doce meses en mano de obra, más la del fabricante en las piezas. Va por escrito en la factura.</p></details><details><summary>¿Trabajan con el seguro del hogar?</summary><p>Le preparamos el informe y las fotos para que reclame a su aseguradora.</p></details></div></div></section>
+<section class="fin"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota">Urgencias a cualquier hora, con recargo de noche y en festivo.</p></div><div><h2>Antes de llamar</h2><details open><summary>¿Cobran por venir a verlo?</summary><p>La visita cuesta 35 €. Si acepta el presupuesto, se los descontamos.</p></details><details><summary>¿Hacen boletines eléctricos?</summary><p>Sí. Emitimos el certificado para dar de alta la luz o subir la potencia.</p></details><details><summary>¿Qué garantía dan?</summary><p>Doce meses en mano de obra, más la del fabricante en las piezas. Va por escrito en la factura.</p></details><details><summary>¿Trabajan con el seguro del hogar?</summary><p>Le preparamos el informe y las fotos para que reclame a su aseguradora.</p></details></div></div></section>
 <footer><div class="w">Llave Fija es una empresa ficticia. Datos, precios y teléfono inventados para la demo.</div></footer>
-<div class="dock"><a class="b" href="tel:+34600000000">Llamar</a><a class="b" href="#presupuesto">WhatsApp</a></div>
+<div class="fija" data-oc="#f"><a class="b c" href="tel:+34600000000">Llamar</a><a class="b" href="#presupuesto">Pedir precio</a></div>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -116,11 +160,36 @@ const estado=H=>{const ay=H[(dsem+6)%7];for(const[,b]of ay)if(b>24&&horaN<b-24)r
  for(const[a,b]of H[dsem])if(horaN>=a&&horaN<b)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
  for(const[a]of H[dsem])if(horaN<a)return{ab:false,t:`Abre hoy a las ${hh(a)}`};
  for(let i=1;i<8;i++){const d=H[(dsem+i)%7];if(d.length)return{ab:false,t:`Cerrado. Abre ${i===1?'mañana':'el '+DIAS[((dsem+i)%7+1)%7]} a las ${hh(d[0][0])}`}}return{ab:false,t:'Cerrado'}};
-const horario=(H,el)=>{el.innerHTML='<tbody>'+H.map((d,i)=>`<tr${i===dsem?' class="hoy"':''}><td>${May(DIAS[(i+1)%7])}${i===dsem?', hoy':''}</td><td>${d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado'}</td></tr>`).join('')+'</tbody>'};
+const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado',D=i=>DIAS[(i+1)%7],fila=(n,t,c)=>`<tr${c?' class="hoy"':''}><td>${n}</td><td>${t}</td></tr>`;let o='';
+ if(el.classList.contains('junto')){o=fila('Hoy, '+D(dsem),f(H[dsem]),1);for(let i=0;i<7;){let j=i;while(j<6&&f(H[j+1])===f(H[i]))j++;o+=fila(May(D(i))+(j>i?(j===i+1?' y ':' a ')+D(j):''),f(H[i]));i=j+1}}
+ else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
 const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
 const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
 const fecha=v=>v?v.split('-').reverse().join('/'):'';
-const S={"Fontanería":["agua","Grifo abierto con agua salpicando",[["Fugas y humedades","Encontramos la fuga sin obras innecesarias.",55],["Desatascos","Fregaderos, inodoros, duchas y bajantes.",60],["Grifos y sanitarios","Cambio de grifos, cisternas y mecanismos.",45],["Termos y calentadores","Reparación, cambio e instalación.",70]]],"Electricidad":["luz","Electricista trabajando en una pared",[["Averías eléctricas","Diferenciales que saltan, apagones, cortocircuitos.",55],["Enchufes y puntos de luz","Cambio de mecanismos y puntos nuevos.",40],["Cuadro eléctrico","Renovación con protecciones según norma.",220],["Boletín eléctrico","Certificado para alta o más potencia.",120]]]};
+/* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
+const bajada=(H,E,pinta,monta,quita)=>{const mq=matchMedia('(prefers-reduced-motion:reduce)');let on=false,obj=0,act=-1,raf=0,t0=0;
+const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
+const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
+const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q){cancelAnimationFrame(raf);raf=0;quita()}}if(on)monta();lee()};
+addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
+/* fotos que no se ven al entrar: se piden cuando la página ya ha cargado */
+const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,{once:true});
+cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
+/* botón que enseña u oculta los alérgenos de una lista */
+const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
+/* Portada: una avería contada en cuatro horas del reloj */
+{const E=$('esc'),MO=[...E.querySelectorAll('.mom')],TI=$('tit'),A=.05,P=.2,mv=matchMedia('(max-width:860px)');let W,H;
+bajada($('inicio'),E,(p,e)=>{const n=p<A?-1:Math.min(3,Math.floor((p-A)/P));
+ /* oscuridad: parpadea una vez al irse y una al volver */
+ const a=A+.005,z=A+P*3+.01;let o=p<a?0:p<a+.012?.75:p<a+.022?.2:p<z?1:p<z+.012?.3:p<z+.022?.85:0;
+ $('osc').style.opacity=(o*.94).toFixed(3);$('haz').style.opacity=(1-o).toFixed(3);$('ap').style.opacity=o.toFixed(3);
+ const t=su(tr(p,A+P*2-.03,A+P*2+.09));$('tec').style.visibility=t>0?'visible':'hidden';$('tec').style.transform=`translate3d(calc(-50% + ${((1-t)*W*.55).toFixed(1)}px),0,0)`;$('lin').style.opacity=(t*o).toFixed(3);$('tec').style.filter=o>.5?'brightness(.86)':'none';
+ $('lam').style.transform=`translate(-50%,${((1-e)*-18).toFixed(1)}%)`;
+ TI.style.visibility=n<0?'visible':'hidden';MO.forEach((m,i)=>{m.style.visibility=i===n?'visible':'hidden';m.style.color=o>.5?'#fff':''});
+ const k=su(tr(p,A+P+.01,A+P+.05));$('pc').style.visibility=k>0?'visible':'hidden';$('pc').style.transform=`scale(${(.7+.3*k).toFixed(3)})`;$('pc').style.opacity=k},
+()=>{W=E.clientWidth;H=E.clientHeight},()=>{for(const x of[...MO,TI,$('osc'),$('haz'),$('ap'),$('lin'),$('pc'),$('lam')])x.style.cssText='';$('tec').style.cssText='visibility:hidden'})}
+const S={"Fontanería":["agua","Grifo abierto con agua salpicando",[["Fugas y humedades","Encontramos la fuga sin obras innecesarias.",55],["Desatascos","Fregaderos, inodoros, duchas y bajantes.",60],["Grifos y sanitarios","Cambio de grifos, cisternas y mecanismos.",45],["Termos y calentadores","Reparación, cambio e instalación.",70]]],"Electricidad":["luz","Lámparas de techo de color cobre encendidas",[["Averías eléctricas","Diferenciales que saltan, apagones, cortocircuitos.",55],["Enchufes y puntos de luz","Cambio de mecanismos y puntos nuevos.",40],["Cuadro eléctrico","Renovación con protecciones según norma.",220],["Boletín eléctrico","Certificado para alta o más potencia.",120]]]};
 $('svc').innerHTML=Object.entries(S).map(([t,[i,a,l]])=>`<div><img src="img/${i}.webp" alt="${a}" loading="lazy"><h3>${t}</h3><ul>${l.map(([n,d,p])=>`<li><b>${n}</b><i>${p} €</i><span>${d}</span></li>`).join('')}</ul></div>`).join('');
 const P=[["Fuga de agua",55,120,"Fontanería"],["Atasco",60,110,"Fontanería"],["Sin agua caliente",70,160,"Termo o calentador"],["Saltan los plomos",55,130,"Electricidad"],["Enchufe o luz",40,90,"Electricidad"],["Otra cosa",45,150,"Otro"]],Q=[["Esta semana",1],["Hoy",1.2],["Urgente",1.6]];let pi=0,wi=0;
 const dc=()=>{$('prob').innerHTML=P.map((p,i)=>`<button type="button" aria-pressed="${i===pi}" data-i="${i}">${p[0]}</button>`).join('');$('when').innerHTML=Q.map((p,i)=>`<button type="button" aria-pressed="${i===wi}" data-i="${i}">${p[0]}</button>`).join('');const r=x=>Math.round(x*Q[wi][1]/5)*5;$('est').textContent=`${r(P[pi][1])} a ${r(P[pi][2])} €`;$('estnote').textContent=(wi===2?'Con recargo de urgencia. ':'')+'Incluye desplazamiento y primera hora. Materiales aparte.'};dc();
@@ -135,7 +204,8 @@ enviado($('f'),()=>`Gracias, ${$('nombre').value.trim()}. En la web real, la emp
 }
 </script>
 <script>
-(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta),root=document.documentElement;
+(()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
+(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
 const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
 p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];
@@ -144,6 +214,8 @@ if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getA
 document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
 btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
+
+for(const l of document.querySelectorAll('[data-mas]')){const b=document.createElement('button'),n=+(l.className.match(/corta(\d)/)||[0,99])[1];b.type='button';b.className='vermas';b.textContent=l.dataset.mas;b.onclick=()=>{l.classList.add('abierta');b.hidden=true;l.children[n]&&(l.children[n].querySelector('button')||l.children[n]).focus?.({preventScroll:true})};l.after(b);const v=()=>{b.hidden=l.classList.contains('abierta')||l.children.length<=n};new MutationObserver(v).observe(l,{childList:true});v()}
 </script>
 </body>
 </html>
