@@ -53,6 +53,12 @@ header nav a,.logo,.sm-btn{white-space:nowrap}
 .sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
 .sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
 body{overflow-x:clip}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
 :root{color-scheme:light;--pis:#cfe39c;--pisc:#f0f6dd;--ver:#3d6414;--vero:#2b480c;--tos:#9a4a16;--tinta:#1f2c10;--mut:#566344;--foco:#9a4a16;--borde:#3d641433;--rc:8px;--smp:#cfe39c;--smi:#1f2c10;--smc:#3d6414}
 body{font-family:Mulish,system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3{font-family:"Zilla Slab",Rockwell,serif;font-weight:700;line-height:1;letter-spacing:-.025em}h2{font-size:clamp(38px,5vw,70px)}h3{letter-spacing:-.01em}
@@ -99,6 +105,7 @@ footer{padding:26px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6
 <section class="nad" id="temporada"><div class="w"><img src="img/caja.jpg" width="595" height="790" alt="Caja de bollos rellenos con distintas coberturas" loading="lazy"><div><h2>Para estas Navidades</h2><ul><li><b>Roscón de Reyes</b>Reserva desde el 26 de diciembre.</li><li><b>Turrones y mantecados caseros</b>Hasta fin de existencias.</li><li><b>Caja surtida para regalar</b>Bollos rellenos variados.</li></ul><a class="b" href="#productos">Ver productos</a><p class="nota">La foto es vuestra. Los productos de temporada son de ejemplo.</p></div></div></section>
 <section class="opi"><div class="w"><div><div class="n">4,7</div><p>353 opiniones en Google</p></div><div><blockquote><p>«Buen horno. Y muy buen trato. Productos de calidad, como los de toda la vida.»</p><cite>Rafael C., en Google</cite></blockquote><blockquote><p>«Un horno que hace su pan y con mil cosas, todas buenísimas.»</p><cite>Teresa M., en Google</cite></blockquote></div></div></section>
 <section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours"></table><p class="nota">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Cómo llegar</h2><p class="dir">Carrer de Císcar, 29<br>46005 València</p><p>A pocos minutos a pie de la Gran Vía Marqués del Turia y del río.</p><p>Teléfono: <a href="tel:+34963335676">963 335 676</a></p><p class="bs" style="margin-top:22px"><a class="b" href="#productos">Comprar online</a><a class="b c" href="tel:+34963335676">Llamar</a></p></div></div></section>
+<div class="fija"><a class="b c" href="tel:+34963335676">Llamar</a><a class="b" id="compra" href="#productos">Comprar online</a></div>
 <footer><div class="w"><span>Horno Pastelería Martínez. Carrer de Císcar, 29, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
 <div class="velo" id="velo"></div>
 <aside class="caj" id="caj" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true"><div class="ch"><h2 id="dt">Tu cesta</h2><button type="button" class="x" id="close" aria-label="Cerrar la cesta">×</button></div><div class="its" id="items"></div>
@@ -126,9 +133,9 @@ const grid=()=>{$('cats').innerHTML=["Todo",...new Set(P.map(x=>x[2]))].map(c=>`
  $('grid').innerHTML=P.filter(x=>cat==='Todo'||x[2]===cat).map(([k,t,,d,p,u])=>`<article class="pz"><img src="img/${k}.jpg" alt="${esc(t)}" loading="lazy"><div><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="pie"><b>${eur(p)}${u?` <small>${u}</small>`:''}</b><button type="button" class="add${C[k]?' si':''}" data-k="${k}">${C[k]?`En la cesta (${C[k]})`:'Añadir'}</button></div></div></article>`).join('')};
 const cesta=()=>{$('count').textContent=n();const e=Object.keys(C);
  $('items').innerHTML=e.length?e.map(k=>{const x=pr(k);return`<div class="it"><img src="img/${k}.jpg" alt=""><div><b>${esc(x[1])}</b><small>${eur(x[4])}${x[5]?', '+x[5]:''}</small></div><div class="ct"><button type="button" data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><span>${C[k]}</span><button type="button" data-k="${k}" data-d="1" aria-label="Añadir uno">+</button></div></div>`}).join(''):'<p style="padding:22px 0">Aún no has añadido nada. Cierra la cesta y elige en la tienda.</p>';
- $('total').textContent=eur(tot());$('pay').disabled=!e.length};
+ $('total').textContent=eur(tot());$('pay').disabled=!e.length;$('compra').textContent=e.length?`Ver cesta, ${eur(tot())}`:'Comprar online'};
 const abre=v=>{$('done').style.display='none';['caj','velo'].forEach(i=>$(i).classList.toggle('on',v));$('caj').setAttribute('aria-hidden',!v);(v?$('close'):$('cartBtn')).focus()};
-$('cartBtn').onclick=()=>abre(true);$('close').onclick=$('velo').onclick=()=>abre(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&$('caj').classList.contains('on'))abre(false)});
+$('cartBtn').onclick=()=>abre(true);$('compra').onclick=e=>{if(n()){e.preventDefault();abre(true)}};$('close').onclick=$('velo').onclick=()=>abre(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&$('caj').classList.contains('on'))abre(false)});
 $('cats').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;grid()}};
 $('grid').onclick=e=>{const b=e.target.closest('.add');if(b){const k=b.dataset.k;C[k]=(C[k]||0)+1;b.classList.add('si');b.textContent=`En la cesta (${C[k]})`;cesta()}};
 $('items').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;C[k]+=+b.dataset.d;if(C[k]<1)delete C[k];$('done').style.display='none';cesta();grid()}};
@@ -140,6 +147,7 @@ const L=[[7.5,14],[17,20.5]],H=[L,L,L,L,L,[[8,14.5]],[[8,14]]];horario(H,$('hour
 }
 </script>
 <script>
+(()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
 (()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
 const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;

@@ -53,6 +53,12 @@ header nav a,.logo,.sm-btn{white-space:nowrap}
 .sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
 .sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
 body{overflow-x:clip}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
 :root{color-scheme:light;--mal:#7c3f66;--malo:#5c2a4a;--lil:#ead3e4;--lilc:#f8eef5;--oro:#d9a93f;--oroc:#fbe9bd;--tinta:#35182b;--mut:#6d5163;--foco:#7c3f66;--borde:#7c3f6633;--rc:8px;--smp:#ead3e4;--smi:#35182b;--smc:#7c3f66}
 body{font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.012em}h2{font-size:clamp(38px,5.2vw,72px)}
@@ -96,6 +102,7 @@ footer{padding:26px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6
   <form id="f"><div class="fila"><label>Qué quieres<select id="prod"><option>Tarta</option><option>Roscón de Reyes</option><option>Bandeja de milhojas</option><option>Bombones</option><option>Otro</option></select></label><label>Para cuántos<select id="rac"><option>4 a 6</option><option>8 a 10</option><option>12 a 15</option><option>más de 15</option></select></label></div><div class="fila"><label>Día de recogida<input id="dia" type="date" required></label><label>Relleno o detalle<input id="rell" placeholder="Nata, trufa, sin relleno"></label></div><div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label></div><label>Comentarios<textarea id="com" placeholder="Mensaje para la tarta, alergias"></textarea></label><button class="b" type="submit">Enviar encargo por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
 <section class="his" id="historia"><div class="w"><div class="n" aria-hidden="true">1966</div><div><h2>Una vida haciendo pasteles</h2><p>Abrimos en 1966 en la calle Escultor José Capuz. Desde entonces hacemos las tartas, los bollos y los pasteles de las familias del barrio.</p><p>Y los envolvemos en el papel del árbol en flor que todo el mundo reconoce.</p></div></div></section>
 <section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours"></table><p class="nota" style="margin-top:14px">Horario tomado de Google Maps. El de jueves y viernes está por confirmar.</p></div><div><h2>Dónde estamos</h2><p class="dir">C/ de l'Escultor Josep Capuz, 16<br>46006 València</p><p>Teléfono: <a href="tel:+34963338448">963 33 84 48</a></p><div class="nav"><b>En Navidad</b>24 de diciembre, de 8:00 a 16:00.<br>25 de diciembre, de 10:00 a 13:00.</div><p style="margin-top:22px"><a class="b" href="#encargos">Hacer un encargo</a></p></div></div></section>
+<div class="fija" data-oc="#f"><a class="b c" href="tel:+34963338448">Llamar</a><a class="b" href="#encargos">Encargar</a></div>
 <footer><div class="w"><span>Pastelería Montesol. Artesanal desde 1966</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
@@ -123,6 +130,7 @@ enviado($('f'),()=>`En la web real, este botón abriría WhatsApp con el encargo
 }
 </script>
 <script>
+(()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
 (()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
 const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;

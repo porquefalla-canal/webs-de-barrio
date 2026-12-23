@@ -53,6 +53,12 @@ header nav a,.logo,.sm-btn{white-space:nowrap}
 .sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
 .sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
 body{overflow-x:clip}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
 :root{color-scheme:light;--ro:#df1529;--roo:#b00d1e;--ve:#0e7a48;--veo:#095a34;--am:#ffc861;--amc:#fff1d3;--tinta:#1d1712;--mut:#5f554b;--foco:#0e7a48;--borde:#1d171226;--rc:4px;--smp:#ffc861;--smi:#1d1712;--smc:#df1529}
 body{font-family:"Public Sans",system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3,.d{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.86;letter-spacing:-.012em}h2{font-size:clamp(54px,8vw,124px)}h3{letter-spacing:0;line-height:.95}
@@ -97,6 +103,7 @@ footer{border-top:10px solid var(--ro);padding:24px 0;font-size:15px}footer .w{d
 <section class="gr" id="reservar"><div class="w"><div class="t"><h2>¿Venís en grupo?</h2><p>Cumpleaños, despedidas o el partido con la peña. Os guardamos una zona y la mesa de billar.</p></div>
   <form id="f"><div class="fila"><label>Personas<select id="pers"><option>4 a 6</option><option>7 a 10</option><option>11 a 15</option><option>más de 15</option></select></label><label>Día<input id="dia" type="date" required></label><label>Hora<select id="hora"><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option></select></label></div><div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label></div><label>Motivo<select id="motivo"><option>Quedada con amigos</option><option>Cumpleaños</option><option>Ver un partido</option><option>Torneo de billar</option><option>Otro</option></select></label><label>Comentarios<textarea id="com" placeholder="Queremos la mesa de billar, traemos tarta"></textarea></label><button class="b" type="submit">Enviar reserva por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
 <section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours"></table><p class="nota">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer del Bisbe Jaume Pérez, 11<br>46006 València</p><p>Busca los neones rojo y verde.</p><p>Teléfono: <a href="tel:+34637938588">637 93 85 88</a></p><p style="margin-top:22px"><a class="b" href="tel:+34637938588">Llamar</a></p></div></div></section>
+<div class="fija" data-oc="#f"><a class="b c" href="tel:+34637938588">Llamar</a><a class="b" href="#reservar">Reservar</a></div>
 <footer><div class="w"><span>Café Obispo. Carrer del Bisbe Jaume Pérez, 11, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
@@ -124,6 +131,7 @@ enviado($('f'),()=>`En la web real, esto abriría WhatsApp con la reserva ya esc
 }
 </script>
 <script>
+(()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
 (()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
 const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;

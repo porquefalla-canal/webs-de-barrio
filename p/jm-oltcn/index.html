@@ -53,6 +53,12 @@ header nav a,.logo,.sm-btn{white-space:nowrap}
 .sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
 .sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
 body{overflow-x:clip}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
 :root{color-scheme:light;--hh:84px;--ver:#1c6a45;--vero:#124a30;--verc:#dcefe2;--oro:#c1912c;--oroo:#7d5a0c;--tinta:#142e20;--mut:#4c6656;--foco:#7d5a0c;--borde:#1c6a4533;--rc:3px;--smp:#dcefe2;--smi:#142e20;--smc:#1c6a45}
 body{font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;color:var(--tinta);background:#fff}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.012em}h2{font-size:clamp(34px,4.6vw,60px)}
@@ -97,7 +103,6 @@ html{scroll-padding-top:calc(var(--hh) - 1px)}
 .viva .pas li{opacity:.24;transition:opacity .35s}.viva .pas li.on{opacity:1}
 .viva .tela{min-height:0}
 .viva .baja{display:block;position:absolute;left:50%;bottom:56px;translate:-50% 0;z-index:2;color:#fff;font-weight:600;font-size:16px;white-space:nowrap;background:var(--vero);padding:7px 14px;border-radius:3px;transition:opacity .3s}
-.fija{display:none}
 .carta{padding-bottom:clamp(20px,3vw,40px)}
 .carta .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:clamp(24px,4vw,60px)}
 .sala{position:relative;margin-left:calc(-1*max(clamp(18px,4.5vw,60px),(100vw - 1240px)/2));min-height:100%}
@@ -124,16 +129,13 @@ html{scroll-padding-top:calc(var(--hh) - 1px)}
 .vis{padding-block:clamp(56px,8vw,110px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:20px}.dir{font:600 clamp(25px,2.7vw,36px)/1.25 "Playfair Display",serif;margin-bottom:14px}.hoy td{font-weight:700;color:var(--ver)}
 footer{background:var(--verc);padding:26px 0;font-size:15.5px}footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(max-width:900px){.carta .w,.alm .w,.res .w,.vis .w,.mar .w{grid-template-columns:minmax(0,1fr)}.sala{margin-inline:calc(-1*clamp(18px,4.5vw,60px));min-height:0}.sala img{position:static;height:clamp(260px,46vw,400px);object-position:50% 62%}.sala .fej{bottom:auto;top:10px}.hoja{margin:-90px 0 0}}
-@media(max-width:860px){:root{--hh:68px}header nav .cta{display:none!important}
+@media(max-width:860px){:root{--hh:68px}
 .hero{--bar:calc(74px + env(safe-area-inset-bottom))}.esc{grid-template-columns:minmax(0,1fr)}.txt{padding:22px var(--g) 26px}.tela{min-height:min(100vw,620px)}.tela .area{bottom:0}.caja{--a:.8;--l:min(90vw,60vh);--l:min(95cqw,120cqh)}.pl{--d:var(--dm)}.tela .fej{font-size:11.5px;padding:4px 8px;right:8px;top:8px}.fej .lg,.viva .baja{display:none}
 .hero h1{font-size:clamp(36px,min(11.8vw,7.2svh),66px)}.hero .t p{margin:12px 0 18px}.bs .res-b{display:none}.bs{gap:10px}.bs .b{padding:0 14px}.hero .bs .sol{flex:1 1 130px;max-width:240px;font-size:16px;line-height:1.2;margin:0;padding:6px 12px}
 .pas{margin-top:26px}.tot{margin-top:8px;padding-top:8px;max-width:none}.tot p{font-size:15.5px}.tot b{display:inline;font-size:30px;margin-right:4px}.tot .beb{display:none}
 .viva .txt{position:absolute;inset:0 0 auto}.viva .hero .t,.viva .pas{inset:0 0 auto;padding:20px var(--g) 22px}
 .viva .pas{padding-block:14px 16px}.viva .pas li{font-size:clamp(28px,min(9.4vw,5.6svh),54px)}
-.viva .tela{position:absolute;inset:var(--pt,240px) 0 0}.viva .tela .area{inset:14px 0 var(--bar)}
-.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 #1c6a4533,0 -10px 24px -14px #124a3055;transition:transform .25s}.fija .b{min-height:56px;padding:0 12px;font-size:18px}.fija.no{transform:translateY(110%)}
-footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
-@media(max-width:860px) and (max-height:479px){.fija{display:none}footer{padding-bottom:26px}}
+.viva .tela{position:absolute;inset:var(--pt,240px) 0 0}.viva .tela .area{inset:14px 0 var(--bar)}}
 @media(max-width:480px){.logo{gap:7px}.logo .sc{font-size:25px}.oval{width:58px;height:40px;font-size:20px}nav{gap:8px}nav .cta{padding:0 14px}}
 </style>
 </head>
@@ -167,7 +169,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
 <section class="res" id="grupos"><div class="w"><div class="t"><h2>Reserva tu mesa</h2><p>Comidas entre semana, celebraciones familiares o una caldereta para dos.</p><p>Te confirmamos la mesa por WhatsApp.</p></div>
   <form id="f"><div class="fila"><label>Personas<input id="pax" type="number" min="1" max="20" value="4"></label><label>Día<input id="dia" type="date" required></label><label>Para<select id="tipo"><option>Comida</option><option>Almuerzo</option></select></label></div><div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label></div><label>Comentarios<textarea id="com" placeholder="Celebración, alergias, trona"></textarea></label><button class="b" type="submit">Enviar reserva por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
 <section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours"></table><p class="nota" style="margin-top:14px">Horario de ejemplo.</p></div><div><h2>Dónde estamos</h2><p class="dir">Calle Pedro Aleixandre, 38<br>Monteolivete, València</p><p>Teléfono: <a href="tel:+34963739532" style="font-weight:700">963 73 95 32</a></p><p style="margin-top:22px"><a class="b" href="#grupos">Reservar mesa</a></p></div></div></section>
-<div class="fija" id="fija"><a class="b c" href="tel:+34963739532">Llamar</a><a class="b" href="#grupos">Reservar mesa</a></div>
+<div class="fija" data-oc="#f"><a class="b c" href="tel:+34963739532">Llamar</a><a class="b" href="#grupos">Reservar mesa</a></div>
 <footer><div class="w"><span>Restaurante JM. Monteolivete, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
@@ -215,12 +217,12 @@ const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(ob
 const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
 const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;R.classList.toggle('viva',q);if(!q)for(const n of[T,P,TO,TE,CA,HI,BA,...pl]){n.style.transform=n.style.opacity=n.style.visibility=''}}
  movil=mv.matches;if(on&&movil){TE.style.setProperty('--pt',P.offsetHeight+'px');d0=Math.max(0,T.offsetHeight-P.offsetHeight)}lee()};
-addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide();
-new IntersectionObserver(([x])=>$('fija').classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe($('f'))}
+addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()}
 enviado($('f'),()=>`En la web real, este botón abriría WhatsApp con el mensaje ya escrito: «Reserva para ${$('pax').value} personas, ${$('tipo').value.toLowerCase()} el ${fecha($('dia').value)}, a nombre de ${$('nombre').value.trim()}». En esta propuesta no se envía nada.`);
 }
 </script>
 <script>
+(()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
 (()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
 const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;

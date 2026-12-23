@@ -53,6 +53,12 @@ header nav a,.logo,.sm-btn{white-space:nowrap}
 .sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
 .sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
 body{overflow-x:clip}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
 :root{color-scheme:light;--am:#ffcb05;--amc:#fff3c4;--az:#0b3fae;--azo:#082d7e;--ro:#d6202f;--tinta:#1c1503;--mut:#5f5433;--foco:#0b3fae;--borde:#1c150326;--rc:10px;--smp:#ffcb05;--smi:#1c1503;--smc:#d6202f}
 body{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:18px;color:var(--tinta);background:#fff}
 h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.035em}h2{font-size:clamp(38px,5.6vw,80px)}h3{letter-spacing:-.02em}
@@ -97,6 +103,7 @@ footer div:first-child{height:44px;background:linear-gradient(var(--am) 50%,var(
 <section class="gr" id="reservar"><img src="img/grupo.webp" width="1600" height="1067" alt="Grupo de amigos comiendo en una mesa larga" loading="lazy"><span class="fej">Foto de ejemplo. Aquí irá una de vuestro local</span><div class="w"><form id="f"><h2>Reserva tu mesa</h2><p style="margin-bottom:8px">Cumpleaños, grupos y partidos de la selección. Te confirmamos por WhatsApp.</p>
   <div class="fila"><label>Personas<select id="pers"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7 a 10</option><option>más de 10</option></select></label><label>Día<input id="dia" type="date" required></label><label>Hora<select id="hora"><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label></div><div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label><label>Comentarios<input id="com" placeholder="Celebración, trona, alergias"></label></div><button class="b" type="submit">Enviar reserva por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
 <section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours"></table><p class="nota">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">C/ de l'Escultor Josep Capuz, 39<br>46006 València</p><p>Busca la fachada roja con la pizarra en la puerta.</p><p>Teléfono: <a href="tel:+34635060135">635 06 01 35</a></p><p style="margin-top:22px"><a class="b" href="tel:+34635060135">Llamar</a></p></div></div></section>
+<div class="fija" data-oc="#f"><a class="b c" href="tel:+34635060135">Llamar</a><a class="b" href="#reservar">Reservar mesa</a></div>
 <footer><div aria-hidden="true"></div><div class="w"><span>Parceros Bar. C/ de l'Escultor Josep Capuz, 39, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
@@ -128,6 +135,7 @@ enviado($('f'),()=>`En la web real, esto abriría WhatsApp con la reserva ya esc
 }
 </script>
 <script>
+(()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
 (()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta),root=document.documentElement;
 const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
 const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.inert=true;
