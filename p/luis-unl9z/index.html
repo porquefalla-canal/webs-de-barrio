@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Luis Peluqueros</title>
 <meta name="description" content="Peluquería en Monteolivete, València. Pide cita online.">
-<meta name="claude:search" content="Propuesta de web para Luis Peluqueros, peluquería de Monteolivete en Valencia. Portada con una franja de poste de barbero en rojo, blanco y azul, fotos luminosas y los próximos huecos libres. Reserva por servicio, día y hora, galería de trabajos, tarifas, horario y dirección. Estilo limpio y seguro, en blanco, azul marino y rojo.">
+<meta name="claude:search" content="Propuesta de web para Luis Peluqueros, peluquería de Monteolivete en Valencia. Portada en la que el poste de barbero barre la pantalla al bajar y va cambiando de peinado, hasta los próximos huecos libres. Reserva por servicio, día y hora con precios, galería de trabajos, horario y dirección. Estilo limpio y seguro, en blanco, azul marino y rojo.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Propuesta de web para Luis Peluqueros">
 <meta property="og:description" content="Preparada por Webarri.">
@@ -59,22 +59,39 @@ body{overflow-x:clip}
 .fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
 .fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
 body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
-:root{color-scheme:light;--rojo:#d41f2c;--rojoo:#a81420;--azul:#173a78;--cielo:#e3edfa;--tinta:#11223f;--mut:#4d5d78;--foco:#173a78;--borde:#173a7830;--rc:2px;--smp:#e3edfa;--smi:#11223f;--smc:#d41f2c}
+/* menos cosas en el móvil: lo que ya está en los botones fijos no se repite, y las listas largas se despliegan */
+.pitch .co,.vermas{display:none}
+@media(max-width:860px){.pitch .lg{display:none}.pitch .co{display:inline}.pitch{font-size:13px}.pitch .w{padding-block:7px}.pitch span{gap:0}}
+@media(max-width:860px) and (min-height:480px){body:has(.fija) .dup{display:none!important}}
+@media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
+.vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
+@media(max-width:380px){.pitch{font-size:12px}}
+:root{color-scheme:light;--rojo:#d41f2c;--rojoo:#a81420;--azul:#173a78;--cielo:#e3edfa;--tinta:#11223f;--mut:#4d5d78;--foco:#173a78;--borde:#173a7830;--rc:2px;--smp:#e3edfa;--smi:#11223f;--smc:#d41f2c;--hh:78px}
 body{font-family:Archivo,system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3{font-weight:800;font-stretch:118%;line-height:.98;letter-spacing:-.035em}h2{font-size:clamp(34px,4.7vw,66px)}h3{letter-spacing:-.02em}
 .b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:2px;background:var(--rojo);color:#fff;font-weight:700;font-stretch:108%;text-decoration:none}.b:hover{background:var(--rojoo)}.b.c{background:#fff;color:var(--azul);box-shadow:inset 0 0 0 2px var(--azul)}.b:disabled{background:#8f9cb3;cursor:default}
 .palo{background:repeating-linear-gradient(-45deg,var(--rojo) 0 22px,#fff 22px 44px,var(--azul) 44px 66px,#fff 66px 88px);background-size:124.45px 124.45px}
 .pitch{background:var(--azul);color:#fff}
-header{background:#fff;position:sticky;top:0;z-index:20}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:78px}
+header{background:#fff;position:sticky;top:0;z-index:20}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
 .logo{font-weight:900;font-stretch:125%;font-size:23px;letter-spacing:-.045em;text-decoration:none}
 nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{color:var(--rojo)}nav .cta{min-height:48px;padding:0 22px}
-.hero{display:grid;grid-template-columns:minmax(0,1.02fr) 62px minmax(0,1fr);min-height:min(740px,calc(100svh - 116px));background:var(--cielo)}
-.hero .t{padding:clamp(30px,5vw,76px) clamp(20px,4vw,64px) clamp(30px,5vw,76px) max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2));align-self:center}
-.hero h1{font-size:clamp(44px,6.1vw,92px);line-height:.92}
-.hero p{font-size:clamp(18px,1.5vw,21px);margin:20px 0 24px;max-width:36ch}
-.palo.v{animation:gira 5s linear infinite}@keyframes gira{to{background-position:0 -124.45px}}
-.hero figure{position:relative;min-height:320px}.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 40%}
-.pron{margin-top:22px;padding-top:20px;border-top:2px solid var(--azul)}.pron strong{display:block;margin-bottom:10px}.pron div{display:flex;flex-wrap:wrap;gap:8px}.pron button{min-height:50px;border:0;padding:0 17px;background:#fff;font-weight:700}.pron button:hover{background:var(--azul);color:#fff}
+html{scroll-padding-top:calc(var(--hh) - 1px)}
+/* portada: el poste de barbero barre la pantalla y cambia el peinado */
+.esc{position:relative;overflow:clip;background:var(--cielo);height:min(720px,calc(100svh - var(--hh)));min-height:560px}
+.tela{position:absolute;inset:0 0 0 34%;overflow:hidden}.tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.tela img+img{visibility:hidden}.f0{object-position:60% 40%}.f1{object-position:46% 40%}.f2{object-position:50% 34%}.f3{object-position:50% 24%}
+.pan{position:absolute;inset:0;background:var(--cielo);clip-path:polygon(0 0,calc(48% + var(--s)) 0,calc(48% - var(--s)) 100%,0 100%)}
+.esc{--bw:clamp(64px,7.4vw,118px);--s:60px}
+.barra{position:absolute;top:-2%;height:104%;left:48%;margin-left:calc(var(--bw)/-2);width:var(--bw);overflow:hidden;transform:skewX(calc(-1*var(--sk,10deg)));border-inline:6px solid #fff;z-index:2}
+.barra i{position:absolute;inset:-140px 0}
+.txt{position:absolute;inset:0;width:calc(48% - var(--s) - var(--bw)/2);padding-left:var(--g);z-index:3;--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2))}
+.txt>*{position:absolute;left:var(--g);right:0;top:50%;translate:0 -50%}
+.txt{container-type:inline-size}.hero h1{font-size:clamp(36px,min(5.3vw,11.5svh,16.4cqi),88px);line-height:.94}.hero h1+p{font-size:clamp(18px,1.5vw,21px);margin:18px 0 24px;max-width:32ch}
+.pas{visibility:hidden}.pas li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;padding:.07em 0;font:800 clamp(36px,min(5vw,11svh,14.6cqi),84px)/1.02 Archivo;font-stretch:118%;letter-spacing:-.045em}.pas small{font:600 clamp(16px,1.5vw,21px)/1.2 Archivo;letter-spacing:0;color:var(--mut);white-space:nowrap}
+.lib{position:absolute;left:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2));bottom:clamp(20px,5svh,46px);z-index:4;visibility:hidden}.lib strong{display:block;font-size:19px;margin-bottom:10px}#pron{display:flex;flex-wrap:wrap;gap:8px}#pron button{min-height:54px;border:0;padding:0 18px;background:var(--rojo);color:#fff;font-weight:700;border-radius:2px;font-size:18px}#pron button:hover{background:var(--rojoo)}
+.hero .fej{z-index:1}
+.viva .hero{height:calc((100svh - var(--hh))*4.5)}.viva .esc{position:sticky;top:var(--hh);height:calc(100svh - var(--hh));min-height:0;max-height:none}
+.viva .pas li{opacity:.2;transition:opacity .35s}.viva .pas li.on{opacity:1}.viva .pas{top:42%}
 .dat{border-bottom:1px solid var(--borde)}.dat .w{display:grid;grid-template-columns:auto 1fr 1fr;gap:16px clamp(24px,5vw,80px);padding-block:26px;align-items:center}.dat b{font-weight:800;font-stretch:118%;font-size:21px;display:block}.dat .n{display:flex;align-items:center;gap:16px}.dat .n i{font:900 60px/1 Archivo;font-stretch:120%;letter-spacing:-.05em;color:var(--rojo)}
 .res{padding-block:clamp(56px,8vw,116px)}.res .g{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:clamp(26px,5vw,70px);margin-top:32px;align-items:start}
 .res fieldset{padding-bottom:32px}.res legend{font-weight:800;font-stretch:118%;font-size:22px;letter-spacing:-.02em;padding-bottom:12px}
@@ -84,23 +101,34 @@ nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-wei
 :is(.dias,.horas) :disabled{opacity:.4;text-decoration:line-through;cursor:default}.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:12px}.horas button{min-height:48px;border:0;background:var(--cielo);font-weight:700;border-radius:2px}
 .cita{border:2px solid var(--azul);position:sticky;top:98px}.cita .palo{height:16px}.cita .i{padding:clamp(20px,2.6vw,32px)}.cita h3{font-size:28px;margin-bottom:12px}.cita .fr{font-size:20px;line-height:1.4;margin-bottom:18px}.cita .b{width:100%}.nota{color:var(--mut);font-size:15px;margin-top:16px}
 .gal{background:var(--cielo);padding-block:clamp(56px,8vw,116px)}.gal .w>p{font-size:19px;margin-top:12px}.gal .g{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,20vw,270px);gap:12px;margin-top:30px}.gal figure{position:relative;overflow:hidden}.gal img{width:100%;height:100%;object-fit:cover}.gal .a{grid-area:span 2/span 2}.gal .l{grid-column:span 2}
-.tar{padding-block:clamp(56px,8vw,116px)}.tar .g{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,60px);margin-top:32px}.tar h3{font-size:22px;padding-bottom:12px;border-bottom:4px solid var(--rojo)}.tar li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--borde)}.tar li b{white-space:nowrap;font-weight:800}
 .vis{background:var(--cielo);padding-block:clamp(56px,8vw,116px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:22px}.dir{font-weight:700;font-stretch:112%;font-size:clamp(23px,2.5vw,33px);line-height:1.2;letter-spacing:-.025em;margin-bottom:14px}.hoy td{font-weight:800;color:var(--rojoo)}
 footer .palo{height:22px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding-block:24px;font-size:15px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.palo.v{height:26px;grid-row:2;animation-name:gira2}@keyframes gira2{to{background-position:124.45px 0}}.hero figure{grid-row:1;height:64vw;max-height:440px}.hero .t{padding-inline:clamp(18px,4.5vw,60px)}.res .g,.tar .g,.vis .w{grid-template-columns:minmax(0,1fr)}.dat .w{grid-template-columns:1fr}.cita{position:static}.gal .g{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw}nav{gap:8px}}
+@media(max-width:860px){:root{--hh:68px}.res .g,.vis .w{grid-template-columns:minmax(0,1fr)}.dat .w{grid-template-columns:1fr;padding-block:18px}.dat .w>div:not(.n){display:none}.cita{position:static}.gal .g{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw}.gal .l{display:none}nav{gap:8px}
+.esc{--bw:76px;--s:34px;height:auto;min-height:0;display:flex;flex-direction:column}.pan{display:none}.txt{position:relative;inset:auto;width:auto;padding:0}.txt>*{position:relative;left:auto;right:auto;top:auto;translate:none;padding:20px clamp(18px,4.5vw,60px) 20px}.txt .pas,.lib{display:none}.tela{position:relative;inset:auto;height:min(92vw,560px);border-top:0}.barra{display:none}
+.hero h1{font-size:clamp(34px,min(10.6vw,7svh),64px)}.hero h1+p{font-size:17px;margin:10px 0 0}.hero h1+p+.bs{margin-top:16px}
+.viva .esc{display:block}.viva .txt{position:absolute;inset:0 0 auto;z-index:3}.viva .txt>*{position:absolute;inset:0 0 auto}.viva .txt .pas{display:block;top:0;padding-block:14px 14px}.viva .barra{display:block;top:var(--pt,170px);height:auto;bottom:0}
+.viva .pas li{font-size:clamp(28px,min(9.6vw,5.4svh),54px);flex-wrap:nowrap;justify-content:space-between}.viva .pas small{font-size:16px}
+.viva .tela{position:absolute;inset:var(--pt,170px) 0 0;height:auto}
+.viva .lib{display:block;left:clamp(14px,4vw,40px);right:clamp(14px,4vw,40px);bottom:calc(88px + env(safe-area-inset-bottom));background:#fff;padding:14px 16px 16px}#pron button{flex:1 1 0;padding:0 8px;font-size:17px}
+.hero .fej{bottom:auto;top:10px;right:10px;font-size:11.5px}}
 @media(max-width:480px){.logo{font-size:18px}nav .cta{padding:0 14px;font-size:16px}}
 </style>
 </head>
 <body>
-<div class="pitch"><div class="w"><span><b>Propuesta de web para Luis Peluqueros</b>, preparada por Webarri</span><span>Servicios, precios, horario y fotos de ejemplo</span></div></div>
-<header><div class="w"><a class="logo" href="#inicio">Luis Peluqueros</a><nav aria-label="Principal"><a href="#trabajos">Trabajos</a><a href="#tarifas">Tarifas</a><a href="#visitanos">Horario</a><a class="b cta" href="#reservar">Pedir cita</a></nav></div></header>
-<section class="hero" id="inicio"><div class="t"><h1>Tu peluquería de siempre, con cita en un minuto</h1><p>Elige servicio, día y hora desde el móvil. También de noche y en domingo.</p><div class="bs"><a class="b" href="#reservar">Pedir cita</a></div><div class="pron"><strong>Lo primero que queda libre</strong><div id="pron"></div></div></div><div class="palo v" aria-hidden="true"></div><figure><img src="img/hero.webp" width="1500" height="1001" alt="Peluquera secando y peinando a un cliente en un salón luminoso" fetchpriority="high"><figcaption class="fej">Foto de ejemplo. Aquí irá una de vuestro local</figcaption></figure></section>
+<div class="pitch"><div class="w"><span><b>Propuesta <span class="lg">de web </span>para Luis Peluqueros</b><span class="lg">, preparada por Webarri</span><span class="co">, con datos de ejemplo</span></span><span class="lg">Servicios, precios, horario y fotos de ejemplo</span></div></div>
+<header><div class="w"><a class="logo" href="#inicio">Luis Peluqueros</a><nav aria-label="Principal"><a href="#trabajos">Trabajos</a><a href="#visitanos">Horario</a><a class="b cta" href="#reservar">Pedir cita</a></nav></div></header>
+<section class="hero" id="inicio"><div class="esc" id="esc">
+  <div class="tela" id="tela"><img class="f0" src="img/h0.webp" width="1600" height="1068" alt="Peluquera secando y peinando a un cliente en un salón luminoso" fetchpriority="high"><img class="f1" src="img/h1.webp" width="1500" height="1000" alt=""><img class="f2" src="img/h2.webp" width="1300" height="1950" alt=""><img class="f3" src="img/h3.webp" width="1300" height="1954" alt=""><span class="fej">Fotos de ejemplo</span></div>
+  <div class="pan" aria-hidden="true"></div><div class="barra" id="barra" aria-hidden="true"><i class="palo" id="rayas"></i></div>
+  <div class="txt"><div class="t" id="tit"><h1>Tu peluquería de siempre</h1><p>Y la cita, en un minuto desde el móvil. También de noche y en domingo.</p><div class="bs"><a class="b dup" href="#reservar">Pedir cita</a></div></div>
+  <ul class="pas" id="pas"><li>Corte <small>desde 12 €</small></li><li>Color <small>desde 25 €</small></li><li>Recogido <small>45 €</small></li></ul></div>
+  <div class="lib" id="lib"><strong>Lo primero que queda libre</strong><div id="pron"></div></div>
+</div></section>
 <section class="dat"><div class="w"><div class="n"><i>4,9</i><span><b>En Google</b>con 156 reseñas</span></div><div><b>Carrer de Lluís Oliag, 34</b>Monteolivete, València</div><div><b><a href="tel:+34963333591">963 33 35 91</a></b>También por teléfono, si lo prefieres</div></div></section>
-<section class="res" id="reservar"><div class="w"><h2>Pide tu cita</h2><div class="g"><div id="pasos"><fieldset><legend>Qué te hacemos</legend><div class="sv" id="svc"></div></fieldset><fieldset><legend>Qué día y a qué hora</legend><div class="dias" id="days"></div><div class="horas" id="slots"></div></fieldset></div>
+<section class="res" id="reservar"><div class="w"><h2>Pide tu cita</h2><div class="g"><div id="pasos"><fieldset><legend>Qué te hacemos</legend><div class="sv corta4" id="svc" data-mas="Ver los 9 servicios"></div></fieldset><fieldset><legend>Qué día y a qué hora</legend><div class="dias" id="days"></div><div class="horas" id="slots"></div></fieldset></div>
   <aside class="cita" aria-live="polite"><div class="palo" aria-hidden="true"></div><div class="i"><h3>Tu cita</h3><p class="fr" id="frase"></p><form id="f"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label><button class="b" id="go" type="submit" disabled>Elige una hora</button><div class="ok" role="status"></div></form><p class="nota">Es una propuesta: no se guarda ninguna reserva.</p></div></aside></div></div></section>
-<section class="gal" id="trabajos"><div class="w"><h2>Trabajos del salón</h2><p>Cortes, color y peinados hechos aquí.</p><div class="g"><figure class="a"><img src="img/g1.webp" width="1000" height="1091" alt="Peluquero cortando el pelo a un cliente con barba" loading="lazy"></figure><figure><img src="img/g2.webp" width="700" height="1049" alt="Lavado de pelo en el salón" loading="lazy"></figure><figure><img src="img/g3.webp" width="700" height="764" alt="Corte de pelo corto con degradado" loading="lazy"></figure><figure><img src="img/g4.webp" width="700" height="764" alt="Secado con cepillo y secador" loading="lazy"></figure><figure><img src="img/g5.webp" width="700" height="871" alt="Ondas hechas con tenacilla" loading="lazy"></figure></div><p class="nota">Fotos de ejemplo. Aquí irán las de vuestros trabajos, y las cambiáis desde el móvil.</p></div></section>
-<section class="tar" id="tarifas"><div class="w"><h2>Tarifas</h2><div class="g" id="menu"></div><p class="nota">Servicios y precios de ejemplo. Se cambian por los vuestros.</p></div></section>
-<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours"></table><p class="nota">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de Lluís Oliag, 34<br>46006 València</p><p>Teléfono: <a href="tel:+34963333591">963 33 35 91</a></p><p style="margin-top:22px"><a class="b" href="#reservar">Pedir cita</a></p></div></div></section>
+<section class="gal" id="trabajos"><div class="w"><h2>Trabajos del salón</h2><div class="g"><figure class="a"><img src="img/g1.webp" width="1000" height="1091" alt="Peluquero cortando el pelo a un cliente con barba" loading="lazy"></figure><figure><img src="img/g2.webp" width="700" height="1049" alt="Lavado de pelo en el salón" loading="lazy"></figure><figure><img src="img/g3.webp" width="700" height="764" alt="Corte de pelo corto con degradado" loading="lazy"></figure><figure><img src="img/g4.webp" width="700" height="764" alt="Secado con cepillo y secador" loading="lazy"></figure><figure><img src="img/g5.webp" width="700" height="871" alt="Ondas hechas con tenacilla" loading="lazy"></figure></div><p class="nota">Fotos de ejemplo. Aquí irán vuestros trabajos.</p></div></section>
+<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de Lluís Oliag, 34<br>46006 València</p><p>Teléfono: <a href="tel:+34963333591">963 33 35 91</a></p><p class="dup" style="margin-top:22px"><a class="b" href="#reservar">Pedir cita</a></p></div></div></section>
 <div class="fija" data-oc="#reservar"><a class="b c" href="tel:+34963333591">Llamar</a><a class="b" href="#reservar">Pedir cita</a></div>
 <footer><div class="palo" aria-hidden="true"></div><div class="w"><span>Luis Peluqueros. Carrer de Lluís Oliag, 34, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
 <script>
@@ -115,10 +143,19 @@ const estado=H=>{const ay=H[(dsem+6)%7];for(const[,b]of ay)if(b>24&&horaN<b-24)r
  for(const[a,b]of H[dsem])if(horaN>=a&&horaN<b)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
  for(const[a]of H[dsem])if(horaN<a)return{ab:false,t:`Abre hoy a las ${hh(a)}`};
  for(let i=1;i<8;i++){const d=H[(dsem+i)%7];if(d.length)return{ab:false,t:`Cerrado. Abre ${i===1?'mañana':'el '+DIAS[((dsem+i)%7+1)%7]} a las ${hh(d[0][0])}`}}return{ab:false,t:'Cerrado'}};
-const horario=(H,el)=>{el.innerHTML='<tbody>'+H.map((d,i)=>`<tr${i===dsem?' class="hoy"':''}><td>${May(DIAS[(i+1)%7])}${i===dsem?', hoy':''}</td><td>${d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado'}</td></tr>`).join('')+'</tbody>'};
+const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado',D=i=>DIAS[(i+1)%7],fila=(n,t,c)=>`<tr${c?' class="hoy"':''}><td>${n}</td><td>${t}</td></tr>`;let o='';
+ if(el.classList.contains('junto')){o=fila('Hoy, '+D(dsem),f(H[dsem]),1);for(let i=0;i<7;){let j=i;while(j<6&&f(H[j+1])===f(H[i]))j++;o+=fila(May(D(i))+(j>i?(j===i+1?' y ':' a ')+D(j):''),f(H[i]));i=j+1}}
+ else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
 const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
 const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
 const fecha=v=>v?v.split('-').reverse().join('/'):'';
+/* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
+const bajada=(H,E,pinta,monta,quita)=>{const mq=matchMedia('(prefers-reduced-motion:reduce)');let on=false,obj=0,act=-1,raf=0,t0=0;
+const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
+const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
+const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q)quita()}if(on)monta();lee()};
+addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
 const SV=[["corte","Corte","Corte y peinado",45,28],["cortec","Corte","Corte caballero",30,16],["infantil","Corte","Corte infantil",30,12],["color","Color","Color raíz",90,42],["mechas","Color","Mechas balayage",150,85],["brillo","Color","Baño de brillo",45,25],["peinado","Peinado y barba","Recogido para evento",60,45],["hidra","Peinado y barba","Tratamiento hidratante",30,20],["barba","Peinado y barba","Arreglo de barba",30,10]].map(([id,c,n,m,p])=>({id,c,n,m,p}));
 const T=[[10,20],[10,20],[10,20],[10,21],[9,15]],HR={2:T[0],3:T[1],4:T[2],5:T[3],6:T[4]};
 const hoy=new Date(ahora);hoy.setHours(0,0,0,0);const DAYS=[...Array(14)].map((_,i)=>{const d=new Date(hoy);d.setDate(d.getDate()+i);return d});
@@ -127,7 +164,7 @@ const ocup=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%997;return h%5<
 const libres=(d,svc)=>{const r=HR[d.getDay()];if(!r)return[];const m=SV.find(x=>x.id===svc).m,o=[];for(let t=r[0]*60;t+m<=r[1]*60;t+=30){const l=hh(t/60);o.push([l,(iso(d)===iso(hoy)&&t<=horaN*60+20)||ocup(iso(d)+l)])}return o};
 S.day=iso(DAYS.find(d=>libres(d,S.svc).some(x=>!x[1])));
 const cuando=d=>{const n=Math.round((d-hoy)/864e5);return n===0?'Hoy':n===1?'Mañana':May(DIAS[d.getDay()])+' '+d.getDate()};
-{const o=[];for(const d of DAYS)for(const[l,off]of libres(d,"corte"))if(!off&&o.length<4&&o.filter(x=>x[0]===d).length<2)o.push([d,l]);$('pron').innerHTML=o.map(([d,l])=>`<button type="button" data-d="${iso(d)}" data-t="${l}">${cuando(d)}, ${l}</button>`).join('')}
+{const o=[];for(const d of DAYS)for(const[l,off]of libres(d,"corte"))if(!off&&o.length<2&&o.filter(x=>x[0]===d).length<1)o.push([d,l]);$('pron').innerHTML=o.map(([d,l])=>`<button type="button" data-d="${iso(d)}" data-t="${l}">${cuando(d)}, ${l}</button>`).join('')}
 const draw=()=>{$('svc').innerHTML=SV.map(s=>`<button type="button" aria-pressed="${S.svc===s.id}" data-svc="${s.id}"><span>${esc(s.n)}</span><small>${s.m} minutos</small><b>${s.p} €</b></button>`).join('');
  const sc=$('days').scrollLeft;$('days').innerHTML=DAYS.map(d=>`<button type="button" data-day="${iso(d)}" aria-pressed="${S.day===iso(d)}"${HR[d.getDay()]?'':' disabled'} aria-label="${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}">${May(DIAS[d.getDay()].slice(0,3))}<b>${d.getDate()}</b>${MESES[d.getMonth()].slice(0,3)}</button>`).join('');$('days').scrollLeft=sc;
  const d=DAYS.find(x=>iso(x)===S.day),h=libres(d,S.svc);if(S.time&&!h.some(x=>x[0]===S.time&&!x[1]))S.time=null;
@@ -136,7 +173,21 @@ const draw=()=>{$('svc').innerHTML=SV.map(s=>`<button type="button" aria-pressed
  $('go').disabled=!S.time;$('go').textContent=S.time?'Reservar esta cita':'Elige una hora'};
 $('pasos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.svc)S.svc=D.svc;if(D.day){S.day=D.day;S.time=null}if(D.t)S.time=D.t;document.querySelector('.cita .ok').style.display='none';draw()};
 $('pron').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.svc='corte';S.day=b.dataset.d;S.time=b.dataset.t;draw();$('reservar').scrollIntoView()};
-$('menu').innerHTML=[...new Set(SV.map(s=>s.c))].map(c=>`<div><h3>${c}</h3><ul>${SV.filter(s=>s.c===c).map(s=>`<li><span>${esc(s.n)}</span><b>${s.p} €</b></li>`).join('')}</ul></div>`).join('');
+/* Portada: el poste va y viene, y cada pasada deja un peinado nuevo */
+{const te=$('tela'),ba=$('barra'),ra=$('rayas'),T=$('tit'),P=$('pas'),L=$('lib'),E=$('esc'),im=[...te.querySelectorAll('img')],li=[...P.children],mv=matchMedia('(max-width:860px)');
+/* pasadas: tramo de la bajada y foto que deja */
+const V=[[.05,.22,1],[.3,.47,2],[.55,.72,3],[.8,.95,0]],Z=[0,1,2,3,0];let W=0,A=0,s=0,x0=0,x1=0,d0=0,off=0;
+bajada($('inicio'),E,p=>{let k=V.findIndex(v=>p<v[1]);if(k<0)k=V.length;const v=V[k],u=v?su(tr(p,v[0],v[1])):0,ida=k%2===0,c=ida?x0+(x1-x0)*u:x1+(x0-x1)*u,X=c-off,q=v&&u>0;
+ im.forEach((m,i)=>{const nueva=q&&i===v[2],fija=i===Z[k];m.style.visibility=nueva||fija?'visible':'hidden';m.style.zIndex=0;m.style.clipPath=nueva?ida?`polygon(0 0,${X+s}px 0,${X-s}px 100%,0 100%)`:`polygon(${X+s}px 0,100% 0,100% 100%,${X-s}px 100%)`:fija&&q?ida?`polygon(${X+s}px 0,100% 0,100% 100%,${X-s}px 100%)`:`polygon(0 0,${X+s}px 0,${X-s}px 100%,0 100%)`:'none'});
+ const m=mv.matches,dy=m?d0*(1-su(tr(p,.03,.15))):0;ba.style.transform=`translate3d(${c-x0}px,${dy}px,0) skewX(${-Math.atan(2*s/A)}rad)`;ra.style.transform=`translate3d(0,${(c*.55)%124.45}px,0)`;
+ const a=su(tr(p,.03,.12)),b=su(tr(p,.09,.17));
+ T.style.cssText=`opacity:${1-a};transform:translate3d(0,${-40*a}px,0);visibility:${a>.98?'hidden':'visible'}`;P.style.cssText=`opacity:${b};transform:translate3d(0,${28*(1-b)}px,0);visibility:${b>.02?'visible':'hidden'}`;
+ [.12,.36,.61].forEach((t,i)=>li[i].classList.toggle('on',p>=t));const o=su(tr(p,.88,.97));L.style.cssText=`opacity:${o};transform:translate3d(0,${24*(1-o)}px,0);visibility:${o>.02?'visible':'hidden'}`;
+ te.style.transform=m?`translate3d(0,${dy}px,0)`:''},
+()=>{const m=mv.matches;W=E.offsetWidth;const cs=getComputedStyle(E);s=parseFloat(cs.getPropertyValue('--s'));const bw=ba.offsetWidth;
+ if(m){E.style.setProperty('--pt',P.offsetHeight+'px');d0=Math.max(0,T.offsetHeight-P.offsetHeight);off=0;A=E.offsetHeight-P.offsetHeight;x0=bw*.62;x1=W+s+bw}else{off=te.offsetLeft;A=E.offsetHeight;x0=W*.48;x1=W+s+bw}
+ ba.style.left=x0+'px';E.style.setProperty('--sk',Math.atan(2*s/A)+'rad')},
+()=>{for(const n of[E,te,ba,ra,T,P,L,...im])n.removeAttribute('style')})}
 horario([[],[T[0]],[T[1]],[T[2]],[T[3]],[T[4]],[]],$('hours'));draw();
 enviado($('f'),()=>{const d=DAYS.find(x=>iso(x)===S.day);return`Gracias, ${$('nombre').value.trim()}. En la web real tu cita del ${DIAS[d.getDay()]} ${d.getDate()} a las ${S.time} quedaría guardada y te llegaría un recordatorio por WhatsApp. En esta propuesta no se guarda nada.`});
 }
@@ -152,6 +203,8 @@ if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getA
 document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
 btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
+
+for(const l of document.querySelectorAll('[data-mas]')){const b=document.createElement('button'),n=+(l.className.match(/corta(\d)/)||[0,99])[1];b.type='button';b.className='vermas';b.textContent=l.dataset.mas;b.onclick=()=>{l.classList.add('abierta');b.hidden=true;l.children[n]&&(l.children[n].querySelector('button')||l.children[n]).focus?.({preventScroll:true})};l.after(b);const v=()=>{b.hidden=l.classList.contains('abierta')||l.children.length<=n};new MutationObserver(v).observe(l,{childList:true});v()}
 </script>
 </body>
 </html>
