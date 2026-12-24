@@ -94,7 +94,7 @@ nav{display:flex;gap:26px;align-items:center}nav a{text-decoration:none;font-wei
 .ramo>.fl{inset:auto;left:28.371%;top:68.132%;height:auto;transform-origin:50% 0;transform:rotate(var(--a)) translateY(calc(var(--d)*-1*var(--u))) scale(var(--e))}
 .ramo .fr{z-index:12}
 /* portada */
-.hero{position:relative;background:var(--hort)}.esc{--alt:clamp(500px,calc(100svh - var(--hh) - 92px),900px);--k:min(calc(var(--alt)/1430),.0387vw);--iz:max(var(--g),calc(50vw - 620px));--ti:clamp(44px,calc((100vw - var(--k)*1500 - var(--iz))/5.8),120px);position:relative;overflow:hidden;height:var(--alt);background:var(--hort)}
+.hero{position:relative;background:var(--hort)}.esc{--alt:clamp(500px,calc(100svh - var(--hh) - var(--bd,0px) - 92px),900px);--k:min(calc(var(--alt)/1430),.0387vw);--iz:max(var(--g),calc(50vw - 620px));--ti:clamp(44px,calc((100vw - var(--k)*1500 - var(--iz))/5.8),120px);position:relative;overflow:hidden;height:var(--alt);background:var(--hort)}
 .esc .ramo{--rw:calc(var(--k)*1780);right:0;top:calc((var(--alt) - var(--k)*1430)*.55 - var(--k)*40);z-index:2}
 .gira{position:absolute;left:36.05%;top:40.1%;width:24.7%;aspect-ratio:1;translate:-50% -50%}.gira img{width:100%;filter:drop-shadow(0 6px 8px #12301f66)}
 .t{position:absolute;left:max(var(--g),calc(50vw - 620px));top:50%;translate:0 -52%;width:min(46vw,640px);z-index:3}.t h1{font-size:var(--ti);line-height:.94}.t p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:29ch;margin-top:20px}
@@ -136,7 +136,7 @@ nav{display:flex;gap:26px;align-items:center}nav a{text-decoration:none;font-wei
 footer{background:var(--hoja);color:#fff;padding-block:34px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}footer b{font:400 22px "Abril Fatface",serif}
 @media(max-width:1100px){.fec{grid-template-columns:1fr 1fr}.fec>img{display:none}nav{gap:18px}.tuyo .w{grid-template-columns:minmax(0,.8fr) minmax(0,500px)}}
 @media(max-width:860px){.t .lg{display:none}:root{--hh:66px}nav{gap:8px}.logo{font-size:25px}
-.esc{--alt:max(430px,calc(100svh - var(--hh) - 128px - env(safe-area-inset-bottom)));--k:calc((var(--alt) - var(--tx,190px))/1265)}
+.esc{--alt:max(430px,calc(100svh - var(--hh) - var(--bd,0px) - 128px - env(safe-area-inset-bottom)));--k:calc((var(--alt) - var(--tx,190px))/1265)}
 .esc .ramo{right:auto;left:calc(50vw - var(--k)*625);top:auto;bottom:calc(var(--k)*-375)}
 .t{top:0;translate:none;width:auto;right:var(--g);left:var(--g);padding-top:clamp(8px,2svh,20px)}.t h1{font-size:clamp(40px,min(12.6vw,8.6svh),70px)}.t p{font-size:17px;margin-top:10px;max-width:none}
 .hero .fej{left:auto;right:8px;bottom:8px;font-size:11.5px}
@@ -154,7 +154,7 @@ footer{background:var(--hoja);color:#fff;padding-block:34px}footer .w{display:fl
 </style>
 </head>
 <body>
-<div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap"><span>Web de ejemplo hecha por Webarri</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">Volver a Webarri</a></div>
+<style>:root{--bd:40px}</style><div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap"><span>Ejemplo hecho por Webarri</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">Volver a Webarri</a></div>
 <header id="cab"><div class="w"><a class="logo" href="#inicio">Siete Tallos</a><nav aria-label="Principal"><a href="#ramos">Ramos y plantas</a><a href="#tuyo">Haz tu ramo</a><a href="#fechas">Fechas</a><a href="#visitanos">Horario</a><a class="b cta" href="#encargo" data-t="Encargar un ramo">Encargar</a></nav></div></header>
 <section class="hero" id="inicio"><div class="esc" id="esc">
   <div class="ramo"><img src="img/ramo.webp" width="1780" height="1820" srcset="img/ramom.webp 1000w, img/ramo.webp 1780w" sizes="(max-width:860px) 90vw, 70vw" alt="Una mano ofrece un ramo envuelto en papel kraft, con girasol, peonía, rosa, dalia, tulipán, margarita y lirio" fetchpriority="high"><div class="gira va" id="va"><img src="img/rueda.webp" width="560" height="560" alt=""></div></div>

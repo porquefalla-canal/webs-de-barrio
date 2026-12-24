@@ -90,7 +90,7 @@ header .w{display:flex;justify-content:space-between;align-items:center;gap:14px
 nav{display:flex;gap:26px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}nav .cta{min-height:48px;padding:0 24px}
 /* portada: a un lado el color, al otro la mano */
 .hero{position:relative;background:var(--pis)}
-.esc{position:relative;overflow:hidden;height:clamp(500px,calc(100svh - var(--hh) - 92px),900px);display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+.esc{position:relative;overflow:hidden;height:clamp(500px,calc(100svh - var(--hh) - var(--bd,0px) - 92px),900px);display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
 .bote{position:absolute;z-index:3;left:46%;bottom:22px;height:min(38svh,27vw,400px);aspect-ratio:440/1111;translate:-50% 0}.bote img{width:100%;filter:drop-shadow(0 16px 12px #34091b73)}
 .res,.bon,.vis{position:relative;overflow-x:clip}.rd{--som:#34091b59}
 .res .cab{--d:clamp(50px,4.8vw,76px);position:relative;padding-right:calc(var(--d)*1.5)}.res .rd{--ar:.396;--b:.4;left:calc(100% - var(--d)*.6);top:calc(100% - var(--d)*1.02)}
@@ -136,7 +136,7 @@ footer{background:var(--tinta);color:#fff;padding-block:34px}footer .w{display:f
 @media(max-width:1100px){nav{gap:18px}.res>.w{grid-template-columns:minmax(0,1fr) minmax(0,380px)}.li button{grid-template-columns:84px minmax(0,1fr) auto 46px;gap:0 14px}.li img{width:84px;height:68px}.li [aria-pressed=true]{background:linear-gradient(90deg,#0000 84px,#f3f7dd 84px)}.li h3{font-size:21px}}
 @media(min-width:861px) and (max-width:1000px){.res>.w{grid-template-columns:minmax(0,1fr) minmax(0,340px)}.li h3{font-size:18.5px}}
 @media(max-width:860px){:root{--hh:66px}nav{gap:8px}.logo{font-size:25px}
-.esc{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:max(430px,calc(100svh - var(--hh) - 128px - env(safe-area-inset-bottom)))}
+.esc{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:max(430px,calc(100svh - var(--hh) - var(--bd,0px) - 128px - env(safe-area-inset-bottom)))}
 .pan>div{padding:14px var(--g) 18px;align-content:center}.pan h1{font-size:clamp(46px,min(15.4vw,10svh),84px)}.pan p{font-size:17px;margin-top:10px;max-width:none}
 .bote{left:auto;right:18px;bottom:14px;height:min(25svh,52vw);translate:none}.hero .fej{right:auto;left:8px;bottom:8px;font-size:11.5px}
 .res{padding-top:32px}.res .cab{--d:clamp(36px,10.5vw,58px);padding-right:0}.res .rd{--b:1;left:calc(100% - var(--d)*.6);top:calc(var(--d)*.62)}.bon h2{--d:clamp(80px,24vw,130px);padding-right:0}.bon .rd{left:calc(100% - var(--d)*.32);top:calc(var(--d)*-.56)}
@@ -153,7 +153,7 @@ footer{background:var(--tinta);color:#fff;padding-block:34px}footer .w{display:f
 </style>
 </head>
 <body>
-<div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap"><span>Web de ejemplo hecha por Webarri</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">Volver a Webarri</a></div>
+<style>:root{--bd:40px}</style><div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap"><span>Ejemplo hecho por Webarri</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">Volver a Webarri</a></div>
 <header><div class="w"><a class="logo" href="#inicio">Media Hora</a><nav aria-label="Principal"><a href="#tiempo">Tratamientos</a><a href="#colores">Colores</a><a href="#bonos">Bonos</a><a href="#visitanos">Horario</a><a class="b cta" href="#cita" data-t="Reservar cita">Reservar</a></nav></div></header>
 <section class="hero" id="inicio"><div class="esc">
   <div class="pan"><div><h1>Media hora para ti</h1><p>Uñas, cejas, piel y masaje, según el rato que tengas.</p><div class="bs dup"><a class="b" href="#tiempo">Reservar</a></div></div></div>
