@@ -255,16 +255,18 @@ mete=(k,v)=>{const s=JSON.stringify(v);try{localStorage.setItem(k,s);return loca
 /* precio positivo, con coma o punto y hasta dos decimales: devuelve «17.50», o vacío si no lo es */
 const precio=s=>{const m=String(s??'').replace(/[€\s]/g,'').replace(',','.');return/^\d{1,3}(\.\d{1,2})?$/.test(m)&&+m>0?m:''};
 const minu=h=>{const[a,b]=h.split(':');return a*60+ +b};
+/* ¿ya no se llega a esa hora? El margen se cuenta con los segundos, igual que en Google: a las 12:00:00 aún se pide para las 13:00; a las 12:00:01, no */
+const tarde=(dia,h)=>{const n=mad(),hoy=iso(n);return dia<hoy||dia===hoy&&minu(h)*60<n.getHours()*3600+n.getMinutes()*60+n.getSeconds()+CX.antes*60};
 const mas=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return iso(x)};
 /* en modo muestra hace de Google, con lo guardado en este móvil */
 const muestra=d=>{const hoy=iso(mad()),B=mira(CAJA,{menus:[],reservas:[],cierres:[]}),no=(e,m)=>({ok:false,error:e,...m});B.reservas=B.reservas.filter(r=>r.dia>=hoy);const viva=r=>r.estado!=='Cancelada',caben=(dia,hora)=>CX.caben-B.reservas.filter(r=>viva(r)&&r.dia===dia&&r.hora===hora).reduce((s,r)=>s+r.personas,0);
 const panel=()=>({ok:true,hoy,menus:B.menus,cierres:B.cierres,reservas:B.reservas});
 if(!d){const quedan={};for(const r of B.reservas)if(viva(r))(quedan[r.dia]??={})[r.hora]=caben(r.dia,r.hora);return{ok:true,hoy,menu:B.menus[0]||null,cierres:B.cierres,quedan}}
 if(d.accion==='panel')return panel();
-if(d.accion==='reservar'){if(B.reservas.some(r=>r.id===d.id))return{ok:true,recibida:true};const n=mad(),q=caben(d.dia,d.hora),k=(new Date(d.dia+'T12:00').getDay()+6)%7;
+if(d.accion==='reservar'){if(B.reservas.some(r=>r.id===d.id))return{ok:true,recibida:true};const q=caben(d.dia,d.hora),k=(new Date(d.dia+'T12:00').getDay()+6)%7;
 if(!/^\d{4}-\d\d-\d\d$/.test(d.dia)||!Number.isInteger(d.personas)||d.personas<1||!nomOk(d.nombre))return no('datos');if(!telN(d.telefono))return no('telefono');if(d.personas>CX.grupo)return no('grupo');
 if(!CX.semana[k].includes(d.para)||B.cierres.includes(d.dia))return no('cerrado');if(!CX.turnos[d.para].includes(d.hora))return no('datos');
-if(d.dia<hoy||d.dia===hoy&&minu(d.hora)<n.getHours()*60+n.getMinutes()+CX.antes)return no('tarde');if(d.dia>mas(hoy,CX.vista))return no('lejos');if(q<d.personas)return no('lleno',{quedan:Math.max(0,q)});
+if(tarde(d.dia,d.hora))return no('tarde');if(d.dia>mas(hoy,CX.vista))return no('lejos');if(q<d.personas)return no('lleno',{quedan:Math.max(0,q)});
 B.reservas.push({id:d.id,dia:d.dia,hora:d.hora,para:d.para,personas:d.personas,nombre:d.nombre,telefono:d.telefono,comentarios:d.comentarios,estado:'Pendiente'});return mete(CAJA,B)?{ok:true,recibida:true}:no('guardar')}
 if(d.accion==='menu'){if(!d.menu.primeros.length||!d.menu.segundos.length||!precio(d.menu.sala)||d.menu.llevar&&!precio(d.menu.llevar))return no('menu');B.menus=[{...d.menu,fecha:hoy,publicado:new Date().toISOString()},...B.menus.filter(m=>m.fecha!==hoy)].slice(0,15)}
 if(d.accion==='estado'){const r=B.reservas.find(r=>r.id===d.id);if(!r)return no('datos');r.estado=d.estado}
@@ -285,9 +287,9 @@ const L=[7,17];const H=[[L],[L],[L],[L],[L],[[8,13]],[]];horario(H,$('hours'));$
 $('f').addEventListener('submit',()=>horas(),true);const VA=valida($('f'),{pax:v=>+v>CX.grupo?FALLO.grupo:/^\d+$/.test(v)&&+v>0?'':'Escribe cuántas personas sois, de 1 a 20.'});
 /* horas que se pueden pedir. Si la elegida deja de valer se queda en «Elige hora» y se dice por qué: nunca se cambia sola */
 let vista=false,porque=['',''];const horas=()=>{tope($('dia'),iso(mad()),mas(iso(mad()),CX.vista));const v=$('dia').value,sab=!!v&&new Date(v+'T12:00').getDay()===6,a=$('hora').value,cer=!!v&&(!H[(new Date(v+'T12:00').getDay()+6)%7].length||EST.cierres.includes(v));$('dia').setCustomValidity(cer?'Ese día está cerrado. Elige otro.':'');
-$('tipo').options[0].disabled=sab;if(sab)$('tipo').value='Almuerzo';const h=CX.turnos[$('tipo').value],q=EST.quedan[v]||{},n=mad(),yo=n.getHours()*60+n.getMinutes()+CX.antes;
-$('hora').innerHTML=h.map(x=>{const ll=q[x]!==undefined&&q[x]<+$('pax').value,ta=v===iso(n)&&minu(x)<yo;return`<option value="${x}"${ll||ta?' disabled':''}>${x}${ll?', completo':''}</option>`}).join('');const o=[...$('hora').options],hay=o.find(x=>!x.disabled),ya=o.find(x=>x.value===a&&!x.disabled),no=h.includes(a)&&!ya;if(ya)$('hora').value=a;else if(hay&&!vista)$('hora').value=hay.value;else{$('hora').insertAdjacentHTML('afterbegin','<option value="">Elige hora</option>');$('hora').value=''}
-const k=v+$('tipo').value,tar=v===iso(n)&&no&&minu(a)<yo;if(no)porque=[k,tar?FALLO.tarde:FALLO.lleno];$('hora').setCustomValidity(cer||$('hora').value?'':!hay?(v===iso(n)?'Para hoy ya no quedan horas. Elige otro día.':'No queda sitio. Prueba con otro día.'):porque[0]===k?porque[1]:'');vista=true;if(no&&!cer)VA('hora');return cer};
+$('tipo').options[0].disabled=sab;if(sab)$('tipo').value='Almuerzo';const h=CX.turnos[$('tipo').value],q=EST.quedan[v]||{},n=mad();
+$('hora').innerHTML=h.map(x=>{const ll=q[x]!==undefined&&q[x]<+$('pax').value,ta=v===iso(n)&&tarde(v,x);return`<option value="${x}"${ll||ta?' disabled':''}>${x}${ll?', completo':''}</option>`}).join('');const o=[...$('hora').options],hay=o.find(x=>!x.disabled),ya=o.find(x=>x.value===a&&!x.disabled),no=h.includes(a)&&!ya;if(ya)$('hora').value=a;else if(hay&&!vista)$('hora').value=hay.value;else{$('hora').insertAdjacentHTML('afterbegin','<option value="">Elige hora</option>');$('hora').value=''}
+const k=v+$('tipo').value,tar=no&&v===iso(n)&&tarde(v,a);if(no)porque=[k,tar?FALLO.tarde:FALLO.lleno];$('hora').setCustomValidity(cer||$('hora').value?'':!hay?(v===iso(n)?'Para hoy ya no quedan horas. Elige otro día.':'No queda sitio. Prueba con otro día.'):porque[0]===k?porque[1]:'');vista=true;if(no&&!cer)VA('hora');return cer};
 $('hora').addEventListener('change',()=>$('hora').setCustomValidity(''));
 $('tipo').onchange=$('pax').oninput=horas;$('dia').addEventListener('change',()=>{horas();if($('dia').value<'2000')return;VA('dia');if($('hora').validationMessage)VA('hora')});horas();
 /* menú y sitio libre: lo que haya publicado el restaurante */
