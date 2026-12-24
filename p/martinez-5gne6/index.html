@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Horno Pastelería Martínez</title>
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
 <meta name="description" content="Pan y pastelería de obrador propio en Carrer de Císcar, València. Compra online y recoge.">
 <meta name="claude:search" content="Propuesta de renovación para el Horno Pastelería Martínez de Valencia. En la portada la cámara recorre su mostrador al bajar: el mural de azulejos, el pan y las bandejas de pastas. Debajo, productos con precio y cesta, encargos de Navidad, envío a domicilio, horario y dirección.">
 <meta property="og:type" content="website">
@@ -12,8 +14,15 @@
 <meta property="og:description" content="Preparada por Webarri.">
 <meta property="og:image" content="https://porquefalla-canal.github.io/webs-de-barrio/p/martinez-5gne6/img/og.jpg">
 <meta property="og:url" content="https://porquefalla-canal.github.io/webs-de-barrio/p/martinez-5gne6/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fuentes/zilla-slab-16b092.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/mulish-c63107.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face {font-family: 'Mulish';font-style: normal;font-weight: 400;font-display: swap;src: url(fuentes/mulish-c63107.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Mulish';font-style: normal;font-weight: 600;font-display: swap;src: url(fuentes/mulish-c63107.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Mulish';font-style: normal;font-weight: 700;font-display: swap;src: url(fuentes/mulish-c63107.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Mulish';font-style: normal;font-weight: 800;font-display: swap;src: url(fuentes/mulish-c63107.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Zilla Slab';font-style: normal;font-weight: 500;font-display: swap;src: url(fuentes/zilla-slab-c7c6ca.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Zilla Slab';font-style: normal;font-weight: 600;font-display: swap;src: url(fuentes/zilla-slab-53a3c8.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Zilla Slab';font-style: normal;font-weight: 700;font-display: swap;src: url(fuentes/zilla-slab-16b092.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -22,6 +31,9 @@ img{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
 ul,ol{list-style:none}fieldset{border:0;min-width:0}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+/* al tocar: responde al dedo, sin destello gris ni zoom por tocar dos veces seguidas */
+a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,.b,.cta{-webkit-user-select:none;user-select:none}
+.b,.cta,button{transition:scale .16s cubic-bezier(.23,1,.32,1)}.b:active,.cta:active,button:not(:disabled):active{scale:.97}
 a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
 :focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
@@ -73,11 +85,11 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 :root{color-scheme:light;--pis:#cfe39c;--pisc:#f0f6dd;--ver:#3d6414;--vero:#2b480c;--tos:#9a4a16;--tinta:#1f2c10;--mut:#566344;--foco:#9a4a16;--borde:#3d641433;--rc:8px;--smp:#cfe39c;--smi:#1f2c10;--smc:#3d6414;--hh:80px}
 body{font-family:Mulish,system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3{font-family:"Zilla Slab",Rockwell,serif;font-weight:700;line-height:1;letter-spacing:-.025em}h2{font-size:clamp(38px,5vw,70px)}h3{letter-spacing:-.01em}
-.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:8px;background:var(--ver);color:#fff;font-weight:800;text-decoration:none}.b:hover{background:var(--vero)}.b.c{background:#fff;color:var(--ver)}.b:disabled{background:#a5b392;cursor:default}
+.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:8px;background:var(--ver);color:#fff;font-weight:800;text-decoration:none}@media(hover:hover){.b:hover{background:var(--vero)}}.b.c{background:#fff;color:var(--ver)}.b:disabled{background:#a5b392;cursor:default}
 .pitch{background:var(--tos);color:#fff}
 header{background:#fff;position:sticky;top:0;z-index:20}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
 .logo{font:700 28px/1 "Zilla Slab",serif;letter-spacing:-.03em;text-decoration:none;color:var(--ver)}
-nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:700}nav a:not(.cta):hover{color:var(--ver);text-decoration:underline;text-underline-offset:7px}
+nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:700}@media(hover:hover){nav a:not(.cta):hover{color:var(--ver);text-decoration:underline;text-underline-offset:7px}}
 .cart{display:inline-flex;align-items:center;gap:10px;min-height:48px;border:0;border-radius:8px;background:var(--ver);color:#fff;font-weight:800;padding:0 10px 0 18px}.cart span{background:#fff;color:var(--ver);min-width:30px;height:30px;border-radius:6px;display:grid;place-items:center}
 .der{display:flex;align-items:center;gap:28px}
 .hero{position:relative;background:var(--pis)}.hero figure{position:relative;height:clamp(520px,calc(100svh - 200px),760px);overflow:hidden}.hero figure img{width:100%;height:100%;object-fit:cover;object-position:62% 38%;filter:brightness(1.1) saturate(1.04)}
@@ -96,10 +108,10 @@ html{scroll-padding-top:calc(var(--hh) - 1px)}
 .gri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3.4vw,48px);margin-top:30px}
 .pz{display:grid;grid-template-columns:136px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--borde)}.pz>img{width:136px;height:136px;object-fit:cover;border-radius:8px}.pz>div{display:flex;flex-direction:column}
 .pz h3{font-size:22px;line-height:1.08}.pz p{font-size:15px;line-height:1.35;color:var(--mut);margin:5px 0 10px}.pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}.pie b{font:700 24px/1 "Zilla Slab",serif;color:var(--tos);white-space:nowrap}.pie small{font:600 14px Mulish,sans-serif;color:var(--mut)}
-.add{min-height:44px;border:0;border-radius:8px;background:var(--pis);font-weight:800;padding:0 16px}.add:hover{background:#bcd580}.add.si{background:var(--ver);color:#fff}
+.add{min-height:44px;border:0;border-radius:8px;background:var(--pis);font-weight:800;padding:0 16px}@media(hover:hover){.add:hover{background:#bcd580}}.add.si{background:var(--ver);color:#fff}
 .nota{color:var(--mut);font-size:15px;margin-top:24px}
 .nad{background:var(--pisc)}.nad .w{display:grid;grid-template-columns:minmax(0,480px) 1fr;gap:clamp(28px,6vw,96px);align-items:center;padding-block:clamp(56px,8vw,110px)}.nad img{width:100%;border-radius:8px;aspect-ratio:1;object-fit:cover}.nad li{padding:18px 0;border-bottom:1px solid var(--borde)}.nad li b{font:700 clamp(25px,2.4vw,33px)/1.1 "Zilla Slab",serif;display:block}.nad ul{margin:18px 0 24px}
-.opi{padding-block:clamp(56px,8vw,110px)}.opi .w{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,7vw,110px);align-items:center}.opi .n{font:700 clamp(110px,17vw,250px)/.8 "Zilla Slab",serif;letter-spacing:-.02em;color:var(--ver)}.opi .n+p{font-weight:700;margin-top:20px}.opi blockquote{margin:0}.opi blockquote+blockquote{margin-top:34px}.opi blockquote p{font:600 clamp(25px,2.9vw,42px)/1.18 "Zilla Slab",serif;letter-spacing:-.02em}.opi cite{font-style:normal;color:var(--mut);display:block;margin-top:8px}
+.opi{padding-block:clamp(56px,8vw,110px)}.opi .w{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,7vw,110px);align-items:center}.opi .n{font:700 clamp(110px,17vw,250px)/.8 "Zilla Slab",serif;letter-spacing:-.02em;color:var(--ver)}.opi .n+p{font-weight:700;margin-top:20px}.opi blockquote{margin:0}.opi blockquote+blockquote{margin-top:34px}.opi blockquote p{font:600 clamp(25px,2.9vw,42px)/1.28 "Zilla Slab",serif;letter-spacing:-.02em}.opi cite{font-style:normal;color:var(--mut);display:block;margin-top:8px}
 .vis{background:var(--pis);padding-block:clamp(56px,8vw,110px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:22px;font-size:clamp(36px,4.4vw,60px)}.dir{font:700 clamp(27px,3vw,40px)/1.12 "Zilla Slab",serif;letter-spacing:-.02em;margin-bottom:14px}.hoy td{font-weight:800;color:var(--vero)}.vis .nota{color:var(--tinta)}
 footer{padding:26px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 .velo{position:fixed;inset:0;background:#1f2c1066;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}.velo.on{opacity:1;pointer-events:auto}

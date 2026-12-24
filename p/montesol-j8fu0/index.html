@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Pastelería Montesol</title>
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
 <meta name="description" content="Pastelería artesanal en Monteolivete, València, desde 1966. Encargos online.">
 <meta name="claude:search" content="Propuesta de web para la Pastelería Montesol de Valencia, abierta desde 1966. En la portada una porción de tarta se abre en capas y se monta sola al bajar, con lazos dorados sobre fondo lila. Debajo, especialidades, roscón, encargos por formulario, historia, horario y dirección.">
 <meta property="og:type" content="website">
@@ -12,8 +14,14 @@
 <meta property="og:description" content="Preparada por Webarri.">
 <meta property="og:image" content="https://porquefalla-canal.github.io/webs-de-barrio/p/montesol-j8fu0/img/og.jpg">
 <meta property="og:url" content="https://porquefalla-canal.github.io/webs-de-barrio/p/montesol-j8fu0/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Allura&family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fuentes/dm-serif-display-6e4e3d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/dm-sans-002a94.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face {font-family: 'Alfa Slab One';font-style: normal;font-weight: 400;font-display: swap;src: url(fuentes/alfa-slab-one-488d73.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Allura';font-style: normal;font-weight: 400;font-display: swap;src: url(fuentes/allura-f79f9c.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-weight: 400;font-display: swap;src: url(fuentes/dm-sans-002a94.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-weight: 500;font-display: swap;src: url(fuentes/dm-sans-002a94.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-weight: 700;font-display: swap;src: url(fuentes/dm-sans-002a94.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'DM Serif Display';font-style: normal;font-weight: 400;font-display: swap;src: url(fuentes/dm-serif-display-6e4e3d.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -22,6 +30,9 @@ img{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
 ul,ol{list-style:none}fieldset{border:0;min-width:0}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+/* al tocar: responde al dedo, sin destello gris ni zoom por tocar dos veces seguidas */
+a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,.b,.cta{-webkit-user-select:none;user-select:none}
+.b,.cta,button{transition:scale .16s cubic-bezier(.23,1,.32,1)}.b:active,.cta:active,button:not(:disabled):active{scale:.97}
 a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
 :focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
@@ -73,11 +84,11 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 :root{color-scheme:light;--mal:#7c3f66;--malo:#5c2a4a;--lil:#ead3e4;--lilc:#f8eef5;--oro:#d9a93f;--oroc:#fbe9bd;--tinta:#35182b;--mut:#6d5163;--foco:#7c3f66;--borde:#7c3f6633;--rc:8px;--smp:#ead3e4;--smi:#35182b;--smc:#7c3f66;--hh:80px}
 body{font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.012em}h2{font-size:clamp(38px,5.2vw,72px)}
-.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:8px;background:var(--mal);color:#fff;font-weight:700;text-decoration:none}.b:hover{background:var(--malo)}.b.c{background:#fff;color:var(--mal)}
+.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:8px;background:var(--mal);color:#fff;font-weight:700;text-decoration:none}@media(hover:hover){.b:hover{background:var(--malo)}}.b.c{background:#fff;color:var(--mal)}
 .pitch{background:var(--oro)}
 header{background:#fff;position:sticky;top:0;z-index:20}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
 .logo{font:400 28px/1 "Alfa Slab One",serif;color:var(--mal);text-decoration:none;letter-spacing:.01em}
-nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:500}nav a:not(.cta):hover{color:var(--mal);text-decoration:underline;text-underline-offset:7px}nav .cta{min-height:48px;padding:0 22px}
+nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:500}@media(hover:hover){nav a:not(.cta):hover{color:var(--mal);text-decoration:underline;text-underline-offset:7px}}nav .cta{min-height:48px;padding:0 22px}
 html{scroll-padding-top:calc(var(--hh) - 1px)}
 /* portada: la tarta se abre en capas al bajar, se monta una a una y llega el lazo */
 .hero{background:var(--lil)}.esc{position:relative;overflow:clip;background:var(--lil);height:min(760px,calc(100svh - var(--hh)));min-height:560px;--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2));--cw:min(48vw,calc((100svh - var(--hh))*.98),680px)}
@@ -99,7 +110,7 @@ html{scroll-padding-top:calc(var(--hh) - 1px)}
 .ros{background:var(--oroc)}.ros .w{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,6vw,100px);align-items:center;padding-block:clamp(44px,6vw,90px)}
 .ros .n{font:400 clamp(130px,21vw,310px)/.78 "DM Serif Display",serif;letter-spacing:-.05em;color:var(--mal)}.ros h2+p{font-size:20px;margin:16px 0 24px;max-width:42ch}
 .enc{background:var(--lilc);padding-block:clamp(60px,9vw,130px)}.enc .w{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,6vw,90px);align-items:start}.enc .t p{font-size:20px;margin-top:16px;max-width:34ch}.enc form{background:#fff;border-radius:8px;padding:clamp(20px,3vw,40px)}
-.his{padding-block:clamp(60px,9vw,130px)}.his .w{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}.his .n{font:400 clamp(120px,22vw,330px)/.78 "Alfa Slab One",serif;letter-spacing:-.05em;color:var(--lil)}.his p{font-size:20px;margin-top:16px;max-width:42ch}
+.his{padding-block:clamp(60px,9vw,130px)}.his .w{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}.his .n{font:400 clamp(120px,22vw,330px)/.78 "Alfa Slab One",serif;letter-spacing:-.05em;color:#b27a9f}.his p{font-size:20px;margin-top:16px;max-width:42ch}
 .vis{background:var(--lil);padding-block:clamp(60px,9vw,130px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:22px;font-size:clamp(36px,4.4vw,60px)}.nav{background:#fff;border-radius:8px;padding:18px 22px;margin-top:22px}.nav b{display:block;font:400 26px "DM Serif Display",serif}.dir{font:400 clamp(26px,2.9vw,38px)/1.2 "DM Serif Display",serif;margin-bottom:14px}.hoy td{font-weight:700;color:var(--mal)}
 footer{padding:26px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 @media(max-width:860px){:root{--hh:72px}.enc .w,.his .w,.vis .w{grid-template-columns:minmax(0,1fr)}

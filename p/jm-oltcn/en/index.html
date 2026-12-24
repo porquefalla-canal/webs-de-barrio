@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Restaurante JM</title>
+<link rel="icon" type="image/png" href="../img/icono.png">
+<link rel="apple-touch-icon" href="../img/icono.png">
 <meta name="description" content="Set lunch, almuerzos and table bookings in Monteolivete, València.">
 <meta name="claude:search" content="Propuesta de web para Restaurante JM, restaurante tradicional de Monteolivete en Valencia. Portada de una pantalla con la mesa servida sobre un mantel verde. Al bajar, el plato del centro sale de la mesa y acompaña hasta el menú del día; después, otros platos ruedan hasta su hueco junto al marisco, los almuerzos, la reserva y la dirección, sin tapar el texto. Botones de menú y reserva siempre a mano en el móvil.">
 <meta property="og:type" content="website">
@@ -12,8 +14,15 @@
 <meta property="og:description" content="Prepared by Webarri, with sample data.">
 <meta property="og:image" content="https://porquefalla-canal.github.io/webs-de-barrio/p/jm-oltcn/img/og.jpg">
 <meta property="og:url" content="https://porquefalla-canal.github.io/webs-de-barrio/p/jm-oltcn/en/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Pinyon+Script&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../fuentes/playfair-display-61a963.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/source-sans-3-48884e.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face {font-family: 'Pinyon Script';font-style: normal;font-weight: 400;font-display: swap;src: url(../fuentes/pinyon-script-9a3ba6.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Playfair Display';font-style: normal;font-weight: 500;font-display: swap;src: url(../fuentes/playfair-display-61a963.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Playfair Display';font-style: normal;font-weight: 600;font-display: swap;src: url(../fuentes/playfair-display-61a963.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Playfair Display';font-style: normal;font-weight: 700;font-display: swap;src: url(../fuentes/playfair-display-61a963.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Source Sans 3';font-style: normal;font-weight: 400;font-display: swap;src: url(../fuentes/source-sans-3-48884e.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Source Sans 3';font-style: normal;font-weight: 600;font-display: swap;src: url(../fuentes/source-sans-3-48884e.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Source Sans 3';font-style: normal;font-weight: 700;font-display: swap;src: url(../fuentes/source-sans-3-48884e.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -22,6 +31,9 @@ img{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
 ul,ol{list-style:none}fieldset{border:0;min-width:0}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+/* al tocar: responde al dedo, sin destello gris ni zoom por tocar dos veces seguidas */
+a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,.b,.cta{-webkit-user-select:none;user-select:none}
+.b,.cta,button{transition:scale .16s cubic-bezier(.23,1,.32,1)}.b:active,.cta:active,button:not(:disabled):active{scale:.97}
 a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
 :focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
@@ -76,14 +88,14 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 body{font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;color:var(--tinta);background:#fff}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.012em}h2{font-size:clamp(34px,4.6vw,60px)}
 .sc{font-family:"Pinyon Script",cursive;letter-spacing:0;line-height:1}
-.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:3px;background:var(--ver);color:#fff;font-weight:700;text-decoration:none}.b:hover{background:var(--vero)}.b.c{background:#fff;color:var(--ver);box-shadow:inset 0 0 0 2px var(--ver)}
+.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:3px;background:var(--ver);color:#fff;font-weight:700;text-decoration:none}@media(hover:hover){.b:hover{background:var(--vero)}}.b.c{background:#fff;color:var(--ver);box-shadow:inset 0 0 0 2px var(--ver)}
 .pitch{background:var(--oro);color:#241a02}
 header{background:#fff;position:sticky;top:0;z-index:20}
 header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
 .oval{display:grid;place-items:center;width:78px;height:48px;border-radius:50%;background:var(--ver);color:#fff;font:700 24px "Playfair Display",serif;box-shadow:inset 0 0 0 3px var(--ver),inset 0 0 0 5px #f0d48a}
 .logo .sc{font-size:36px;color:var(--ver)}
-nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{color:var(--ver);text-decoration:underline;text-underline-offset:7px}nav .cta{min-height:48px;padding:0 22px}@media(max-width:1000px){nav{gap:17px}nav .cta{padding:0 18px}}
+nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}@media(hover:hover){nav a:not(.cta):hover{color:var(--ver);text-decoration:underline;text-underline-offset:7px}}nav .cta{min-height:48px;padding:0 22px}@media(max-width:1000px){nav{gap:17px}nav .cta{padding:0 18px}}
 html{scroll-padding-top:calc(var(--hh) - 1px)}
 .hero{--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2));background:var(--verc);position:relative}
 .esc{display:grid;grid-template-columns:46% 1fr;position:relative;overflow:clip;min-height:clamp(480px,calc(100svh - var(--hh) - 86px),900px)}

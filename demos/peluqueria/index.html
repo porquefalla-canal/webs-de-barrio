@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estudio Tijera</title>
+<title>Estudio Tijera, peluquería con cita online en València</title>
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
 <meta name="description" content="Peluquería en València. Corte, color y peinados con cita online.">
 <meta name="claude:search" content="Web de ejemplo para una peluquería ficticia con reserva de cita online, pensada como demo de portafolio para salones de barrio. Portada rosa con una melena recortada y los primeros huecos libres, galería de looks que se pueden elegir, reserva por servicio, profesional, día y hora, tarifas, equipo y horario. Estilo de revista de moda en rosa y burdeos.">
 <meta property="og:type" content="website">
@@ -12,8 +14,14 @@
 <meta property="og:image" content="https://porquefalla-canal.github.io/webs-de-barrio/demos/peluqueria/img/og.jpg">
 <meta property="og:url" content="https://porquefalla-canal.github.io/webs-de-barrio/demos/peluqueria/">
 <link rel="canonical" href="https://porquefalla-canal.github.io/webs-de-barrio/demos/peluqueria/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fuentes/bodoni-moda-a19a09.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/albert-sans-c45101.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face {font-family: 'Albert Sans';font-style: normal;font-weight: 400;font-display: swap;src: url(fuentes/albert-sans-c45101.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Albert Sans';font-style: normal;font-weight: 500;font-display: swap;src: url(fuentes/albert-sans-c45101.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Albert Sans';font-style: normal;font-weight: 600;font-display: swap;src: url(fuentes/albert-sans-c45101.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Albert Sans';font-style: normal;font-weight: 700;font-display: swap;src: url(fuentes/albert-sans-c45101.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Bodoni Moda';font-style: normal;font-weight: 500;font-display: swap;src: url(fuentes/bodoni-moda-a19a09.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Bodoni Moda';font-style: normal;font-weight: 600;font-display: swap;src: url(fuentes/bodoni-moda-a19a09.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -22,6 +30,9 @@ img{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
 ul,ol{list-style:none}fieldset{border:0;min-width:0}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+/* al tocar: responde al dedo, sin destello gris ni zoom por tocar dos veces seguidas */
+a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,.b,.cta{-webkit-user-select:none;user-select:none}
+.b,.cta,button{transition:scale .16s cubic-bezier(.23,1,.32,1)}.b:active,.cta:active,button:not(:disabled):active{scale:.97}
 a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
 :focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
@@ -82,12 +93,12 @@ html{scroll-padding-top:var(--hh)}
 body{font-family:"Albert Sans",system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3{font-family:"Bodoni Moda",Didot,serif;font-weight:500;line-height:1;letter-spacing:-.025em}
 h2{font-size:clamp(38px,5.4vw,72px)}
-.b{display:inline-grid;place-items:center;min-height:56px;padding:0 30px;border:0;background:var(--vino);color:#fff;font-weight:600;text-decoration:none}.b:hover{background:var(--vinoo)}.b.c{background:#fff;color:var(--vino)}
+.b{display:inline-grid;place-items:center;min-height:56px;padding:0 30px;border:0;background:var(--vino);color:#fff;font-weight:600;text-decoration:none}@media(hover:hover){.b:hover{background:var(--vinoo)}}.b.c{background:#fff;color:var(--vino)}
 .b:disabled{background:#8a0f3f59;cursor:default}
 header{position:sticky;top:0;z-index:20;background:#fff}
 header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:var(--hh)}
 .logo{font:600 27px "Bodoni Moda",serif;letter-spacing:-.03em;text-decoration:none}
-nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:500}nav a:not(.cta):hover{text-decoration:underline;text-underline-offset:6px}nav .cta{min-height:48px;padding:0 22px}
+nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:500}@media(hover:hover){nav a:not(.cta):hover{text-decoration:underline;text-underline-offset:6px}}nav .cta{min-height:48px;padding:0 22px}
 /* portada: tocas un color y baja por la melena; al bajar tú, baja otro */
 .hero{position:relative;background:var(--rosa)}
 .esc{position:relative;overflow:hidden;height:clamp(500px,calc(100svh - var(--hh) - var(--bd,0px) - 92px),900px);color:#4f0826}
@@ -103,7 +114,7 @@ nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-wei
 .vis .rd{--ar:.7878;--d:clamp(150px,16.5vw,290px);left:calc(100% - var(--d)*.5);top:calc(100% - var(--d)*.6347)}
 .eq figure{overflow:clip;height:100%}
 .pron{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-.pron div{display:flex;flex-wrap:wrap;gap:8px}.pron button{min-height:48px;border:0;padding:0 16px;background:var(--rosac);color:var(--vino);font-weight:700}.pron button:hover{background:var(--vino);color:#fff}
+.pron div{display:flex;flex-wrap:wrap;gap:8px}.pron button{min-height:48px;border:0;padding:0 16px;background:var(--rosac);color:var(--vino);font-weight:700}@media(hover:hover){.pron button:hover{background:var(--vino);color:#fff}}
 .looks{padding-block:0 clamp(44px,6vw,90px)}
 .looks .w p{max-width:46ch;margin-top:16px;color:var(--mut);font-size:19px}
 .tira{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,25vw,370px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:start;padding:34px max(18px,calc((100vw - 1240px)/2)) 24px;scrollbar-color:var(--vino) var(--rosac);scrollbar-width:thin}
@@ -117,7 +128,7 @@ nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-wei
 .sv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 28px}
 .sv button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;border:0;border-bottom:1px solid var(--borde);background:none;padding:13px 12px;min-height:62px}
 .sv small{color:var(--mut);grid-column:1;font-size:14.5px}.sv b{grid-area:1/2/3/3;align-self:center;font-size:19px;font-weight:600}.sv span{font-weight:600}
-.sv button:hover{background:var(--rosac)}[aria-pressed=true]{background:var(--vino)!important;color:#fff!important}[aria-pressed=true] small{color:#fbd3de!important}
+@media(hover:hover){.sv button:hover{background:var(--rosac)}}[aria-pressed=true]{background:var(--vino)!important;color:#fff!important}[aria-pressed=true] small{color:#fbd3de!important}
 .ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{min-height:52px;padding:6px 20px;border:0;background:var(--rosac);font-weight:600;text-align:left;line-height:1.2}.ch small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
 .dias{display:grid;grid-auto-flow:column;grid-auto-columns:70px;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
 .dias button{border:0;background:var(--rosac);padding:9px 0;font-size:14px;line-height:1.25}.dias b{display:block;font:500 28px/1.05 "Bodoni Moda",serif}

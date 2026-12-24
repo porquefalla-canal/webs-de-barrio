@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Barbería MalaVita</title>
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
 <meta name="description" content="Corte y barba en Monteolivete, València. Precios y cita online.">
 <meta name="claude:search" content="Propuesta de web para Barbería MalaVita, barbería en Monteolivete, Valencia. Portada de una pantalla con los tres precios sobre espuma de afeitar y la foto, que se descubre en una pasada al abrir. Al bajar, unas tijeras llegan junto a la cita y la espuma se retira de la foto del local. Incluye cita propia por servicio, día y hora sin depender de otra aplicación, horario y dirección. Blanca, con rojo y ladrillo, y letra gótica.">
 <meta property="og:type" content="website">
@@ -12,8 +14,15 @@
 <meta property="og:description" content="Preparada por Webarri.">
 <meta property="og:image" content="https://porquefalla-canal.github.io/webs-de-barrio/p/malavita-ckmcs/img/og.jpg">
 <meta property="og:url" content="https://porquefalla-canal.github.io/webs-de-barrio/p/malavita-ckmcs/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fuentes/grenze-gotisch-6fedf3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/instrument-sans-f587e7.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face {font-family: 'Grenze Gotisch';font-style: normal;font-weight: 700;font-display: swap;src: url(fuentes/grenze-gotisch-6fedf3.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Grenze Gotisch';font-style: normal;font-weight: 800;font-display: swap;src: url(fuentes/grenze-gotisch-6fedf3.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Grenze Gotisch';font-style: normal;font-weight: 900;font-display: swap;src: url(fuentes/grenze-gotisch-6fedf3.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Instrument Sans';font-style: normal;font-weight: 400;font-stretch: 100%;font-display: swap;src: url(fuentes/instrument-sans-f587e7.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Instrument Sans';font-style: normal;font-weight: 500;font-stretch: 100%;font-display: swap;src: url(fuentes/instrument-sans-f587e7.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Instrument Sans';font-style: normal;font-weight: 600;font-stretch: 100%;font-display: swap;src: url(fuentes/instrument-sans-f587e7.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Instrument Sans';font-style: normal;font-weight: 700;font-stretch: 100%;font-display: swap;src: url(fuentes/instrument-sans-f587e7.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -22,6 +31,9 @@ img{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
 ul,ol{list-style:none}fieldset{border:0;min-width:0}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+/* al tocar: responde al dedo, sin destello gris ni zoom por tocar dos veces seguidas */
+a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,.b,.cta{-webkit-user-select:none;user-select:none}
+.b,.cta,button{transition:scale .16s cubic-bezier(.23,1,.32,1)}.b:active,.cta:active,button:not(:disabled):active{scale:.97}
 a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
 :focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
@@ -70,13 +82,15 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 /* alérgenos: ocultos hasta que se piden */
 .alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
 .al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+:root{--f-labio:url(img/labio.webp)}@media(max-width:860px){:root{--f-labio:url(img/labio-movil.webp)}}
+:root{--f-espuma:url(img/espuma.webp)}@media(max-width:860px){:root{--f-espuma:url(img/espuma-movil.webp)}}
 /* piezas comunes de las propuestas nuevas; cada página las viste con sus variables */
 :root{color-scheme:light;--hh:80px}html{scroll-padding-top:calc(var(--hh) - 1px)}
 body{color:var(--tinta);background:var(--fondo,#fff)}
-.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:var(--rc);background:var(--pri);color:#fff;font-weight:700;font-size:18px;text-decoration:none}.b:hover{background:var(--prio)}.b.c{background:#fff;color:var(--pri);box-shadow:inset 0 0 0 2px currentColor}
+.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:var(--rc);background:var(--pri);color:#fff;font-weight:700;font-size:18px;text-decoration:none}@media(hover:hover){.b:hover{background:var(--prio)}}.b.c{background:#fff;color:var(--pri);box-shadow:inset 0 0 0 2px currentColor}
 .pitch{background:#fff;color:#1b1b1b}
 header{position:sticky;top:0;z-index:20;background:var(--cab,#fff)}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
-.logo{text-decoration:none}nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}nav .cta{min-height:48px;padding:0 22px;font-size:17px}
+.logo{text-decoration:none}nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}@media(hover:hover){nav a:not(.cta):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}}nav .cta{min-height:48px;padding:0 22px;font-size:17px}
 .hero{position:relative}.esc{position:relative;overflow:clip;height:calc(100svh - var(--hh));min-height:540px;max-height:1200px;--bar:0px;--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2))}
 .viva .esc{position:sticky;top:var(--hh);min-height:0}.esc .fej{z-index:9}
 .s{padding-block:clamp(54px,7.6vw,112px)}
@@ -100,9 +114,9 @@ footer{background:var(--pieb,#fff);color:var(--piet,inherit)}footer .w{display:f
 body{font-family:"Instrument Sans",system-ui,sans-serif;font-size:18px}
 h1,h2,.logo{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;line-height:.88;letter-spacing:-.012em}h2{font-size:clamp(48px,6.6vw,98px)}h3{font-weight:700;letter-spacing:-.02em}
 .logo{font-size:42px;color:var(--pri);line-height:1}
-.esc,.viva .esc{position:relative;top:0;height:clamp(500px,calc(100svh - var(--hh) - 92px),900px);min-height:0;background:#f3f6fa url(img/espuma.webp) 0 0/100vw auto}
+.esc,.viva .esc{position:relative;top:0;height:clamp(500px,calc(100svh - var(--hh) - 92px),900px);min-height:0;background:#f3f6fa var(--f-espuma) 0 0/100vw auto}
 .esc{--fl:46vw;--fw:calc((100vw - var(--fl))/4)}.fo{position:absolute;left:var(--fl);right:0;top:0;bottom:var(--bar);overflow:hidden;background:#3a1c12}.fo>img{width:100%;height:100%;object-fit:cover;object-position:38% 50%}
-.pa{position:absolute;z-index:1;top:0;height:100%;width:calc(25% + 1px);left:calc(var(--i)*25%);background:#f3f6fa url(img/espuma.webp) calc(var(--fl)*-1 - var(--i)*var(--fw)) 0/100vw auto;will-change:transform;visibility:hidden}.viva .pa{visibility:visible}.pa::before{content:"";opacity:var(--la,0);position:absolute;left:-14%;right:-14%;top:-64px;height:120px;background:url(img/labio.webp) 50% 0/100% 100%;filter:drop-shadow(0 -9px 9px #17100e73)}.pa:nth-child(odd)::before{transform:scaleX(-1)}
+.pa{position:absolute;z-index:1;top:0;height:100%;width:calc(25% + 1px);left:calc(var(--i)*25%);background:#f3f6fa var(--f-espuma) calc(var(--fl)*-1 - var(--i)*var(--fw)) 0/100vw auto;will-change:transform;visibility:hidden}.viva .pa{visibility:visible}.pa::before{content:"";opacity:var(--la,0);position:absolute;left:-14%;right:-14%;top:-64px;height:120px;background:var(--f-labio) 50% 0/100% 100%;filter:drop-shadow(0 -9px 9px #17100e73)}.pa:nth-child(odd)::before{transform:scaleX(-1)}
 .tx{position:absolute;left:var(--g);top:calc((100% - var(--bar))*.5);translate:0 -50%;width:min(calc(var(--fl) - var(--g) - 3vw),600px)}.hero h1{font-size:clamp(60px,min(8.6vw,20svh),150px)}
 .ta{margin-top:clamp(16px,4svh,42px)}.ta li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:clamp(6px,1.4svh,14px) 0;border-top:2px solid var(--tinta);font-weight:600;font-size:clamp(19px,1.8vw,26px)}.ta b{font:800 clamp(34px,3.6vw,54px)/.9 "Grenze Gotisch",serif;color:var(--pri)}
 .tx .b{margin-top:clamp(12px,2.6svh,26px)}
@@ -191,11 +205,11 @@ $('svc').onclick=e=>{const b=e.target.closest('button');if(b){S.s=+b.dataset.i;i
 $('days').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){S.d=b.dataset.d;pinta();foco('days','[aria-pressed=true]')}};
 $('slots').onclick=e=>{const b=e.target.closest('button');if(b){S.t=b.dataset.t;pinta();foco('slots','[aria-pressed=true]')}};pinta();
 /* Las cosas acompañan al bajar: nunca paran la página ni tapan el texto. Con «reducir movimiento» se quedan en su sitio.
-   data-m: vaso (se desliza, no gira), util (gira poco), fijo (no gira), nada = plato que rueda. data-l: lado del que entra. data-de: sale de esa pieza de la portada y baja contigo; data-b: cuánto se abre hacia fuera por el camino (en veces su ancho); data-g: inclinación con la que se queda. */
+   data-m: vaso (se desliza, no gira), util (gira poco), fijo (no gira), nada = plato que rueda. data-l: lado del que entra. data-de: sale de esa pieza de la portada y baja contigo; data-b (o --b en el CSS): cuánto se abre hacia fuera por el camino (en veces su ancho); data-g: inclinación con la que se queda. */
 const acompana=({fotos='',mueve=()=>{},monta=()=>{},quita=()=>{},dura=1.6}={})=>{const R=document.documentElement,rd=[...document.querySelectorAll('.rd')],fo=fotos?[...document.querySelectorAll(fotos)]:[],mq=matchMedia('(prefers-reduced-motion:reduce)'),G=180/Math.PI;let on=false,W=0,A=0,S=0,t0=0,raf=0,D=[],F=[];
 const pag=e=>{const c=e.getBoundingClientRect();return{x:c.left,y:c.top+scrollY,w:c.width,h:c.height}},cen=n=>{const o=n.offsetParent;if(!o)return null;const c=pag(o);return{x:c.x+o.clientLeft+n.offsetLeft,y:c.y+o.clientTop+n.offsetTop,w:n.offsetWidth,h:n.offsetHeight}};
 const mide=()=>{if(!on)return;W=R.clientWidth;A=innerHeight;monta(W,A);
-D=rd.map(n=>{const c=cen(n);if(!c)return null;const i=+n.dataset.l||(c.x<W/2?-1:1),de=n.dataset.de&&cen(document.querySelector(n.dataset.de));return{...c,r:c.w/2,i,b:(+n.dataset.b||0)*c.w,g:+n.dataset.g||0,m:n.dataset.m,d:(i>0?W-c.x:c.x)+c.w/2+14,de,s:Math.max(120,c.y-A*(W<=860?.44:.5))}});
+D=rd.map(n=>{const c=cen(n);if(!c)return null;const i=+n.dataset.l||(c.x<W/2?-1:1),de=n.dataset.de&&cen(document.querySelector(n.dataset.de));return{...c,r:c.w/2,i,b:(+getComputedStyle(n).getPropertyValue('--b')||+n.dataset.b||0)*c.w,g:+n.dataset.g||0,m:n.dataset.m,d:(i>0?W-c.x:c.x)+c.w/2+14,de,s:Math.max(120,c.y-A*(W<=860?.44:.5))}});
 F=fo.map(n=>{const c=pag(n.parentElement);return[c.y,c.h]});raf||(raf=requestAnimationFrame(pinta))};
 const pinta=t=>{t0||(t0=t);const Y=scrollY,T=(t-t0)/1000;S+=(Y-S)*.22;if(Math.abs(Y-S)<.4)S=Y;mueve(S,T,A,W);
 rd.forEach((n,k)=>{const d=D[k];if(!d)return;const f=n.firstElementChild;
