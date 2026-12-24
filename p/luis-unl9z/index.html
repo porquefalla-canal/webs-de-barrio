@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Luis Peluqueros</title>
 <meta name="description" content="Peluquería en Monteolivete, València. Pide cita online.">
-<meta name="claude:search" content="Propuesta de web para Luis Peluqueros, peluquería de Monteolivete en Valencia. Portada en la que el poste de barbero barre la pantalla al bajar y va cambiando de peinado, hasta los próximos huecos libres. Reserva por servicio, día y hora con precios, galería de trabajos, horario y dirección. Estilo limpio y seguro, en blanco, azul marino y rojo.">
+<meta name="claude:search" content="Propuesta de web para Luis Peluqueros, peluquería de Monteolivete en Valencia. Portada de una pantalla con el poste de barbero y los dos próximos huecos libres para pedir cita con un toque. Al bajar, las rayas del poste giran, un cepillo llega junto a la reserva y un secador junto a la dirección. Reserva por servicio, día y hora con precios, galería de trabajos, horario y dirección. Estilo limpio y seguro, en blanco, azul marino y rojo.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Propuesta de web para Luis Peluqueros">
 <meta property="og:description" content="Preparada por Webarri.">
@@ -70,33 +70,37 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 /* alérgenos: ocultos hasta que se piden */
 .alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
 .al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+/* cosas que acompañan al bajar. Sin movimiento (o sin JavaScript) ya están en su sitio */
+.rd{position:absolute;width:var(--d);aspect-ratio:var(--ar,1);translate:-50% -50%;pointer-events:none;z-index:3}
+.viva .rd,.viva .rd img{will-change:transform}
+.rd img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px var(--som,#0005))}
+.rd[data-m=vaso] img{transform-origin:50% 100%}
+.viva .va{visibility:hidden}
+.solo-m{display:none}@media(max-width:860px){.solo-m{display:block}.solo-e{display:none}}
 :root{color-scheme:light;--rojo:#d41f2c;--rojoo:#a81420;--azul:#173a78;--cielo:#e3edfa;--tinta:#11223f;--mut:#4d5d78;--foco:#173a78;--borde:#173a7830;--rc:2px;--smp:#e3edfa;--smi:#11223f;--smc:#d41f2c;--hh:78px}
 body{font-family:Archivo,system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3{font-weight:800;font-stretch:118%;line-height:.98;letter-spacing:-.035em}h2{font-size:clamp(34px,4.7vw,66px)}h3{letter-spacing:-.02em}
 .b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:2px;background:var(--rojo);color:#fff;font-weight:700;font-stretch:108%;text-decoration:none}.b:hover{background:var(--rojoo)}.b.c{background:#fff;color:var(--azul);box-shadow:inset 0 0 0 2px var(--azul)}.b:disabled{background:#8f9cb3;cursor:default}
-.palo{background:repeating-linear-gradient(-45deg,var(--rojo) 0 22px,#fff 22px 44px,var(--azul) 44px 66px,#fff 66px 88px);background-size:124.45px 124.45px}
+.palo{overflow:hidden;position:relative}.palo i{position:absolute;inset:-130px;background:repeating-linear-gradient(-45deg,var(--rojo) 0 22px,#fff 22px 44px,var(--azul) 44px 66px,#fff 66px 88px);background-size:124.45px 124.45px}
 .pitch{background:var(--azul);color:#fff}
 header{background:#fff;position:sticky;top:0;z-index:20}header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
 .logo{font-weight:900;font-stretch:125%;font-size:23px;letter-spacing:-.045em;text-decoration:none}
 nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{color:var(--rojo)}nav .cta{min-height:48px;padding:0 22px}
 html{scroll-padding-top:calc(var(--hh) - 1px)}
-/* portada: el poste de barbero barre la pantalla y cambia el peinado */
-.esc{position:relative;overflow:clip;background:var(--cielo);height:min(720px,calc(100svh - var(--hh)));min-height:560px}
+/* portada: el poste de barbero entre el texto y la foto */
+.esc{position:relative;overflow:clip;background:var(--cielo);height:clamp(500px,calc(100svh - var(--hh) - 112px),860px)}
 .tela{position:absolute;inset:0 0 0 34%;overflow:hidden}.tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.tela img+img{visibility:hidden}.f0{object-position:60% 40%}.f1{object-position:46% 40%}.f2{object-position:50% 34%}.f3{object-position:50% 24%}
+.f0{object-position:60% 40%}
 .pan{position:absolute;inset:0;background:var(--cielo);clip-path:polygon(0 0,calc(48% + var(--s)) 0,calc(48% - var(--s)) 100%,0 100%)}
 .esc{--bw:clamp(64px,7.4vw,118px);--s:60px}
 .barra{position:absolute;top:-2%;height:104%;left:48%;margin-left:calc(var(--bw)/-2);width:var(--bw);overflow:hidden;transform:skewX(calc(-1*var(--sk,10deg)));border-inline:6px solid #fff;z-index:2}
-.barra i{position:absolute;inset:-140px 0}
 .txt{position:absolute;inset:0;width:calc(48% - var(--s) - var(--bw)/2);padding-left:var(--g);z-index:3;--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2))}
 .txt>*{position:absolute;left:var(--g);right:0;top:50%;translate:0 -50%}
-.txt{container-type:inline-size}.hero h1{font-size:clamp(36px,min(5.3vw,11.5svh,16.4cqi),88px);line-height:.94}.hero h1+p{font-size:clamp(18px,1.5vw,21px);margin:18px 0 24px;max-width:32ch}
-.pas{visibility:hidden}.pas li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;padding:.07em 0;font:800 clamp(36px,min(5vw,11svh,14.6cqi),84px)/1.02 Archivo;font-stretch:118%;letter-spacing:-.045em}.pas small{font:600 clamp(16px,1.5vw,21px)/1.2 Archivo;letter-spacing:0;color:var(--mut);white-space:nowrap}
-.lib{position:absolute;left:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2));bottom:clamp(20px,5svh,46px);z-index:4;visibility:hidden}.lib strong{display:block;font-size:19px;margin-bottom:10px}#pron{display:flex;flex-wrap:wrap;gap:8px}#pron button{min-height:54px;border:0;padding:0 18px;background:var(--rojo);color:#fff;font-weight:700;border-radius:2px;font-size:18px}#pron button:hover{background:var(--rojoo)}
+.txt{container-type:inline-size}.hero h1{font-size:clamp(36px,min(5.3vw,11.5svh,14.9cqi),88px);line-height:.94}.hero h1+p{font-size:clamp(18px,1.5vw,21px);margin:18px 0 24px;max-width:32ch}
+.lib strong{display:block;font-size:19px;margin-bottom:10px}#pron,.lib .bs{display:flex;flex-wrap:wrap;gap:8px}#pron button{min-height:56px;border:0;padding:0 18px;background:var(--rojo);color:#fff;font-weight:700;border-radius:2px;font-size:18px}#pron button:hover{background:var(--rojoo)}.lib a{display:inline-block;margin-top:14px;padding:6px 0;font-weight:700;text-underline-offset:5px}
 .hero .fej{z-index:1}
-.viva .hero{height:calc((100svh - var(--hh))*4.5)}.viva .esc{position:sticky;top:var(--hh);height:calc(100svh - var(--hh));min-height:0;max-height:none}
-.viva .pas li{opacity:.2;transition:opacity .35s}.viva .pas li.on{opacity:1}.viva .pas{top:42%}
 .dat{border-bottom:1px solid var(--borde)}.dat .w{display:grid;grid-template-columns:auto 1fr 1fr;gap:16px clamp(24px,5vw,80px);padding-block:26px;align-items:center}.dat b{font-weight:800;font-stretch:118%;font-size:21px;display:block}.dat .n{display:flex;align-items:center;gap:16px}.dat .n i{font:900 60px/1 Archivo;font-stretch:120%;letter-spacing:-.05em;color:var(--rojo)}
+.res,.vis{position:relative;overflow-x:clip}.res h2{position:relative;width:max-content;max-width:100%}.res .rd{--ar:.4004;--d:clamp(56px,5.6vw,80px);left:calc(100% + var(--d)*1.9);top:46%}.vis>.rd{--ar:.7878;--d:clamp(160px,18.5vw,330px);left:calc(100% - var(--d)*.5);top:calc(100% - var(--d)*.6347)}
 .res{padding-block:clamp(56px,8vw,116px)}.res .g{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:clamp(26px,5vw,70px);margin-top:32px;align-items:start}
 .res fieldset{padding-bottom:32px}.res legend{font-weight:800;font-stretch:118%;font-size:22px;letter-spacing:-.02em;padding-bottom:12px}
 .sv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:8px}.sv button{display:grid;grid-template-columns:1fr auto;text-align:left;border:0;background:var(--cielo);padding:12px 16px;min-height:66px;align-items:center;gap:0 10px;border-radius:2px}.sv span{font-weight:700;line-height:1.2}.sv small{grid-column:1;color:var(--mut);font-size:14.5px}.sv b{grid-area:1/2/3/3;font-size:20px;font-weight:800}
@@ -104,17 +108,16 @@ html{scroll-padding-top:calc(var(--hh) - 1px)}
 .dias{display:grid;grid-auto-flow:column;grid-auto-columns:70px;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}.dias button{border:0;background:var(--cielo);padding:9px 0;font-size:14px;line-height:1.25;border-radius:2px}.dias b{display:block;font-weight:800;font-size:25px;line-height:1.15}
 :is(.dias,.horas) :disabled{opacity:.4;text-decoration:line-through;cursor:default}.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:12px}.horas button{min-height:48px;border:0;background:var(--cielo);font-weight:700;border-radius:2px}
 .cita{border:2px solid var(--azul);position:sticky;top:98px}.cita .palo{height:16px}.cita .i{padding:clamp(20px,2.6vw,32px)}.cita h3{font-size:28px;margin-bottom:12px}.cita .fr{font-size:20px;line-height:1.4;margin-bottom:18px}.cita .b{width:100%}.nota{color:var(--mut);font-size:15px;margin-top:16px}
-.gal{background:var(--cielo);padding-block:clamp(56px,8vw,116px)}.gal .w>p{font-size:19px;margin-top:12px}.gal .g{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,20vw,270px);gap:12px;margin-top:30px}.gal figure{position:relative;overflow:hidden}.gal img{width:100%;height:100%;object-fit:cover}.gal .a{grid-area:span 2/span 2}.gal .l{grid-column:span 2}
+.gal{background:var(--cielo);padding-block:clamp(56px,8vw,116px)}.gal .w>p{font-size:19px;margin-top:12px}.gal .g{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,20vw,270px);gap:12px;margin-top:30px}.gal figure{position:relative;overflow:clip}.gal img{width:100%;height:100%;object-fit:cover}.gal .a{grid-area:span 2/span 2}.gal .l{grid-column:span 2}
 .vis{background:var(--cielo);padding-block:clamp(56px,8vw,116px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:22px}.dir{font-weight:700;font-stretch:112%;font-size:clamp(23px,2.5vw,33px);line-height:1.2;letter-spacing:-.025em;margin-bottom:14px}.hoy td{font-weight:800;color:var(--rojoo)}
 footer .palo{height:22px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding-block:24px;font-size:15px}
 @media(max-width:860px){:root{--hh:68px}.res .g,.vis .w{grid-template-columns:minmax(0,1fr)}.dat .w{grid-template-columns:1fr;padding-block:18px}.dat .w>div:not(.n){display:none}.cita{position:static}.gal .g{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw}.gal .l{display:none}nav{gap:8px}
-.esc{--bw:76px;--s:34px;height:auto;min-height:0;display:flex;flex-direction:column}.pan{display:none}.txt{position:relative;inset:auto;width:auto;padding:0}.txt>*{position:relative;left:auto;right:auto;top:auto;translate:none;padding:20px clamp(18px,4.5vw,60px) 20px}.txt .pas,.lib{display:none}.tela{position:relative;inset:auto;height:min(92vw,560px);border-top:0}.barra{display:none}
-.hero h1{font-size:clamp(34px,min(10.6vw,7svh),64px)}.hero h1+p{font-size:17px;margin:10px 0 0}.hero h1+p+.bs{margin-top:16px}
-.viva .esc{display:block}.viva .txt{position:absolute;inset:0 0 auto;z-index:3}.viva .txt>*{position:absolute;inset:0 0 auto}.viva .txt .pas{display:block;top:0;padding-block:14px 14px}.viva .barra{display:block;top:var(--pt,170px);height:auto;bottom:0}
-.viva .pas li{font-size:clamp(28px,min(9.6vw,5.4svh),54px);flex-wrap:nowrap;justify-content:space-between}.viva .pas small{font-size:16px}
-.viva .tela{position:absolute;inset:var(--pt,170px) 0 0;height:auto}
-.viva .lib{display:block;left:clamp(14px,4vw,40px);right:clamp(14px,4vw,40px);bottom:calc(88px + env(safe-area-inset-bottom));background:#fff;padding:14px 16px 16px}#pron button{flex:1 1 0;padding:0 8px;font-size:17px}
+.esc{height:auto;min-height:calc(100svh - var(--hh) - 158px - env(safe-area-inset-bottom));display:flex;flex-direction:column}.pan{display:none}.txt{position:relative;inset:auto;width:auto;padding:0;container-type:normal}.txt>*{position:relative;left:auto;right:auto;top:auto;translate:none;padding:clamp(14px,2.6svh,22px) clamp(18px,4.5vw,60px) clamp(16px,2.8svh,24px)}.tela{position:relative;inset:auto;flex:1;min-height:clamp(200px,34svh,420px)}
+.barra{position:relative;order:0;left:0!important;top:0;margin:0;width:auto;height:22px;transform:none;border:0;border-block:4px solid #fff}
+.hero h1{font-size:clamp(34px,min(10.6vw,6.4svh),64px)}.hero h1+p{display:none}.lib{margin-top:clamp(10px,2svh,18px)}.lib strong{font-size:17px;margin-bottom:8px}.lib a{display:none}#pron button{flex:1 1 0;padding:0 8px;font-size:17px}
+.res .rd{--d:clamp(42px,11.6vw,66px);left:calc(100vw - 2*clamp(18px,4.5vw,60px) - var(--d)*1.1);top:44%}.vis>.rd{--d:clamp(118px,37vw,220px)}.vis{padding-bottom:clamp(76px,20vw,120px)}
 .hero .fej{bottom:auto;top:10px;right:10px;font-size:11.5px}}
+@media(min-width:861px) and (max-height:620px){.hero h1+p{display:none}.lib{margin-top:16px}}
 @media(max-width:480px){.logo{font-size:18px}nav .cta{padding:0 14px;font-size:16px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Luis Peluqueros", "url": "https://porquefalla-canal.github.io/webs-de-barrio/p/luis-unl9z/", "image": "https://porquefalla-canal.github.io/webs-de-barrio/p/luis-unl9z/img/og.jpg", "telephone": "+34 963 33 35 91", "address": {"@type": "PostalAddress", "streetAddress": "Carrer de Lluís Oliag, 34", "postalCode": "46006", "addressLocality": "València", "addressCountry": "ES"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "10:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "10:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00"}]}</script>
@@ -123,19 +126,17 @@ footer .palo{height:22px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;just
 <div class="pitch"><div class="w"><span><b>Propuesta <span class="lg">de web </span>para Luis Peluqueros</b><span class="lg">, preparada por Webarri</span><span class="co">, con datos de ejemplo</span></span><span class="lg">Servicios, precios, horario y fotos de ejemplo</span></div></div>
 <header><div class="w"><a class="logo" href="#inicio">Luis Peluqueros</a><nav aria-label="Principal"><a href="#trabajos">Trabajos</a><a href="#visitanos">Horario</a><a class="b cta" href="#reservar">Pedir cita</a></nav></div></header>
 <section class="hero" id="inicio"><div class="esc" id="esc">
-  <div class="tela" id="tela"><img class="f0" src="img/h0.webp" width="1600" height="1068" srcset="img/h0m.webp 860w, img/h0.webp 1600w" sizes="(max-width:860px) 58vw, 66vw" alt="Peluquera secando y peinando a un cliente en un salón luminoso" fetchpriority="high"><img class="f1" data-src="img/h1.webp" width="1500" height="1000" alt=""><img class="f2" data-src="img/h2.webp" width="1300" height="1950" alt=""><img class="f3" data-src="img/h3.webp" width="1300" height="1954" alt=""><span class="fej">Fotos de ejemplo</span></div>
-  <div class="pan" aria-hidden="true"></div><div class="barra" id="barra" aria-hidden="true"><i class="palo" id="rayas"></i></div>
-  <div class="txt"><div class="t" id="tit"><h1>Tu peluquería de siempre</h1><p>Y la cita, en un minuto desde el móvil. También de noche y en domingo.</p><div class="bs"><a class="b dup" href="#reservar">Pedir cita</a></div></div>
-  <ul class="pas" id="pas"><li>Corte <small>desde 12 €</small></li><li>Color <small>desde 25 €</small></li><li>Recogido <small>45 €</small></li></ul></div>
-  <div class="lib" id="lib"><strong>Lo primero que queda libre</strong><div id="pron"></div></div>
+  <div class="tela" id="tela"><img class="f0" src="img/h0.webp" width="1600" height="1068" srcset="img/h0m.webp 860w, img/h0.webp 1600w" sizes="(max-width:860px) 100vw, 66vw" alt="Peluquera secando y peinando a un cliente en un salón luminoso" fetchpriority="high"><span class="fej">Foto de ejemplo</span></div>
+  <div class="pan" aria-hidden="true"></div><div class="barra palo" id="barra" aria-hidden="true"><i></i></div>
+  <div class="txt"><div class="t" id="tit"><h1>Tu peluquería de siempre</h1><p>Y la cita, en un minuto desde el móvil. También de noche y en domingo.</p><div class="lib"><strong>Lo primero que queda libre</strong><div id="pron"></div><a class="dup" href="#reservar">Elegir otro día</a></div></div></div>
 </div></section>
 <section class="dat"><div class="w"><div class="n"><i>4,9</i><span><b>En Google</b>con 156 reseñas</span></div><div><b>Carrer de Lluís Oliag, 34</b>Monteolivete, València</div><div><b><a href="#" data-tel="+34963333591">963 33 35 91</a></b>También por teléfono, si lo prefieres</div></div></section>
-<section class="res" id="reservar"><div class="w"><h2>Pide tu cita</h2><div class="g"><div id="pasos"><fieldset><legend>Qué te hacemos</legend><div class="sv corta4" id="svc" data-mas="Ver los 9 servicios"></div></fieldset><fieldset><legend>Qué día y a qué hora</legend><div class="dias" id="days"></div><div class="horas" id="slots"></div></fieldset></div>
-  <aside class="cita" aria-live="polite"><div class="palo" aria-hidden="true"></div><div class="i"><h3>Tu cita</h3><p class="fr" id="frase"></p><form id="f"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required pattern="[+0-9 .\-]{9,18}" title="Nueve números, o con el prefijo si es de otro país" autocomplete="tel"></label><button class="b" id="go" type="submit" disabled>Elige una hora</button><div class="ok" role="status"></div></form><p class="nota">Es una propuesta: no se guarda ninguna reserva.</p></div></aside></div></div></section>
+<section class="res" id="reservar"><div class="w"><h2>Pide tu cita<span class="rd" data-m="util" data-l="1" data-g="24" aria-hidden="true"><img src="img/cepillo.webp" width="179" height="447" alt=""></span></h2><div class="g"><div id="pasos"><fieldset><legend>Qué te hacemos</legend><div class="sv corta4" id="svc" data-mas="Ver los 9 servicios"></div></fieldset><fieldset><legend>Qué día y a qué hora</legend><div class="dias" id="days"></div><div class="horas" id="slots"></div></fieldset></div>
+  <aside class="cita" aria-live="polite"><div class="palo" aria-hidden="true"><i></i></div><div class="i"><h3>Tu cita</h3><p class="fr" id="frase"></p><form id="f"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required pattern="[+0-9 .\-]{9,18}" title="Nueve números, o con el prefijo si es de otro país" autocomplete="tel"></label><button class="b" id="go" type="submit" disabled>Elige una hora</button><div class="ok" role="status"></div></form><p class="nota">Es una propuesta: no se guarda ninguna reserva.</p></div></aside></div></div></section>
 <section class="gal" id="trabajos"><div class="w"><h2>Trabajos del salón</h2><div class="g"><figure class="a"><img src="img/g1.webp" width="1000" height="1091" alt="Peluquero cortando el pelo a un cliente con barba" loading="lazy"></figure><figure><img src="img/g2.webp" width="700" height="1049" alt="Lavado de pelo en el salón" loading="lazy"></figure><figure><img src="img/g3.webp" width="700" height="764" alt="Corte de pelo corto con degradado" loading="lazy"></figure><figure><img src="img/g4.webp" width="700" height="764" alt="Secado con cepillo y secador" loading="lazy"></figure><figure><img src="img/g5.webp" width="700" height="871" alt="Ondas hechas con tenacilla" loading="lazy"></figure></div><p class="nota">Fotos de ejemplo. Aquí irán vuestros trabajos.</p></div></section>
-<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de Lluís Oliag, 34<br>46006 València</p><p>Teléfono: <a href="#" data-tel="+34963333591">963 33 35 91</a></p><p class="bs" style="margin-top:22px;padding:0"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Luis%20Peluqueros%2C%20Carrer%20de%20Llu%C3%ADs%20Oliag%2034%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="#reservar">Pedir cita</a></p></div></div></section>
+<section class="vis" id="visitanos"><div class="rd" data-m="fijo" aria-hidden="true"><img src="img/secador.webp" width="464" height="589" alt=""></div><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de Lluís Oliag, 34<br>46006 València</p><p>Teléfono: <a href="#" data-tel="+34963333591">963 33 35 91</a></p><p class="bs" style="margin-top:22px;padding:0"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Luis%20Peluqueros%2C%20Carrer%20de%20Llu%C3%ADs%20Oliag%2034%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="#reservar">Pedir cita</a></p></div></div></section>
 <div class="fija" data-oc="#reservar"><a class="b c" href="#" data-tel="+34963333591">Llamar</a><a class="b" href="#reservar">Pedir cita</a></div>
-<footer><div class="palo" aria-hidden="true"></div><div class="w"><span>Luis Peluqueros. Carrer de Lluís Oliag, 34, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
+<footer><div class="palo" aria-hidden="true"><i></i></div><div class="w"><span>Luis Peluqueros. Carrer de Lluís Oliag, 34, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -196,21 +197,28 @@ const draw=()=>{atajos();$('svc').innerHTML=SV.map(s=>`<button type="button" ari
  $('go').disabled=!S.time;$('go').textContent=S.time?'Reservar esta cita':'Elige una hora'};
 $('pasos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.svc){S.svc=D.svc;cabe()}if(D.day){S.day=D.day;S.time=null}if(D.t)S.time=D.t;document.querySelector('.cita .ok').style.display='none';draw()};
 $('pron').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.day=b.dataset.d;S.time=b.dataset.t;draw();$('reservar').scrollIntoView()};
-/* Portada: el poste va y viene, y cada pasada deja un peinado nuevo */
-{const te=$('tela'),ba=$('barra'),ra=$('rayas'),T=$('tit'),P=$('pas'),L=$('lib'),E=$('esc'),im=[...te.querySelectorAll('img')],li=[...P.children],mv=matchMedia('(max-width:860px)');
-/* pasadas: tramo de la bajada y foto que deja */
-const V=[[.05,.22,1],[.3,.47,2],[.55,.72,3],[.8,.95,0]],Z=[0,1,2,3,0];let W=0,A=0,s=0,x0=0,x1=0,d0=0,off=0;
-bajada($('inicio'),E,p=>{let k=V.findIndex(v=>p<v[1]);if(k<0)k=V.length;const v=V[k],u=v?su(tr(p,v[0],v[1])):0,ida=k%2===0,c=ida?x0+(x1-x0)*u:x1+(x0-x1)*u,X=c-off,q=v&&u>0;
- im.forEach((m,i)=>{const nueva=q&&i===v[2],fija=i===Z[k];m.style.visibility=nueva||fija?'visible':'hidden';m.style.zIndex=0;m.style.clipPath=nueva?ida?`polygon(0 0,${X+s}px 0,${X-s}px 100%,0 100%)`:`polygon(${X+s}px 0,100% 0,100% 100%,${X-s}px 100%)`:fija&&q?ida?`polygon(${X+s}px 0,100% 0,100% 100%,${X-s}px 100%)`:`polygon(0 0,${X+s}px 0,${X-s}px 100%,0 100%)`:'none'});
- const m=mv.matches,dy=m?d0*(1-su(tr(p,.03,.15))):0;ba.style.transform=`translate3d(${c-x0}px,${dy}px,0) skewX(${-Math.atan(2*s/A)}rad)`;ra.style.transform=`translate3d(0,${(c*.55)%124.45}px,0)`;
- const a=su(tr(p,.03,.12)),b=su(tr(p,.09,.17));
- T.style.cssText=`opacity:${1-a};transform:translate3d(0,${-40*a}px,0);visibility:${a>.98?'hidden':'visible'}`;P.style.cssText=`opacity:${b};transform:translate3d(0,${28*(1-b)}px,0);visibility:${b>.02?'visible':'hidden'}`;
- [.12,.36,.61].forEach((t,i)=>li[i].classList.toggle('on',p>=t));const o=su(tr(p,.88,.97));L.style.cssText=`opacity:${o};transform:translate3d(0,${24*(1-o)}px,0);visibility:${o>.02?'visible':'hidden'}`;
- te.style.transform=m?`translate3d(0,${dy}px,0)`:''},
-()=>{const m=mv.matches;W=E.offsetWidth;const cs=getComputedStyle(E);s=parseFloat(cs.getPropertyValue('--s'));const bw=ba.offsetWidth;
- if(m){E.style.setProperty('--pt',P.offsetHeight+'px');d0=Math.max(0,T.offsetHeight-P.offsetHeight);off=0;A=E.offsetHeight-P.offsetHeight;x0=bw*.62;x1=W+s+bw}else{off=te.offsetLeft;A=E.offsetHeight;x0=W*.48;x1=W+s+bw}
- ba.style.left=x0+'px';E.style.setProperty('--sk',Math.atan(2*s/A)+'rad')},
-()=>{for(const n of[E,te,ba,ra,T,P,L,...im])n.removeAttribute('style')})}
+/* Las cosas acompañan al bajar: nunca paran la página ni tapan el texto. Con «reducir movimiento» se quedan en su sitio.
+   data-m: vaso (se desliza, no gira), util (gira poco), fijo (no gira), nada = plato que rueda. data-l: lado del que entra. data-de: sale de esa pieza de la portada y baja contigo; data-b: cuánto se abre hacia fuera por el camino (en veces su ancho); data-g: inclinación con la que se queda. */
+const acompana=({fotos='',mueve=()=>{},monta=()=>{},quita=()=>{},dura=1.6}={})=>{const R=document.documentElement,rd=[...document.querySelectorAll('.rd')],fo=fotos?[...document.querySelectorAll(fotos)]:[],mq=matchMedia('(prefers-reduced-motion:reduce)'),G=180/Math.PI;let on=false,W=0,A=0,S=0,t0=0,raf=0,D=[],F=[];
+const pag=e=>{const c=e.getBoundingClientRect();return{x:c.left,y:c.top+scrollY,w:c.width,h:c.height}},cen=n=>{const o=n.offsetParent;if(!o)return null;const c=pag(o);return{x:c.x+o.clientLeft+n.offsetLeft,y:c.y+o.clientTop+n.offsetTop,w:n.offsetWidth,h:n.offsetHeight}};
+const mide=()=>{if(!on)return;W=R.clientWidth;A=innerHeight;monta(W,A);
+D=rd.map(n=>{const c=cen(n);if(!c)return null;const i=+n.dataset.l||(c.x<W/2?-1:1),de=n.dataset.de&&cen(document.querySelector(n.dataset.de));return{...c,r:c.w/2,i,b:(+n.dataset.b||0)*c.w,g:+n.dataset.g||0,m:n.dataset.m,d:(i>0?W-c.x:c.x)+c.w/2+14,de,s:Math.max(120,c.y-A*(W<=860?.44:.5))}});
+F=fo.map(n=>{const c=pag(n.parentElement);return[c.y,c.h]});raf||(raf=requestAnimationFrame(pinta))};
+const pinta=t=>{t0||(t0=t);const Y=scrollY,T=(t-t0)/1000;S+=(Y-S)*.22;if(Math.abs(Y-S)<.4)S=Y;mueve(S,T,A,W);
+rd.forEach((n,k)=>{const d=D[k];if(!d)return;const f=n.firstElementChild;
+if(d.de){const a=su(cl(S/d.s)),ax=su(cl(S/d.s*1.7)),u=1-sal(cl((T-.2)/.75)),v=cl((S-d.s)/A);n.style.transform=`translate3d(${(d.de.x-d.x)*(1-ax)+(d.m?u*W*.5:0)+d.b*Math.sqrt(Math.sin(a*Math.PI)+1e-9)}px,${(d.de.y-d.y)*(1-a)+(d.m?0:u*d.de.w*1.4)}px,0) scale(${1+(d.de.w/d.w-1)*(1-a)})`;f.style.transform=`rotate(${d.m?u*9+Math.sin(a*Math.PI)*-7:u*60+a*200+v*70}deg)`;return}
+const v=(S+A-d.y)/A;if(v<-.5||v>1.6)return;const u=1-sal(cl((v-.02)/.46)),x=d.i*d.d*(u+(d.m?0:.3*cl(v-.72)));n.style.transform=`translate3d(${x}px,0,0)`;
+f.style.transform=d.m==='fijo'?'':`rotate(${d.m==='vaso'?-d.i*9*u*(1-u)*4*.5-d.i*3*u:d.m?d.g+d.i*(u*70-(v-.5)*16):x/d.r*G+v*24*d.i}deg)`});
+fo.forEach((n,k)=>{const[y,h]=F[k],v=(S+A-y)/(A+h);if(v>-.1&&v<1.1)n.style.transform=`translate3d(0,${(v-.5)*7}%,0) scale(1.09)`});
+raf=on&&(S!==Y||T<dura)?requestAnimationFrame(pinta):0};
+const pon=()=>{on=!mq.matches;R.classList.toggle('viva',on);if(on){S=scrollY;mide()}else{cancelAnimationFrame(raf);raf=0;for(const n of[...rd,...fo]){n.style.transform='';if(n.firstElementChild)n.firstElementChild.style.transform=''}quita()}};
+addEventListener('scroll',()=>{if(on&&!raf)raf=requestAnimationFrame(pinta)},{passive:true});addEventListener('resize',mide);new ResizeObserver(mide).observe(document.body);mq.addEventListener('change',pon);document.fonts&&document.fonts.ready.then(mide);pon()};
+/* pieza de portada que llega al abrir y se queda un poco atrás al bajar: [x, y (en % de su tamaño), giro, cuánto se queda] */
+const llega=(n,i,[x,y,g,k],S,T)=>{const u=1-sal(cl((T-.05-i*.08)/.75));n.style.transform=`translate3d(${x*u}%,calc(${y*u}% + ${S*k}px),0)`;n.firstElementChild.style.transform=`rotate(${g*u+S*k*.5}deg)`};
+/* las rayas del poste giran al abrir y al bajar */
+{const E=$('esc'),BA=$('barra'),ra=[...document.querySelectorAll('.palo i')];
+acompana({fotos:'.tela>img,.gal img',mueve(S,T){const x=(S*.35-90*(1-sal(cl(T/1.4))))%124.45;for(const n of ra)n.style.transform=`translate3d(${x}px,0,0)`},
+monta(){BA.style.setProperty('--sk',Math.atan(2*parseFloat(getComputedStyle(E).getPropertyValue('--s'))/E.offsetHeight)+'rad')},quita(){for(const n of ra)n.removeAttribute('style')}})}
 horario(H,$('hours'));draw();
 enviado($('f'),()=>{const d=DAYS.find(x=>iso(x)===S.day);return`Gracias, ${$('nombre').value.trim()}. En la web real tu cita del ${DIAS[d.getDay()]} ${d.getDate()} a las ${S.time} quedaría guardada y te llegaría un recordatorio por WhatsApp. En esta propuesta no se guarda nada.`});
 }
