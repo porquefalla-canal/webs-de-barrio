@@ -70,6 +70,13 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 /* alérgenos: ocultos hasta que se piden */
 .alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
 .al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+/* cosas que acompañan al bajar. Sin movimiento (o sin JavaScript) ya están en su sitio */
+.rd{position:absolute;width:var(--d);aspect-ratio:var(--ar,1);translate:-50% -50%;pointer-events:none;z-index:3}
+.viva .rd,.viva .rd img{will-change:transform}
+.rd img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px var(--som,#0005))}
+.rd[data-m=vaso] img{transform-origin:50% 100%}
+.viva .va{visibility:hidden}
+.solo-m{display:none}@media(max-width:860px){.solo-m{display:block}.solo-e{display:none}}
 :root{color-scheme:light;--nar:#ff7a12;--naro:#b84a00;--narc:#fff0e2;--tinta:#1d2733;--mut:#52606f;--az:#0a4d8c;--foco:#0a4d8c;--borde:#1d273326;--rc:4px;--smp:#ff7a12;--smi:#1d2733;--smc:#1d2733;--hh:78px;--g:clamp(18px,4.5vw,60px);--iz:max(var(--g),calc(50vw - 620px))}
 html{scroll-padding-top:var(--hh)}
 body{font-family:Barlow,system-ui,sans-serif;font-size:18px;color:var(--tinta);background:#fff}
@@ -79,22 +86,21 @@ header{position:sticky;top:0;z-index:20;background:#fff}
 header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:var(--hh)}
 .logo{font:800 34px/1 "Barlow Condensed",sans-serif;letter-spacing:-.01em;text-decoration:none}.logo b{color:var(--naro)}
 nav{display:flex;gap:26px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{color:var(--naro)}nav .cta{min-height:50px;padding:0 20px;font-size:20px;background:var(--nar);color:var(--tinta)}nav .cta:hover{background:var(--tinta);color:#fff}
-/* portada: se va la luz, llega el técnico y vuelve; el precio no se mueve */
+/* portada: la lámpara se enciende y se balancea al bajar; la bombilla baja contigo */
 .hero{position:relative;background:var(--nar)}
-.esc{--bar:0px;--lx:73%;--eh:clamp(540px,100svh - var(--hh),1200px);--lh:calc(var(--eh)*.52);position:relative;overflow:hidden;height:calc(100svh - var(--hh));min-height:540px;max-height:1200px;background:var(--nar)}
-.luz,.osc{position:absolute;inset:0}
-.luz{background:radial-gradient(70% 74% at var(--lx) 62%,#ffc36b 0,#ffa03c 34%,#ff7a1200 78%)}
-.osc{background:#17356f;opacity:0}
-.lam{position:absolute;z-index:3;left:var(--lx);top:0;height:var(--lh);aspect-ratio:810/1240;transform:translateX(-50%)}.lam img{position:absolute;inset:0;width:100%;height:100%;max-width:none}.lam .ap{opacity:0}
-.haz{position:absolute;z-index:1;left:var(--lx);top:calc(var(--lh)*.93);width:calc(var(--lh)*2.6);height:calc(var(--eh)*.72);transform:translateX(-50%);background:linear-gradient(#fff2c9e6,#fff2c900 82%);clip-path:polygon(38.6% 0,61.4% 0,96% 100%,4% 100%);filter:blur(1px)}
-.tec{position:absolute;z-index:4;left:calc(var(--lx) + 3vw);bottom:0;height:50%;width:auto;max-width:none;transform:translateX(-50%)}
-.lin{position:absolute;z-index:2;inset:0;background:radial-gradient(36vw 36vw at calc(var(--lx) + 6vw) 74%,#ffb04fe0,#ffb04f00 70%);opacity:0}
-.tx{position:absolute;z-index:5;inset:0 auto var(--bar) 0;width:calc(var(--iz) + min(51vw,840px));padding:24px 0 24px var(--iz);display:grid;align-content:center;justify-items:start}
-.tx h1{font-size:clamp(56px,min(9vw,18.6svh),156px);line-height:.84;font-weight:800;letter-spacing:-.02em}
+.esc{--lx:73%;--eh:clamp(500px,calc(100svh - var(--hh) - 92px),900px);--lh:calc(var(--eh)*.5);--th:calc(var(--eh)*.6);position:relative;overflow:hidden;height:var(--eh);background:radial-gradient(70% 74% at var(--lx) 62%,#ffc36b 0,#ffa03c 34%,#ff7a1200 78%) var(--nar)}
+.lam{position:absolute;z-index:3;left:var(--lx);top:-14px;height:var(--lh);aspect-ratio:810/1240;transform:translateX(-50%);transform-origin:50% 0}.lam img{position:absolute;inset:0;width:100%;height:100%;max-width:none}.lam .ap{opacity:0}
+.haz{position:absolute;z-index:1;left:var(--lx);top:calc(var(--lh)*.93 - 14px);width:calc(var(--lh)*2.6);height:calc(var(--eh)*.72);transform:translateX(-50%);transform-origin:50% calc(var(--lh)*-.93);background:linear-gradient(#fff2c9e6,#fff2c900 82%);clip-path:polygon(38.6% 0,61.4% 0,96% 100%,4% 100%);filter:blur(1px)}
+.tec{position:absolute;z-index:4;left:calc(var(--lx) + 2vw);bottom:0;height:var(--th);aspect-ratio:989/968;transform:translateX(-50%)}.tec>img{position:relative;z-index:4;width:100%;height:100%}
+.bom{position:absolute;z-index:3;left:calc(var(--lx) + 2vw + var(--th)*.426);top:calc(100% - var(--th)*.475);width:calc(var(--th)*.165);aspect-ratio:818/1506;translate:-50% -50%}.bom img{width:100%}
+.tx{position:absolute;z-index:5;inset:0 auto 0 0;width:calc(var(--iz) + min(51vw,840px));padding:24px 0 24px var(--iz);display:grid;align-content:center;justify-items:start}
+.tx h1{font-size:clamp(56px,min(8.8vw,18svh),156px);line-height:.84;font-weight:800;letter-spacing:-.02em}
 .tx p{font-size:clamp(19px,1.7vw,23px);font-weight:500;line-height:1.4;max-width:32ch;margin-top:20px}.bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.mom{align-content:start;padding-top:clamp(24px,10svh,110px);visibility:hidden}.mom time{font:800 clamp(60px,min(8vw,17svh),140px)/.84 "Barlow Condensed",sans-serif;letter-spacing:-.02em}.mom h2{font-size:clamp(42px,min(5vw,11svh),86px);margin-top:14px}.mom p{margin-top:12px}
-.pre-c{position:absolute;z-index:5;left:var(--iz);bottom:calc(var(--bar) + clamp(20px,9svh,90px));background:#fff;color:var(--tinta);border-radius:6px;padding:16px 24px 18px;visibility:hidden}.pre-c small{display:block;font-size:17px;font-weight:600}.pre-c b{display:block;font:800 clamp(64px,min(8.6vw,18svh),150px)/.86 "Barlow Condensed",sans-serif;letter-spacing:-.02em}
-.viva .hero{height:500vh}.viva .esc{position:sticky;top:var(--hh)}
+.cal,.pre{position:relative;overflow-x:clip}
+.cal .tt{--d:clamp(92px,8.6vw,136px);position:relative}.cal .rd{--ar:.5432;--som:#b84a0055;--b:.5;left:calc(100% - var(--d)*.54);top:calc(100% - var(--d)*.9)}
+@media(min-width:861px){.cal .tt{padding-right:calc(var(--d)*1.14)}.cal .tel{font-size:clamp(44px,5.6vw,84px)}}
+.pre .fo{--d:clamp(92px,9vw,136px);position:relative}.pre figure{overflow:clip;border-radius:6px}.pre .rd{--ar:.772;left:calc(100% - var(--d)*.72);top:calc(100% - var(--d)*.5)}.pre .ele .rd{--ar:.818}
+.viva .min i{transform:scaleX(.02);transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.viva .min.ya i{transform:none}
 .cal{padding-block:clamp(52px,7vw,100px);background:var(--narc)}.cal .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px clamp(28px,6vw,90px);align-items:center}.cal .tt p{font-size:20px;margin:16px 0 26px;max-width:34ch}
 .tel{display:block;width:fit-content;font:800 clamp(50px,6.6vw,96px)/.9 "Barlow Condensed",sans-serif;text-decoration:none;letter-spacing:-.01em}.tel:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
 .tel+small{display:block;font-size:18px;font-weight:600;margin-top:10px}
@@ -104,7 +110,7 @@ nav{display:flex;gap:26px;align-items:center}nav a{text-decoration:none;font-wei
 .calc .b{width:100%}
 .gar{border-bottom:1px solid var(--borde)}.gar ul{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:26px;font-weight:600;line-height:1.3}.gar li{padding-left:16px;border-left:5px solid var(--nar)}
 .pre{padding-block:clamp(60px,8vw,120px)}.pre .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:36px}
-.pre img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}.pre h3{font-size:40px;margin:22px 0 6px}
+.pre figure img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.pre h3{font-size:40px;margin:22px 0 6px}
 .pre li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--borde)}.pre li b{font-size:20px}.pre li i{font:700 28px/1 "Barlow Condensed",sans-serif;color:var(--naro);white-space:nowrap}.pre li span{color:var(--mut);font-size:17px;grid-column:1/-1}
 .nota{color:var(--mut);font-size:16px;margin-top:22px}
 .zona{background:var(--narc);padding-block:clamp(60px,8vw,120px)}.zona .w{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,6vw,90px);align-items:start}
@@ -117,29 +123,25 @@ details{border-bottom:1px solid var(--borde)}summary{cursor:pointer;font-weight:
 footer{background:var(--narc);padding:24px 0;font-size:16px}
 @media(max-width:900px){.cal .w,.pre .g,.zona .w,.ped .w,.fin .w{grid-template-columns:minmax(0,1fr)}.gar ul{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){nav{gap:10px}.min li{grid-template-columns:118px 1fr 62px;gap:10px;font-size:17px}.gar{display:none}.min.corta4{margin-top:4px}}
-@media(max-width:860px){:root{--hh:66px}.esc{--lx:80%;--lh:calc(var(--eh)*.32)}.tx p{max-width:11.5em!important}
-.tx{width:auto;right:0;padding:clamp(18px,4svh,34px) var(--g) 0;align-content:start}.tx h1{font-size:clamp(50px,min(17vw,10.6svh),120px);margin-top:calc((100svh - var(--hh) - var(--bar))*.36)}.tx p{margin-top:12px;font-size:19px}
-.mom{padding-top:clamp(16px,3.4svh,30px)}.mom time{font-size:clamp(52px,min(17vw,10.4svh),120px)}.mom h2{font-size:clamp(34px,min(10.6vw,6.6svh),72px);max-width:6.4em}.mom p{max-width:15em;font-size:18px;margin-top:8px}
-.tec{height:44%;left:61%;bottom:var(--bar)}.pre-c{left:var(--g);bottom:auto;top:max(calc((100% - var(--bar))*.345),208px);padding:10px 16px 12px}.pre-c small{font-size:15px}.pre-c b{font-size:clamp(50px,min(16vw,10svh),110px)}.lin{background:radial-gradient(80vw 80vw at 74% 66%,#ffb04fe0,#ffb04f00 70%)}
-.viva .hero{height:430vh}.cal .tt p{margin-bottom:0}.cal .tel,.cal .tel+small,.ped .tel{display:none}}
-@media(max-width:860px) and (min-height:480px){.esc{--bar:74px}}
+@media(max-width:860px){:root{--hh:66px}.esc{--lx:83%;--eh:max(430px,calc(100svh - var(--hh) - 128px - env(safe-area-inset-bottom)));--lh:calc(var(--eh)*.4);--th:min(calc(var(--eh)*.54),88vw)}
+.tx{width:auto;right:0;padding:clamp(18px,3.6svh,32px) var(--g) 0;align-content:start}.tx h1{font-size:clamp(50px,min(18vw,10.6svh),124px);max-width:3.7em}
+.tec{left:47%}.bom{left:calc(47% + var(--th)*.426)}
+.cal{padding-top:32px}.cal .tt{--d:clamp(44px,13vw,80px)}.cal .tt p{padding-right:calc(var(--d)*1.3)}.cal .rd{--b:1.75;left:calc(100% - var(--d)*.5);top:calc(100% - var(--d)*.38)}.pre .fo{--d:clamp(80px,23vw,130px)}
+.cal .tt p{margin-bottom:0}.cal .tel,.cal .tel+small,.ped .tel{display:none}}
+@media(min-width:861px) and (max-height:720px){.tx{padding-block:10px}.tx h1{font-size:clamp(50px,min(8.8vw,15svh),110px)}.tx p{margin-top:12px}.tx .bs{margin-top:16px}}
+@media(max-width:860px) and (min-height:480px) and (max-height:700px){.esc{--th:min(calc(var(--eh)*.5),88vw)}.tx{padding-top:14px}.tx h1{font-size:clamp(46px,8.8svh,60px)}}
 </style>
 </head>
 <body>
 <div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap"><span>Web de ejemplo hecha por Webarri</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">Volver a Webarri</a></div>
 <header><div class="w"><a class="logo" href="#inicio">Llave <b>Fija</b></a><nav aria-label="Principal"><a href="#precios">Precios</a><a href="#zona">Zona</a><a href="#calcular">Calcular</a><a href="#presupuesto">Presupuesto</a><a class="b cta" href="#" data-tel="+34600000000" data-t="Llamar al 600 000 000">600 000 000</a></nav></div></header>
-<section class="hero" id="inicio"><div class="esc" id="esc">
-  <div class="luz"></div><div class="haz" id="haz"></div><div class="osc" id="osc"></div><div class="lin" id="lin"></div>
-  <img class="tec" id="tec" src="img/tecnico.webp" width="900" height="881" alt="Electricista con casco y guantes trabajando" style="visibility:hidden">
+<section class="hero" id="inicio"><div class="esc">
+  <div class="haz" id="haz"></div>
+  <div class="tec"><img src="img/tecnico.webp" width="900" height="881" alt="Electricista con casco y guantes cambiando una bombilla"></div><div class="bom va" id="va" aria-hidden="true"><img src="img/bombilla.webp" width="300" height="552" alt=""></div>
   <div class="lam" id="lam" aria-hidden="true"><img src="img/lam-on.webp" width="640" height="980" alt="" fetchpriority="high"><img class="ap" id="ap" src="img/lam-off.webp" width="640" height="980" alt=""></div>
-  <div class="tx" id="tit"><h1>Precio cerrado antes de empezar</h1><p class="dup">Fontanería y electricidad en València. Técnicos propios, factura y un año de garantía.</p><div class="bs dup"><a class="b" href="#calcular">Calcular mi precio</a></div></div>
-  <div class="tx mom"><time>9:10</time><h2>Se va la luz</h2><p>Nos llama o nos manda una foto.</p></div>
-  <div class="tx mom"><time>9:15</time><h2>Ya sabe el precio</h2><p>Se lo mandamos por escrito.</p></div>
-  <div class="tx mom"><time>10:00</time><h2>Llega el técnico</h2><p>Con las piezas en la furgoneta.</p></div>
-  <div class="tx mom"><time>10:40</time><h2>Vuelve la luz</h2><p>Y el precio sigue siendo el mismo.</p></div>
-  <div class="pre-c" id="pc"><small>Precio cerrado</small><b>85 €</b></div>
+  <div class="tx"><h1>Precio cerrado antes de empezar</h1><p class="dup">Fontanería y electricidad en València. Técnicos propios, factura y un año de garantía.</p><div class="bs dup"><a class="b" href="#calcular">Calcular mi precio</a></div></div>
 </div></section>
-<section class="cal" id="calcular"><div class="w"><div class="tt"><h2>¿Cuánto me va a costar?</h2><p>Díganos qué ha pasado y le damos una idea ahora mismo.</p><a class="tel" href="#" data-tel="+34600000000">600 000 000</a><small id="avail"></small></div>
+<section class="cal" id="calcular"><div class="w"><div class="tt"><h2>¿Cuánto me va a costar?</h2><p>Díganos qué ha pasado y le damos una idea ahora mismo.</p><a class="tel" href="#" data-tel="+34600000000">600 000 000</a><small id="avail"></small><span class="rd" data-m="vaso" data-de="#va" aria-hidden="true"><img src="img/bombilla.webp" width="300" height="552" alt=""></span></div>
   <div class="calc"><fieldset><legend>Qué ha pasado</legend><div class="op" id="prob"></div></fieldset><fieldset><legend>Para cuándo</legend><div class="op" id="when"></div></fieldset><div class="est" aria-live="polite"><b id="est"></b><span id="estnote"></span></div><a class="b" href="#presupuesto" id="go">Pedir que vengan</a></div></div></section>
 <section class="gar"><div class="w"><ul><li>Instaladores autorizados</li><li>Seguro de responsabilidad civil</li><li>Presupuesto y factura por escrito</li><li>Tarjeta, Bizum o efectivo</li></ul></div></section>
 <section class="pre" id="precios"><div class="w"><h2>Lo que cuesta cada cosa</h2><div class="g" id="svc"></div><p class="nota">Precios desde, con IVA, inventados para esta demo. El precio final se da por escrito antes de empezar.</p></div></section>
@@ -191,19 +193,8 @@ const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,
 cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
 /* botón que enseña u oculta los alérgenos de una lista */
 const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
-/* Portada: una avería contada en cuatro horas del reloj */
-{const E=$('esc'),MO=[...E.querySelectorAll('.mom')],TI=$('tit'),A=.05,P=.2,mv=matchMedia('(max-width:860px)');let W,H;
-bajada($('inicio'),E,(p,e)=>{const n=p<A?-1:Math.min(3,Math.floor((p-A)/P));
- /* oscuridad: parpadea una vez al irse y una al volver */
- const a=A+.005,z=A+P*3+.01;let o=p<a?0:p<a+.012?.75:p<a+.022?.2:p<z?1:p<z+.012?.3:p<z+.022?.85:0;
- $('osc').style.opacity=(o*.94).toFixed(3);$('haz').style.opacity=(1-o).toFixed(3);$('ap').style.opacity=o.toFixed(3);
- const t=su(tr(p,A+P*2-.03,A+P*2+.09));$('tec').style.visibility=t>0?'visible':'hidden';$('tec').style.transform=`translate3d(calc(-50% + ${((1-t)*W*.55).toFixed(1)}px),0,0)`;$('lin').style.opacity=(t*o).toFixed(3);$('tec').style.filter=o>.5?'brightness(.86)':'none';
- $('lam').style.transform=`translate(-50%,${((1-e)*-18).toFixed(1)}%)`;
- TI.style.visibility=n<0?'visible':'hidden';MO.forEach((m,i)=>{m.style.visibility=i===n?'visible':'hidden';m.style.color=o>.5?'#fff':''});
- const k=su(tr(p,A+P+.01,A+P+.05));$('pc').style.visibility=k>0?'visible':'hidden';$('pc').style.transform=`scale(${(.7+.3*k).toFixed(3)})`;$('pc').style.opacity=k},
-()=>{W=E.clientWidth;H=E.clientHeight},()=>{for(const x of[...MO,TI,$('osc'),$('haz'),$('ap'),$('lin'),$('pc'),$('lam')])x.style.cssText='';$('tec').style.cssText='visibility:hidden'})}
 const S={"Fontanería":["agua","Grifo abierto con agua salpicando",[["Fugas y humedades","Encontramos la fuga sin obras innecesarias.",55],["Desatascos","Fregaderos, inodoros, duchas y bajantes.",60],["Grifos y sanitarios","Cambio de grifos, cisternas y mecanismos.",45],["Termos y calentadores","Reparación, cambio e instalación.",70]]],"Electricidad":["luz","Lámparas de techo de color cobre encendidas",[["Averías eléctricas","Diferenciales que saltan, apagones, cortocircuitos.",55],["Enchufes y puntos de luz","Cambio de mecanismos y puntos nuevos.",40],["Cuadro eléctrico","Renovación con protecciones según norma.",220],["Boletín eléctrico","Certificado para alta o más potencia.",120]]]};
-$('svc').innerHTML=Object.entries(S).map(([t,[i,a,l]])=>`<div><img src="img/${i}.webp" alt="${a}" loading="lazy"><h3>${t}</h3><ul>${l.map(([n,d,p])=>`<li><b>${n}</b><i>${p} €</i><span>${d}</span></li>`).join('')}</ul></div>`).join('');
+$('svc').innerHTML=Object.entries(S).map(([t,[i,a,l]])=>`<div><div class="fo${i==='luz'?' ele':''}"><figure><img src="img/${i}.webp" alt="${a}" loading="lazy"></figure><span class="rd" data-m="util" data-l="1" aria-hidden="true"><img src="img/${i==='luz'?'alicate':'llave'}.webp" alt=""></span></div><h3>${t}</h3><ul>${l.map(([n,d,p])=>`<li><b>${n}</b><i>${p} €</i><span>${d}</span></li>`).join('')}</ul></div>`).join('');
 const P=[["Fuga de agua",55,120,"Fontanería"],["Atasco",60,110,"Fontanería"],["Sin agua caliente",70,160,"Termo o calentador"],["Saltan los plomos",55,130,"Electricidad"],["Enchufe o luz",40,90,"Electricidad"],["Otra cosa",45,150,"Otro"]],Q=[["Esta semana",1],["Hoy",1.2],["Urgente",1.6]];let pi=0,wi=0;
 const dc=()=>{$('prob').innerHTML=P.map((p,i)=>`<button type="button" aria-pressed="${i===pi}" data-i="${i}">${p[0]}</button>`).join('');$('when').innerHTML=Q.map((p,i)=>`<button type="button" aria-pressed="${i===wi}" data-i="${i}">${p[0]}</button>`).join('');const r=x=>Math.round(x*Q[wi][1]/5)*5;$('est').textContent=`${r(P[pi][1])} a ${r(P[pi][2])} €`;$('estnote').textContent=(wi===2?'Con recargo de urgencia. ':'')+'Incluye desplazamiento y primera hora. Materiales aparte.'};dc();
 $('prob').onclick=e=>{const b=e.target.closest('button');if(b){pi=+b.dataset.i;dc()}};$('when').onclick=e=>{const b=e.target.closest('button');if(b){wi=+b.dataset.i;dc()}};
@@ -213,6 +204,27 @@ const dz=()=>$('zones').innerHTML=Z.map((z,i)=>`<li class="${i===zi?'on':''}"><s
 const nm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace('ruzafa','russafa').replace('ensanche',"l'eixample").replace('montolivet','monteolivete').replace(/penya roja|penarroja|pena roja/,'penya-roja'),mir=()=>{const v=nm($('zin').value);if(!v)return;zi=Z.findIndex(z=>nm(z[0]).includes(v)||v.includes(nm(z[0])));$('zres').textContent=zi>=0?`Llegamos a ${Z[zi][0]} en unos ${Z[zi][1]} minutos.`:CP.includes(v)?'Ese código postal está en nuestra zona habitual.':'Queda fuera de la zona habitual. Llámenos: vamos a toda València con un pequeño suplemento.';dz()};
 $('zbtn').onclick=mir;$('zin').onkeydown=e=>{if(e.key==='Enter')mir()};
 const L=[8,19],H=[[L],[L],[L],[L],[L],[[9,14]],[]];horario(H,$('hours'));$('avail').textContent=estado(H).ab?'Hay técnicos disponibles ahora':'Ahora atendemos urgencias, a cualquier hora';
+/* Las cosas acompañan al bajar: nunca paran la página ni tapan el texto. Con «reducir movimiento» se quedan en su sitio.
+   data-m: vaso (se desliza, no gira), util (gira poco), fijo (no gira), nada = plato que rueda. data-l: lado del que entra. data-de: sale de esa pieza de la portada y baja contigo; data-b (o --b en el CSS): cuánto se abre hacia fuera por el camino (en veces su ancho); data-g: inclinación con la que se queda. */
+const acompana=({fotos='',mueve=()=>{},monta=()=>{},quita=()=>{},dura=1.6}={})=>{const R=document.documentElement,rd=[...document.querySelectorAll('.rd')],fo=fotos?[...document.querySelectorAll(fotos)]:[],mq=matchMedia('(prefers-reduced-motion:reduce)'),G=180/Math.PI;let on=false,W=0,A=0,S=0,t0=0,raf=0,D=[],F=[];
+const pag=e=>{const c=e.getBoundingClientRect();return{x:c.left,y:c.top+scrollY,w:c.width,h:c.height}},cen=n=>{const o=n.offsetParent;if(!o)return null;const c=pag(o);return{x:c.x+o.clientLeft+n.offsetLeft,y:c.y+o.clientTop+n.offsetTop,w:n.offsetWidth,h:n.offsetHeight}};
+const mide=()=>{if(!on)return;W=R.clientWidth;A=innerHeight;monta(W,A);
+D=rd.map(n=>{const c=cen(n);if(!c)return null;const i=+n.dataset.l||(c.x<W/2?-1:1),de=n.dataset.de&&cen(document.querySelector(n.dataset.de));return{...c,r:c.w/2,i,b:(+getComputedStyle(n).getPropertyValue('--b')||+n.dataset.b||0)*c.w,g:+n.dataset.g||0,m:n.dataset.m,d:(i>0?W-c.x:c.x)+c.w/2+14,de,s:Math.max(120,c.y-A*(W<=860?.44:.5))}});
+F=fo.map(n=>{const c=pag(n.parentElement);return[c.y,c.h]});raf||(raf=requestAnimationFrame(pinta))};
+const pinta=t=>{t0||(t0=t);const Y=scrollY,T=(t-t0)/1000;S+=(Y-S)*.22;if(Math.abs(Y-S)<.4)S=Y;mueve(S,T,A,W);
+rd.forEach((n,k)=>{const d=D[k];if(!d)return;const f=n.firstElementChild;
+if(d.de){const a=su(cl(S/d.s)),ax=su(cl(S/d.s*1.7)),u=1-sal(cl((T-.2)/.75)),v=cl((S-d.s)/A);n.style.transform=`translate3d(${(d.de.x-d.x)*(1-ax)+(d.m?u*W*.5:0)+d.b*Math.sqrt(Math.sin(a*Math.PI)+1e-9)}px,${(d.de.y-d.y)*(1-a)+(d.m?0:u*d.de.w*1.4)}px,0) scale(${1+(d.de.w/d.w-1)*(1-a)})`;f.style.transform=`rotate(${d.m?u*9+Math.sin(a*Math.PI)*-7:u*60+a*200+v*70}deg)`;return}
+const v=(S+A-d.y)/A;if(v<-.5||v>1.6)return;const u=1-sal(cl((v-.02)/.46)),x=d.i*d.d*(u+(d.m?0:.3*cl(v-.72)));n.style.transform=`translate3d(${x}px,0,0)`;
+f.style.transform=d.m==='fijo'?'':`rotate(${d.m==='vaso'?-d.i*9*u*(1-u)*4*.5-d.i*3*u:d.m?d.g+d.i*(u*70-(v-.5)*16):x/d.r*G+v*24*d.i}deg)`});
+fo.forEach((n,k)=>{const[y,h]=F[k],v=(S+A-y)/(A+h);if(v>-.1&&v<1.1)n.style.transform=`translate3d(0,${(v-.5)*7}%,0) scale(1.09)`});
+raf=on&&(S!==Y||T<dura)?requestAnimationFrame(pinta):0};
+const pon=()=>{on=!mq.matches;R.classList.toggle('viva',on);if(on){S=scrollY;mide()}else{cancelAnimationFrame(raf);raf=0;for(const n of[...rd,...fo]){n.style.transform='';if(n.firstElementChild)n.firstElementChild.style.transform=''}quita()}};
+addEventListener('scroll',()=>{if(on&&!raf)raf=requestAnimationFrame(pinta)},{passive:true});addEventListener('resize',mide);new ResizeObserver(mide).observe(document.body);mq.addEventListener('change',pon);document.fonts&&document.fonts.ready.then(mide);pon()};
+/* pieza de portada que llega al abrir y se queda un poco atrás al bajar: [x, y (en % de su tamaño), giro, cuánto se queda] */
+const llega=(n,i,[x,y,g,k],S,T)=>{const u=1-sal(cl((T-.05-i*.08)/.75));n.style.transform=`translate3d(${x*u}%,calc(${y*u}% + ${S*k}px),0)`;n.firstElementChild.style.transform=`rotate(${g*u+S*k*.5}deg)`};
+/* Portada: la lámpara parpadea al encenderse y se balancea un poco al bajar */
+{const LA=$('lam'),HZ=$('haz'),AP=$('ap');acompana({fotos:'.pre figure img',mueve(S,T,A){if(S>A*1.2)return;const o=T<.12?1:T<.2?.1:T<.3?.9:T<.38?.25:T<.46?.8:0,g=(4*Math.exp(-T*1.5)*Math.cos(T*4.6)-5*Math.sin(S/A*3)).toFixed(2);AP.style.opacity=o;HZ.style.opacity=1-o;LA.style.transform=HZ.style.transform=`translateX(-50%) rotate(${g}deg)`},quita(){for(const n of[LA,HZ,AP])n.style.transform=n.style.opacity=''},dura:3.4});
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){$('zones').classList.add('ya');o.disconnect()}},{rootMargin:'0px 0px -18% 0px'}).observe($('zones'))}
 enviado($('f'),()=>`Gracias, ${$('nombre').value.trim()}. En la web real, la empresa recibiría esta solicitud por correo${$('foto').files.length?', con la foto':''}: ${$('tipo').value.toLowerCase()}, ${$('urg').value.toLowerCase()}. ${$('desc').value.trim().replace(/[.\s]*$/,'.')} Le llamaría al ${$('tel').value.trim()}${$('dir').value.trim()?` y sabría dónde es: ${$('dir').value.trim()}`:''}. En esta demo no se envía nada.`);
 }
 </script>

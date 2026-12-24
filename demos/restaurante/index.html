@@ -70,6 +70,13 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 /* alérgenos: ocultos hasta que se piden */
 .alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
 .al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+/* cosas que acompañan al bajar. Sin movimiento (o sin JavaScript) ya están en su sitio */
+.rd{position:absolute;width:var(--d);aspect-ratio:var(--ar,1);translate:-50% -50%;pointer-events:none;z-index:3}
+.viva .rd,.viva .rd img{will-change:transform}
+.rd img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px var(--som,#0005))}
+.rd[data-m=vaso] img{transform-origin:50% 100%}
+.viva .va{visibility:hidden}
+.solo-m{display:none}@media(max-width:860px){.solo-m{display:block}.solo-e{display:none}}
 :root{color-scheme:light;--agua:#bfe9e6;--aguac:#e6f7f5;--mar:#006a73;--maro:#00474e;--coral:#ff6a4d;--tinta:#06323a;--mut:#3f6870;--foco:#d23c1f;--borde:#006a7333;--rc:12px;--smp:#bfe9e6;--smi:#06323a;--smc:#006a73;--hh:76px;--g:clamp(18px,4.5vw,60px);--iz:max(var(--g),calc(50vw - 620px))}
 html{scroll-padding-top:var(--hh)}
 body{font-family:Epilogue,system-ui,sans-serif;color:var(--tinta);background:#fff}
@@ -79,22 +86,24 @@ header{position:sticky;top:0;z-index:20;background:#fff}
 header .w{display:flex;justify-content:space-between;align-items:center;min-height:var(--hh);gap:14px}
 .logo{font-weight:800;font-size:25px;letter-spacing:-.05em;text-decoration:none}
 nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}nav .cta{min-height:48px;padding:4px 22px 0}
-/* portada: la ola sube, tapa la arena y al bajar deja un plato */
+/* portada: la ola se retira y deja el plato en la arena; luego el plato baja contigo */
 .hero{position:relative;background:#f6cfb2}
-.esc{--bar:0px;--of:.57;position:relative;overflow:hidden;height:calc(100svh - var(--hh));min-height:540px;max-height:1200px;background:#f6cfb2 url(img/arena.webp) 50% 30%/cover}
-.moj{position:absolute;inset:0;background:#8a5230;opacity:0}
-.pas{position:absolute;inset:0 0 var(--bar)}.pas+.pas{visibility:hidden}
-.pas .t{position:absolute;z-index:2;left:var(--iz);top:clamp(26px,9svh,96px);width:min(46vw,640px)}
-.pas h1,.pas h2{font-size:clamp(50px,min(7.4vw,15.4svh),124px);line-height:.88;letter-spacing:-.06em}.pas h2{font-size:clamp(46px,min(6.6vw,14svh),110px);line-height:.9}
-.pas p{font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:30ch;margin-top:20px;font-weight:500}.pas .pr{font-weight:800;font-size:clamp(34px,3.6vw,56px);letter-spacing:-.05em;line-height:1;margin-top:22px}
+.esc{--of:.67;--ch:clamp(500px,calc(100svh - var(--hh) - 92px),900px);position:relative;overflow:hidden;height:var(--ch);background:#f6cfb2 url(img/arena.webp) 50% 30%/cover}
+.esc .t{position:absolute;z-index:4;left:var(--iz);top:clamp(26px,8svh,90px);width:min(46vw,640px)}
+.esc h1{font-size:clamp(50px,min(7.2vw,14.6svh),122px);line-height:.88;letter-spacing:-.06em}
+.esc p{font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:30ch;margin-top:20px;font-weight:500}
 .bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.pl{position:absolute;z-index:1;right:max(3vw,calc(50vw - 900px));top:47%;width:min(48vw,104svh,860px);translate:0 -50%;filter:drop-shadow(0 26px 22px #6b3a1c66)}
-.pl.red{width:min(36vw,82svh,640px)}
-.pax{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.pax a{display:grid;place-items:center;width:62px;height:62px;padding-top:4px;border-radius:50%;background:#fff;font-weight:800;font-size:24px;text-decoration:none}.pax a:hover{background:var(--mar);color:#fff}
-.ola{--W:max(100%,calc(116svh));position:absolute;z-index:3;left:50%;top:0;width:var(--W);translate:-50% 0;transform:translateY(calc((100svh - var(--hh))*var(--of)));will-change:transform;pointer-events:none}
+.pl{position:absolute;z-index:5;left:calc(100% - max(3vw,calc(50vw - 900px)) - min(24vw,48svh,400px));top:46%;width:min(48vw,96svh,800px);aspect-ratio:946/536;translate:-50% -50%}.pl img{width:100%;filter:drop-shadow(0 26px 22px #6b3a1c66)}
+.ola{--W:max(100%,calc(116svh));position:absolute;z-index:3;left:50%;top:0;width:var(--W);translate:-50% 0;transform:translateY(calc(var(--ch)*var(--of)));will-change:transform;pointer-events:none}
 .ola img{width:100%;height:auto;max-width:none}
 @media(prefers-reduced-motion:no-preference){.ola img{animation:mece 5.2s ease-in-out infinite alternate}@keyframes mece{to{transform:translateY(1.3%)}}}
-.viva .hero{height:520vh}.viva .esc{position:sticky;top:var(--hh)}
+.dia,.carta,.mesa,.vis{position:relative;overflow-x:clip}
+.dia{--d:clamp(190px,21vw,330px)}.dia .rd{--ar:1.765;left:calc(100% - var(--d)*.4);top:50%}
+.carta .cab{--d:clamp(110px,10.4vw,160px);position:relative;padding-right:calc(var(--d)*1.05)}.carta .rd{left:calc(100% - var(--d)*.42);top:calc(100% - var(--d)*.34)}
+.mesa .rd{--ar:1.832;--d:clamp(240px,25vw,390px);left:calc(100% - var(--d)*.44);top:calc(var(--d)*-.06)}
+.mesa figure{overflow:clip}
+.vis .w>div{position:relative}.vis .rd{--ar:1.279;--d:clamp(190px,19vw,280px);left:calc(100% - var(--d)*.46);top:calc(100% - var(--d)*.2)}
+@media(min-width:861px){.dia .w{padding-right:max(var(--g),calc(var(--d)*.98 - max(0px,50vw - 620px)))}}
 .dia{background:var(--coral)}
 .dia .w{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,7vw,110px);padding-block:clamp(44px,6vw,84px);align-items:center}
 .dia h2{font-size:clamp(34px,4.2vw,58px)}.dia .pr{font-weight:800;font-size:clamp(76px,11vw,168px);line-height:.86;letter-spacing:-.075em;margin:14px 0 10px;white-space:nowrap}
@@ -109,43 +118,43 @@ nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-wei
 .p h3{font-size:22px;line-height:1.15}.p .pr{font-weight:800;font-size:22px;white-space:nowrap}.p p{color:var(--mut);grid-column:-3/-1}.p .al{grid-column:-3/-1;color:var(--mut)}.p small{grid-column:-3/-1;font-size:14.5px;color:var(--mut)}.p small b{color:var(--mar)}
 .nota{color:var(--mut);font-size:15px;margin-top:24px}
 .mesa{position:relative;background:var(--aguac)}
-.mesa>img{width:100%;height:clamp(300px,46vw,640px);object-fit:cover}
+.mesa figure img{width:100%;height:clamp(300px,46vw,640px);object-fit:cover;display:block}
 .mesa form{background:#fff;border-radius:24px;padding:clamp(22px,4vw,54px);margin-top:clamp(-220px,-15vw,-90px);position:relative;gap:22px}
 .mesa .g{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,70px)}.mesa .g>div{display:grid;gap:16px;align-content:start}
 .mesa legend{font-weight:600;font-size:15px;margin-bottom:8px}
 .hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.hs button{border:0;border-radius:12px;background:var(--aguac);min-height:66px;padding:10px 8px 8px;font-weight:800;font-size:20px;line-height:1.1}.hs small{display:block;font-weight:500;font-size:14px;margin-top:4px;color:var(--mut)}.hs .lleno small{color:#b3301a}.hs [aria-pressed=true]{background:var(--mar);color:#fff}.hs [aria-pressed=true] small{color:#fff}
 .vis{background:var(--aguac);padding-block:clamp(56px,8vw,110px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:24px;font-size:clamp(34px,4.2vw,58px)}.dir{font-weight:700;font-size:clamp(24px,2.6vw,34px);line-height:1.2;letter-spacing:-.03em;margin-bottom:16px}.hoy td{font-weight:800;color:#b3301a}
 footer{background:var(--agua);padding:26px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
-@media(max-width:860px){nav{gap:10px}:root{--hh:66px}.pas .t{right:var(--g);width:auto;top:clamp(18px,3.4svh,34px)}.pas h1{font-size:clamp(44px,min(14.4vw,8.6svh),96px)}.pas h2{font-size:clamp(40px,min(12.6vw,7.8svh),88px)}.pas p{margin-top:10px}.pas .pr{margin-top:10px;font-size:34px}.pax{margin-top:16px}.pax a{width:54px;height:54px;font-size:21px}
-.pl{right:auto;left:50%;top:60%;width:min(92vw,50svh);translate:-50% -50%}.pl.red{width:min(78vw,42svh);top:63%}.ola{--W:max(100%,calc(108svh));transform:translateY(calc((100svh - var(--hh) - var(--bar))*var(--of)))}.esc{--of:.72}.viva .hero{height:440vh}
+@media(max-width:860px){nav{gap:10px}:root{--hh:66px}.esc{--of:.76;--ch:max(430px,calc(100svh - var(--hh) - 128px - env(safe-area-inset-bottom)))}.esc .t{right:var(--g);width:auto;top:clamp(18px,3.4svh,34px)}.esc h1{font-size:clamp(44px,min(14.4vw,8.8svh),96px)}.esc p{margin-top:10px}
+.pl{left:50%;top:auto;bottom:calc(min(94vw,48svh)*.02);width:min(94vw,48svh);translate:-50% 0}.ola{--W:max(100%,calc(108svh))}
+.dia{--d:clamp(118px,39vw,210px)}.dia .rd{left:calc(100% - var(--d)*.4);top:calc(var(--d)*.06)}.carta .cab{--d:clamp(70px,20vw,104px)}.carta .rd{top:calc(var(--d)*.2)}
+
+.mesa .rd{--d:clamp(140px,44vw,240px);left:calc(100% - var(--d)*.44);top:calc(var(--d)*-.2)}.vis{--d:clamp(130px,42vw,220px);padding-bottom:calc(var(--d)*.92)}.vis .rd{--d:inherit;top:calc(100% + var(--d)*.42)}
 .dia .w,.vis .w,.mesa .g{grid-template-columns:minmax(0,1fr)}.pls{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px) and (min-height:480px){.esc{--bar:74px}}
 @media(max-width:350px){.p.f{grid-template-columns:62px minmax(0,1fr) auto!important;gap:4px 10px!important}.p h3{font-size:19px}}
 @media(max-width:620px){.dia .w{gap:24px}.dia .cs{grid-template-columns:minmax(0,1fr);gap:14px}.dia .cs>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 14px;border-top:2px solid var(--tinta);padding-top:12px}.dia h3{font-size:17px;border:0;padding:0;margin:0}.dia ul{display:flex;flex-wrap:wrap}.dia li{display:inline;padding:0}.dia li:not(:last-child)::after{content:",\a0"}.dia .pr{font-size:clamp(64px,20vw,96px)}.p.f{grid-template-columns:84px minmax(0,1fr) auto;gap:4px 14px}nav .cta{padding:4px 16px 0}.logo{font-size:21px}}
-@media(min-width:861px) and (max-height:720px){.esc{--of:.74}.pas h1{font-size:min(7vw,13.5svh)}}
-@media(max-width:860px) and (max-height:700px){.pas p{display:none}}
-@media(max-width:350px){.pax a{width:48px;height:48px}}
+@media(max-width:480px){.carta .cab{padding-right:0}}
+@media(max-width:860px) and (max-height:700px){.esc p{display:none}}
+@media(min-width:861px) and (max-width:1120px){.dia{--d:17vw}}
 </style>
 </head>
 <body>
 <div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap"><span>Web de ejemplo hecha por Webarri</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">Volver a Webarri</a></div>
 <header><div class="w"><a class="logo" href="#inicio">Taberna Marea</a><nav aria-label="Principal"><a href="#menu">Menú del día</a><a href="#carta">Carta</a><a href="#visitanos">Horario</a><a class="b cta" href="#reservar">Reservar</a></nav></div></header>
-<section class="hero" id="inicio"><div class="esc" id="esc"><div class="moj" id="moj"></div>
-  <div class="pas"><div class="t"><h1>Pescado de la lonja de hoy</h1><p>Arroces y raciones, en una terraza a la sombra.</p><div class="bs dup"><a class="b" href="#reservar">Reservar mesa</a><a class="b c" href="#carta">Ver la carta</a></div></div><img class="pl" src="img/h-caldo.webp" width="946" height="536" alt="Plato hondo de arroz caldoso con gambas" fetchpriority="high"></div>
-  <div class="pas"><div class="t"><h2>Almejas a la marinera</h2><p>Vino blanco, ajo y perejil. Con pan para mojar.</p><div class="pr">15,00 €</div></div><img class="pl red" data-src="img/h-almejas.webp" width="960" height="957" alt="Almejas a la marinera"></div>
-  <div class="pas"><div class="t"><h2>Gambas al ajillo</h2><p>En cazuela de barro, con guindilla.</p><div class="pr">14,00 €</div></div><img class="pl" data-src="img/h-gambas.webp" width="1000" height="782" alt="Cazuela de gambas al ajillo"></div>
-  <div class="pas"><div class="t"><h2>¿Cuántos sois?</h2><p>La paella de marisco se hace al momento, para dos o más.</p><div class="pax" id="ps"></div></div><img class="pl" data-src="img/h-arroz.webp" width="1200" height="655" alt="Paella de marisco"></div>
+<section class="hero" id="inicio"><div class="esc">
+  <div class="t"><h1>Pescado de la lonja de hoy</h1><p>Arroces y raciones, en una terraza a la sombra.</p><div class="bs dup"><a class="b" href="#reservar">Reservar mesa</a><a class="b c" href="#carta">Ver la carta</a></div></div>
+  <div class="pl va" id="va"><img src="img/h-caldo.webp" width="946" height="536" alt="Plato hondo de arroz caldoso con gambas" fetchpriority="high"></div>
   <div class="ola" id="ola" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="img/olam.webp"><img src="img/ola.webp" alt="" width="1900" height="1945" fetchpriority="high"></picture></div>
 </div></section>
-<section class="dia" id="menu"><div class="w"><div><h2>Menú del día</h2><div class="pr">16,50 €</div><p id="mddf"></p></div><div class="cs" id="courses"></div></div></section>
-<section class="carta" id="carta"><div class="w"><div class="cab"><h2>La carta</h2><div class="fil" role="group" aria-label="Filtros"><label><input type="checkbox" id="fveg">Vegetariano</label><label><input type="checkbox" id="fgf">Sin gluten</label><label><input type="checkbox" id="fmar">Sin marisco</label></div></div>
+<section class="dia" id="menu"><span class="rd" data-m="vaso" data-de="#va" aria-hidden="true"><img src="img/h-caldo.webp" width="946" height="536" alt=""></span><div class="w"><div><h2>Menú del día</h2><div class="pr">16,50 €</div><p id="mddf"></p></div><div class="cs" id="courses"></div></div></section>
+<section class="carta" id="carta"><div class="w"><div class="cab"><span class="rd" data-l="1" aria-hidden="true"><img src="img/h-almejas.webp" width="360" height="359" alt=""></span><h2>La carta</h2><div class="fil" role="group" aria-label="Filtros"><label><input type="checkbox" id="fveg">Vegetariano</label><label><input type="checkbox" id="fgf">Sin gluten</label><label><input type="checkbox" id="fmar">Sin marisco</label></div></div>
   <div class="tabs" id="tabs" role="tablist" aria-label="Secciones de la carta"></div><div class="pls corta4" id="dishes" role="tabpanel"></div><button type="button" class="alb" id="alb" aria-expanded="false">Ver alérgenos</button><p class="aln" hidden></p><p class="nota">Negocio, platos y precios inventados para esta demo.</p></div></section>
-<section class="mesa" id="reservar"><img src="img/terraza.webp" width="1800" height="1350" alt="Terraza de restaurante con mesas preparadas frente al agua" loading="lazy"><div class="w"><form id="f"><h2>Reserva tu mesa</h2><div class="g">
+<section class="mesa" id="reservar"><figure><img src="img/terraza.webp" width="1800" height="1350" alt="Terraza de restaurante con mesas preparadas frente al agua" loading="lazy"></figure><div class="w"><form id="f"><span class="rd" data-m="vaso" data-l="1" aria-hidden="true"><img src="img/h-arroz.webp" width="760" height="415" alt=""></span><h2>Reserva tu mesa</h2><div class="g">
   <div><div class="fila"><label>Personas<select id="pax"></select></label><label>Día<input id="dia" type="date" required></label></div><label>Dónde<select id="zona"><option>Donde haya sitio</option><option>Terraza</option><option>Comedor</option><option>Barra</option></select></label></div>
   <fieldset><legend>Hora. Te decimos cuándo suele haber más sitio.</legend><div class="hs" id="hs"></div></fieldset></div>
   <div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required pattern="[+0-9 .\-]{9,18}" title="Nueve números, o con el prefijo si es de otro país" autocomplete="tel"></label><label>Algo que debamos saber<input id="com" placeholder="Trona, celebración"></label></div>
   <button class="b" type="submit" id="go">Reservar</button><div class="ok" role="status"></div></form></div></section>
-<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table></div><div><h2>Dónde estamos</h2><p class="dir">Carrer del Port, 3<br>46024 València</p><p>Terraza con toldo, comedor accesible y cambiador para bebés.</p><p class="dup" style="margin-top:24px"><a class="b" href="#" data-tel="555246810">Llamar al 555 246 810</a></p></div></div></section>
+<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table></div><div><h2>Dónde estamos</h2><p class="dir">Carrer del Port, 3<br>46024 València</p><p>Terraza con toldo, comedor accesible y cambiador para bebés.</p><p class="dup" style="margin-top:24px"><a class="b" href="#" data-tel="555246810">Llamar al 555 246 810</a></p><span class="rd" data-m="vaso" data-l="1" aria-hidden="true"><img src="img/h-gambas.webp" width="560" height="438" alt=""></span></div></div></section>
 <div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="555246810">Llamar</a><a class="b" href="#reservar">Reservar mesa</a></div>
 <footer><div class="w"><span>Taberna Marea, cocina marinera</span><span>Web de demostración. Negocio ficticio.</span></div></footer>
 <script>
@@ -190,14 +199,26 @@ const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,
 cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
 /* botón que enseña u oculta los alérgenos de una lista */
 const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
-/* Portada: tres olas, y cada una cambia lo que hay en la arena */
-{const E=$('esc'),O=$('ola'),MO=$('moj'),PA=[...E.querySelectorAll('.pas')],T=[.19,.48,.77],S=.09,B=.11;let H,A,F;
-bajada($('inicio'),E,(p,e)=>{let q=0,m=0,n=0;T.forEach((t,i)=>{q=Math.max(q,p<=t?su(tr(p,t-S,t)):1-su(tr(p,t+.012,t+B)));if(p>=t+.004)n=i+1;if(p>t)m=Math.max(m,1-tr(p,t+B*.5,t+B*1.35))});
- PA.forEach((d,i)=>d.style.visibility=i===n?'visible':'hidden');MO.style.opacity=(.42*m).toFixed(3);
- /* q: 0 la ola en la orilla, 1 lo tapa todo */
- O.style.transform=`translate3d(0,${(H*F+(1-e)*H*.10-q*(H*F+A*.155)).toFixed(1)}px,0)`},
-()=>{F=+getComputedStyle(E).getPropertyValue('--of')||.6;H=E.clientHeight-(parseFloat(getComputedStyle(E).getPropertyValue('--bar'))||0);A=O.offsetWidth},
-()=>{for(const d of[...PA,O,MO])d.style.visibility=d.style.transform=d.style.opacity=''})}
+/* Las cosas acompañan al bajar: nunca paran la página ni tapan el texto. Con «reducir movimiento» se quedan en su sitio.
+   data-m: vaso (se desliza, no gira), util (gira poco), fijo (no gira), nada = plato que rueda. data-l: lado del que entra. data-de: sale de esa pieza de la portada y baja contigo; data-b (o --b en el CSS): cuánto se abre hacia fuera por el camino (en veces su ancho); data-g: inclinación con la que se queda. */
+const acompana=({fotos='',mueve=()=>{},monta=()=>{},quita=()=>{},dura=1.6}={})=>{const R=document.documentElement,rd=[...document.querySelectorAll('.rd')],fo=fotos?[...document.querySelectorAll(fotos)]:[],mq=matchMedia('(prefers-reduced-motion:reduce)'),G=180/Math.PI;let on=false,W=0,A=0,S=0,t0=0,raf=0,D=[],F=[];
+const pag=e=>{const c=e.getBoundingClientRect();return{x:c.left,y:c.top+scrollY,w:c.width,h:c.height}},cen=n=>{const o=n.offsetParent;if(!o)return null;const c=pag(o);return{x:c.x+o.clientLeft+n.offsetLeft,y:c.y+o.clientTop+n.offsetTop,w:n.offsetWidth,h:n.offsetHeight}};
+const mide=()=>{if(!on)return;W=R.clientWidth;A=innerHeight;monta(W,A);
+D=rd.map(n=>{const c=cen(n);if(!c)return null;const i=+n.dataset.l||(c.x<W/2?-1:1),de=n.dataset.de&&cen(document.querySelector(n.dataset.de));return{...c,r:c.w/2,i,b:(+getComputedStyle(n).getPropertyValue('--b')||+n.dataset.b||0)*c.w,g:+n.dataset.g||0,m:n.dataset.m,d:(i>0?W-c.x:c.x)+c.w/2+14,de,s:Math.max(120,c.y-A*(W<=860?.44:.5))}});
+F=fo.map(n=>{const c=pag(n.parentElement);return[c.y,c.h]});raf||(raf=requestAnimationFrame(pinta))};
+const pinta=t=>{t0||(t0=t);const Y=scrollY,T=(t-t0)/1000;S+=(Y-S)*.22;if(Math.abs(Y-S)<.4)S=Y;mueve(S,T,A,W);
+rd.forEach((n,k)=>{const d=D[k];if(!d)return;const f=n.firstElementChild;
+if(d.de){const a=su(cl(S/d.s)),ax=su(cl(S/d.s*1.7)),u=1-sal(cl((T-.2)/.75)),v=cl((S-d.s)/A);n.style.transform=`translate3d(${(d.de.x-d.x)*(1-ax)+(d.m?u*W*.5:0)+d.b*Math.sqrt(Math.sin(a*Math.PI)+1e-9)}px,${(d.de.y-d.y)*(1-a)+(d.m?0:u*d.de.w*1.4)}px,0) scale(${1+(d.de.w/d.w-1)*(1-a)})`;f.style.transform=`rotate(${d.m?u*9+Math.sin(a*Math.PI)*-7:u*60+a*200+v*70}deg)`;return}
+const v=(S+A-d.y)/A;if(v<-.5||v>1.6)return;const u=1-sal(cl((v-.02)/.46)),x=d.i*d.d*(u+(d.m?0:.3*cl(v-.72)));n.style.transform=`translate3d(${x}px,0,0)`;
+f.style.transform=d.m==='fijo'?'':`rotate(${d.m==='vaso'?-d.i*9*u*(1-u)*4*.5-d.i*3*u:d.m?d.g+d.i*(u*70-(v-.5)*16):x/d.r*G+v*24*d.i}deg)`});
+fo.forEach((n,k)=>{const[y,h]=F[k],v=(S+A-y)/(A+h);if(v>-.1&&v<1.1)n.style.transform=`translate3d(0,${(v-.5)*7}%,0) scale(1.09)`});
+raf=on&&(S!==Y||T<dura)?requestAnimationFrame(pinta):0};
+const pon=()=>{on=!mq.matches;R.classList.toggle('viva',on);if(on){S=scrollY;mide()}else{cancelAnimationFrame(raf);raf=0;for(const n of[...rd,...fo]){n.style.transform='';if(n.firstElementChild)n.firstElementChild.style.transform=''}quita()}};
+addEventListener('scroll',()=>{if(on&&!raf)raf=requestAnimationFrame(pinta)},{passive:true});addEventListener('resize',mide);new ResizeObserver(mide).observe(document.body);mq.addEventListener('change',pon);document.fonts&&document.fonts.ready.then(mide);pon()};
+/* pieza de portada que llega al abrir y se queda un poco atrás al bajar: [x, y (en % de su tamaño), giro, cuánto se queda] */
+const llega=(n,i,[x,y,g,k],S,T)=>{const u=1-sal(cl((T-.05-i*.08)/.75));n.style.transform=`translate3d(${x*u}%,calc(${y*u}% + ${S*k}px),0)`;n.firstElementChild.style.transform=`rotate(${g*u+S*k*.5}deg)`};
+/* Portada: al abrir la ola se retira; al bajar vuelve a subir un poco */
+{const O=$('ola'),E=O.parentElement;let y=0;acompana({fotos:'.mesa figure img',mueve(S,T,A){if(S<A*1.3)O.style.transform=`translate3d(0,${(y-(1-su(cl((T-.1)/1.5)))*y*.62-S*.22).toFixed(1)}px,0)`},monta(){y=E.offsetHeight*(+getComputedStyle(E).getPropertyValue('--of'))},quita(){O.style.transform=''}})}
 /* v vegetariano, g sin gluten, m marisco, a alérgenos, i foto */
 const D=[
 {s:"Para picar",n:"Almejas a la marinera",d:"Vino blanco, ajo y perejil. Con pan para mojar.",p:"15,00",a:["moluscos","sulfitos"],m:1,i:"almejas"},
@@ -231,7 +252,6 @@ $('courses').innerHTML=[["Primeros",["Gazpacho andaluz","Garbanzos con bacalao",
 alerg($('alb'),$('dishes'),'Alérgenos de ejemplo.');
 $('mddf').textContent=dsem>=1&&dsem<=4?`Hoy ${DIAS[ahora.getDay()]}, a mediodía. Con pan y bebida.`:'De martes a viernes, a mediodía. Con pan y bebida.';
 $('pax').innerHTML=[...Array(10)].map((_,i)=>`<option${i===1?' selected':''}>${i+1}</option>`).join('');
-$('ps').innerHTML=[2,3,4,5,6].map(n=>`<a href="#reservar" data-n="${n}" aria-label="Reservar para ${n}">${n}</a>`).join('');$('ps').onclick=e=>{const a=e.target.closest('a');if(a)$('pax').value=a.dataset.n};
 const C=[13,16.5],H=[[],[C],[C],[C,[20,23.5]],[C,[20,24]],[C,[20,24]],[[13,17]]];
 const HS=[["13:00",0],["13:30",2],["14:00",2],["14:30",1],["15:00",0],["20:30",0],["21:00",1],["21:30",2],["22:00",1]],TX=["Hay sitio","Queda poco","Casi lleno"];let hora="13:00";
 const dh=()=>{const v=$('dia').value,T=v&&H[(new Date(v+'T12:00').getDay()+6)%7],ok=T&&T.length?validas(HS.map(x=>x[0]),v,H,1.5,1):null,L=HS.filter(x=>!ok||!ok.length||ok.includes(x[0]));$('dia').setCustomValidity(T&&!T.length?'Ese día está cerrado. Elige otro.':ok&&!ok.length?'Para ese día ya no quedan horas. Elige otro.':'');if(!L.some(x=>x[0]===hora))hora=L[0][0];$('hs').innerHTML=L.map(([h,o])=>`<button type="button" aria-pressed="${h===hora}" class="${o===2?'lleno':''}" data-h="${h}">${h}<small>${TX[o]}</small></button>`).join('');$('go').textContent=`Reservar a las ${hora}`};dh();

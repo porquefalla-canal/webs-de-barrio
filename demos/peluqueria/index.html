@@ -70,6 +70,13 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 /* alérgenos: ocultos hasta que se piden */
 .alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
 .al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+/* cosas que acompañan al bajar. Sin movimiento (o sin JavaScript) ya están en su sitio */
+.rd{position:absolute;width:var(--d);aspect-ratio:var(--ar,1);translate:-50% -50%;pointer-events:none;z-index:3}
+.viva .rd,.viva .rd img{will-change:transform}
+.rd img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px var(--som,#0005))}
+.rd[data-m=vaso] img{transform-origin:50% 100%}
+.viva .va{visibility:hidden}
+.solo-m{display:none}@media(max-width:860px){.solo-m{display:block}.solo-e{display:none}}
 :root{color-scheme:light;--rosa:#f7bccb;--rosac:#fdebf0;--vino:#8a0f3f;--vinoo:#650a2d;--tinta:#2d0a1a;--mut:#7a4a5c;--foco:#8a0f3f;--borde:#8a0f3f2e;--rc:0px;--smp:#f7bccb;--smi:#2d0a1a;--smc:#8a0f3f;--hh:76px;--g:clamp(18px,4.5vw,60px);--iz:max(var(--g),calc(50vw - 620px))}
 html{scroll-padding-top:var(--hh)}
 body{font-family:"Albert Sans",system-ui,sans-serif;color:var(--tinta);background:#fff}
@@ -81,19 +88,23 @@ header{position:sticky;top:0;z-index:20;background:#fff}
 header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:var(--hh)}
 .logo{font:600 27px "Bodoni Moda",serif;letter-spacing:-.03em;text-decoration:none}
 nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:500}nav a:not(.cta):hover{text-decoration:underline;text-underline-offset:6px}nav .cta{min-height:48px;padding:0 22px}
-/* portada: cada color baja por la melena, de la raíz a las puntas */
+/* portada: tocas un color y baja por la melena; al bajar tú, baja otro */
 .hero{position:relative;background:var(--rosa)}
-.esc{--bar:0px;position:relative;overflow:hidden;height:calc(100svh - var(--hh));min-height:540px;max-height:1200px;color:#4f0826}
+.esc{position:relative;overflow:hidden;height:clamp(500px,calc(100svh - var(--hh) - 92px),900px);color:#4f0826}
 .esc picture img,.ca,.ca img{position:absolute;inset:0;width:100%;height:100%}.esc img{object-fit:cover;object-position:64% 42%}
-.ca{visibility:hidden;isolation:isolate}
-.tx{position:absolute;inset:0 auto var(--bar) 0;width:calc(var(--iz) + min(47vw,700px));padding:24px 0 24px var(--iz);display:grid;align-content:center;justify-items:start}
-.tx h1,.tx b,.tx h2{font:500 clamp(64px,min(8.7vw,20svh),146px)/.86 "Bodoni Moda",serif;letter-spacing:-.05em}.tx b{display:block;padding-bottom:.08em}.tx h2{font-size:clamp(52px,min(6.6vw,15svh),118px);line-height:.92}
-.tx p{font-size:clamp(18px,1.6vw,23px);line-height:1.4;margin-top:clamp(18px,3svh,30px);max-width:26ch;font-weight:500}.tx .bs{margin-top:26px}
-.fin{visibility:hidden}.mu{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 22px}.mu button{width:58px;height:58px;border:0;border-radius:50%;background:linear-gradient(140deg,var(--b),var(--a) 60%);box-shadow:0 0 0 3px #fff}.mu [aria-pressed=true]{background:linear-gradient(140deg,var(--b),var(--a) 60%)!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #4f0826}
-.viva .hero{height:520vh}.viva .esc{position:sticky;top:var(--hh)}
+.ca{visibility:hidden}
+.tx{position:absolute;z-index:3;inset:0 auto 0 0;width:calc(var(--iz) + min(47vw,700px));padding:20px 0 20px var(--iz);display:grid;align-content:center;justify-items:start}
+.tx h1{font:500 clamp(60px,min(8.2vw,17.4svh),138px)/.86 "Bodoni Moda",serif;letter-spacing:-.05em}
+.tx p{font-size:clamp(18px,1.6vw,22px);line-height:1.4;margin-top:clamp(14px,2.6svh,26px);max-width:26ch;font-weight:500}.tx .bs{margin-top:clamp(16px,3svh,28px)}
+.pru{margin-top:clamp(16px,3svh,28px)}.pru b{display:block;font-size:18px;margin-bottom:12px}
+.mu{display:flex;flex-wrap:wrap;gap:12px}.mu button{width:56px;height:56px;border:0;border-radius:50%;background:linear-gradient(140deg,var(--b),var(--a) 60%);box-shadow:0 0 0 3px #fff;transition:box-shadow .2s}.mu [aria-pressed=true]{background:linear-gradient(140deg,var(--b),var(--a) 60%)!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #4f0826}
+.res,.vis{position:relative;overflow-x:clip}.res h2{position:relative;width:max-content;max-width:100%}
+.res h2 .rd{--ar:1.0558;--d:clamp(96px,9vw,140px);left:calc(100% + var(--d)*.82);top:calc(50% - var(--d)*.1)}
+.vis .rd{--ar:.7878;--d:clamp(150px,16.5vw,290px);left:calc(100% - var(--d)*.5);top:calc(100% - var(--d)*.6347)}
+.eq figure{overflow:clip;height:100%}
 .pron{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .pron div{display:flex;flex-wrap:wrap;gap:8px}.pron button{min-height:48px;border:0;padding:0 16px;background:var(--rosac);color:var(--vino);font-weight:700}.pron button:hover{background:var(--vino);color:#fff}
-.looks{padding-block:clamp(56px,8vw,120px) 0}
+.looks{padding-block:0 clamp(44px,6vw,90px)}
 .looks .w p{max-width:46ch;margin-top:16px;color:var(--mut);font-size:19px}
 .tira{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,25vw,370px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:start;padding:34px max(18px,calc((100vw - 1240px)/2)) 24px;scrollbar-color:var(--vino) var(--rosac);scrollbar-width:thin}
 .look{scroll-snap-align:center;border:0;background:none;text-align:left;padding:0;display:block}
@@ -117,33 +128,31 @@ nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-wei
 .cita form{gap:12px}.cita .b{width:100%}
 .nota{color:var(--mut);font-size:15px;margin-top:22px}
 .eq .w{width:min(1440px,100%);display:grid;grid-template-columns:1.25fr 1fr;align-items:center}
-.eq img{width:100%;height:100%;min-height:340px;object-fit:cover}.eq .t{padding:clamp(34px,6vw,90px) clamp(20px,5vw,80px)}
+.eq img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}.eq .t{padding:clamp(34px,6vw,90px) clamp(20px,5vw,80px)}
 .eq dl{margin-top:26px;display:grid;gap:18px}.eq dt{font:500 28px "Bodoni Moda",serif}.eq dd{color:var(--mut)}
 .vis{background:var(--rosa);padding-block:clamp(56px,8vw,120px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}
 .vis h2{margin-bottom:22px}.dir{font:500 clamp(26px,2.8vw,38px)/1.2 "Bodoni Moda",serif;margin-bottom:18px}.hoy td{font-weight:700;color:var(--vino)}
 footer{padding:26px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 @media(max-width:860px){.res .g,.eq .w,.vis .w{grid-template-columns:minmax(0,1fr)}.cita{position:static}nav{gap:10px}}
-@media(max-width:860px){:root{--hh:66px}.esc img{object-position:50% 55%}.tx .lg{display:none}.tx{width:auto;right:0;padding:clamp(20px,4.4svh,40px) var(--g) 0;align-content:start}.tx h1,.tx b{font-size:clamp(48px,min(17.6vw,9.6svh),130px)}.tx b{font-size:clamp(64px,min(25vw,13svh),170px)}.tx h2{font-size:clamp(46px,min(14vw,9svh),100px)}.tx p{margin-top:14px}.mu{gap:10px;margin:16px 0 0}.mu button{width:48px;height:48px}.fin .b{display:none}
-.viva .hero{height:440vh}.looks .w p{font-size:18px}}
-@media(max-width:860px) and (min-height:480px){.esc{--bar:74px}.esc picture img,.ca img{height:calc(100% - var(--bar))}}
+@media(max-width:860px){:root{--hh:66px}.esc{height:max(430px,calc(100svh - var(--hh) - 128px - env(safe-area-inset-bottom)))}.esc img{object-position:50% 62%}.tx p{display:none}.tx{width:auto;right:0;padding:clamp(14px,3svh,28px) var(--g) 0;align-content:start}.tx h1{font-size:clamp(42px,min(16.6vw,9svh),124px)}.pru{margin-top:clamp(12px,2.2svh,20px)}.pru b{margin-bottom:10px}.mu{gap:12px}.mu button{width:46px;height:46px}
+.res h2 .rd{--d:clamp(74px,22vw,120px);left:calc(100% + var(--d)*.62);top:34%}.vis{--d:clamp(100px,33vw,190px);padding-bottom:calc(var(--d)*1.24)}.vis .rd{--d:inherit}.res{padding-top:30px}.looks .w p{font-size:18px}}
+@media(min-width:861px) and (max-height:760px){.tx{padding-block:8px}.tx h1{font-size:clamp(50px,min(8.2vw,13svh),110px)}.tx p,.tx .bs,.pru{margin-top:14px}.mu button{width:44px;height:44px}}
+@media(max-width:860px) and (max-height:700px){.tx h1{font-size:clamp(38px,7.4svh,52px)}}
+@media(max-width:860px) and (max-height:479px){.tx h1{font-size:40px}}
 @media(max-width:420px){nav .cta{padding:0 14px}.logo{font-size:22px}}
-@media(max-width:860px) and (max-height:700px){#esc>.tx:not(.fin) p{display:none}}
 </style>
 </head>
 <body>
 <div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap"><span>Web de ejemplo hecha por Webarri</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">Volver a Webarri</a></div>
 <header><div class="w"><a class="logo" href="#inicio">Estudio Tijera</a>
-<nav aria-label="Principal"><a href="#looks">Looks</a><a href="#reservar">Precios</a><a href="#equipo">Equipo</a><a href="#visitanos">Horario</a><a class="b cta" href="#reservar">Pedir cita</a></nav></div></header>
+<nav aria-label="Principal"><a href="#reservar">Precios</a><a href="#looks">Looks</a><a href="#equipo">Equipo</a><a href="#visitanos">Horario</a><a class="b cta" href="#reservar">Pedir cita</a></nav></div></header>
 
-<section class="hero" id="inicio"><div class="esc" id="esc">
+<section class="hero" id="inicio"><div class="esc">
   <picture><source media="(max-width:860px)" srcset="img/mm-nat.webp"><img src="img/md-nat.webp" width="2000" height="964" alt="Mujer de espaldas con la melena larga y ondulada" fetchpriority="high"></picture>
-  <div class="tx"><h1>Tu pelo, en buenas manos</h1><p>Corte, color y peinados<span class="lg"> en un estudio pequeño y tranquilo</span>.</p><div class="bs dup"><a class="b" href="#reservar">Pedir cita</a></div></div>
-  <div class="tx fin" id="fin"><h2>¿Qué color te pondrías?</h2><div class="mu" id="mu" role="group" aria-label="Colores"></div><a class="b" href="#reservar" id="mub">Pedir cita</a></div>
+  <div class="tx"><h1>Tu pelo, en buenas manos</h1><p>Corte, color y peinados<span class="lg"> en un estudio pequeño y tranquilo</span>.</p><div class="pru"><b id="mul">¿Qué color te pondrías?</b><div class="mu" id="mu" role="group" aria-labelledby="mul"></div></div><div class="bs dup"><a class="b" href="#reservar">Pedir cita</a></div></div>
 </div></section>
 
-<section class="looks" id="looks"><div class="w"><h2>Elige por la foto</h2><p>Toca el que te guste y te llevamos a la reserva con el servicio ya puesto.</p></div><div class="tira" id="tira" tabindex="0" aria-label="Galería de looks"></div></section>
-
-<section class="res" id="reservar"><div class="w"><h2>Pide tu cita</h2><div class="pron"><strong>Los primeros huecos libres</strong><div id="pron"></div></div><div class="g">
+<section class="res" id="reservar"><div class="w"><h2>Pide tu cita<span class="rd" data-m="util" data-l="1" data-g="-14" aria-hidden="true"><img src="img/tijera.webp" width="440" height="417" alt=""></span></h2><div class="pron"><strong>Los primeros huecos libres</strong><div id="pron"></div></div><div class="g">
   <div id="pasos">
     <fieldset><legend>Qué te hacemos</legend><div class="sv corta4" id="svc" data-mas="Ver todos los servicios"></div></fieldset>
     <fieldset><legend>Con quién</legend><div class="ch" id="who"></div></fieldset>
@@ -154,9 +163,11 @@ footer{padding:26px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6
     <p class="nota" style="margin-top:14px;color:inherit">Puedes cancelar gratis hasta 24 horas antes.</p></aside>
 </div></div></section>
 
-<section class="eq" id="equipo"><div class="w"><img src="img/salon.webp" width="1400" height="934" alt="Salón de peluquería con sillones rosas y un espejo grande" loading="lazy"><div class="t"><h2>Quién te atiende</h2><dl id="people"></dl></div></div></section>
+<section class="looks" id="looks"><div class="w"><h2>Elige por la foto</h2><p>Toca el que te guste y te llevamos a la reserva con el servicio ya puesto.</p></div><div class="tira" id="tira" tabindex="0" aria-label="Galería de looks"></div></section>
 
-<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table></div><div><h2>Ven a vernos</h2><p class="dir">Carrer de la Lluna, 8<br>46006 València</p><p>A dos minutos de la parada del bus.<br>Teléfono y WhatsApp: 555 987 654</p><p class="dup" style="margin-top:24px"><a class="b" href="#reservar">Pedir cita</a></p></div></div></section>
+<section class="eq" id="equipo"><div class="w"><figure><img src="img/salon.webp" width="1400" height="934" alt="Salón de peluquería con sillones rosas y un espejo grande" loading="lazy"></figure><div class="t"><h2>Quién te atiende</h2><dl id="people"></dl></div></div></section>
+
+<section class="vis" id="visitanos"><span class="rd" data-m="fijo" data-l="1" aria-hidden="true"><img src="img/secador.webp" width="464" height="589" alt=""></span><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table></div><div><h2>Ven a vernos</h2><p class="dir">Carrer de la Lluna, 8<br>46006 València</p><p>A dos minutos de la parada del bus.<br>Teléfono y WhatsApp: 555 987 654</p><p class="dup" style="margin-top:24px"><a class="b" href="#reservar">Pedir cita</a></p></div></div></section>
 <div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="555987654">Llamar</a><a class="b" href="#reservar">Pedir cita</a></div>
 <footer><div class="w"><span>Estudio Tijera, peluquería</span><span>Web de demostración. Negocio ficticio.</span></div></footer>
 
@@ -232,24 +243,39 @@ $('pron').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.day=b.da
 $('tira').innerHTML=L.map(([i,n,s])=>{const v=SV.find(x=>x.id===s);return`<button type="button" class="look" data-s="${s}"><img src="img/${i}.webp" alt="" loading="lazy"><span>${n}<b>${v.p} €</b></span><small>${v.n}: pedir cita</small></button>`}).join('');
 $('tira').onclick=e=>{const b=e.target.closest('.look');if(b){S.svc=b.dataset.s;S.tono='';S.time=null;cabe();draw();$('reservar').scrollIntoView()}};
 $('people').innerHTML=ST.slice(1).map(s=>`<div><dt>${s.n}</dt><dd>${esc(s.d)}</dd></div>`).join('');
-/* Portada: el tinte baja por la melena */
-{const E=$('esc'),FI=$('fin'),mv=matchMedia('(max-width:860px)'),foto=k=>`img/${mv.matches?'mm':'md'}-${k}.webp`;
-const CA=COL.slice(1).map(([k,n,,t])=>{const d=document.createElement('div');d.className='ca';d.innerHTML=`<img alt=""><div class="tx" aria-hidden="true"><b>${n}</b><p>${t}</p></div>`;FI.before(d);d.k=k;return d}),EX=document.createElement('div');EX.className='ca';EX.innerHTML='<img alt="">';FI.before(EX);
-let hay=false,el=4,ult=0,an=0;const pon=()=>CA.forEach(d=>{const s=foto(d.k);if(d.firstChild.getAttribute('src')!==s)d.firstChild.src=s});
-cargado(()=>{pon();Promise.all(CA.map(d=>d.firstChild.decode().catch(()=>{}))).then(()=>{hay=true;dispatchEvent(new Event('scroll'))})});mv.addEventListener('change',()=>{if(hay)pon();if(EX.k)EX.firstChild.src=foto(EX.k)});
+/* Las cosas acompañan al bajar: nunca paran la página ni tapan el texto. Con «reducir movimiento» se quedan en su sitio.
+   data-m: vaso (se desliza, no gira), util (gira poco), fijo (no gira), nada = plato que rueda. data-l: lado del que entra. data-de: sale de esa pieza de la portada y baja contigo; data-b (o --b en el CSS): cuánto se abre hacia fuera por el camino (en veces su ancho); data-g: inclinación con la que se queda. */
+const acompana=({fotos='',mueve=()=>{},monta=()=>{},quita=()=>{},dura=1.6}={})=>{const R=document.documentElement,rd=[...document.querySelectorAll('.rd')],fo=fotos?[...document.querySelectorAll(fotos)]:[],mq=matchMedia('(prefers-reduced-motion:reduce)'),G=180/Math.PI;let on=false,W=0,A=0,S=0,t0=0,raf=0,D=[],F=[];
+const pag=e=>{const c=e.getBoundingClientRect();return{x:c.left,y:c.top+scrollY,w:c.width,h:c.height}},cen=n=>{const o=n.offsetParent;if(!o)return null;const c=pag(o);return{x:c.x+o.clientLeft+n.offsetLeft,y:c.y+o.clientTop+n.offsetTop,w:n.offsetWidth,h:n.offsetHeight}};
+const mide=()=>{if(!on)return;W=R.clientWidth;A=innerHeight;monta(W,A);
+D=rd.map(n=>{const c=cen(n);if(!c)return null;const i=+n.dataset.l||(c.x<W/2?-1:1),de=n.dataset.de&&cen(document.querySelector(n.dataset.de));return{...c,r:c.w/2,i,b:(+getComputedStyle(n).getPropertyValue('--b')||+n.dataset.b||0)*c.w,g:+n.dataset.g||0,m:n.dataset.m,d:(i>0?W-c.x:c.x)+c.w/2+14,de,s:Math.max(120,c.y-A*(W<=860?.44:.5))}});
+F=fo.map(n=>{const c=pag(n.parentElement);return[c.y,c.h]});raf||(raf=requestAnimationFrame(pinta))};
+const pinta=t=>{t0||(t0=t);const Y=scrollY,T=(t-t0)/1000;S+=(Y-S)*.22;if(Math.abs(Y-S)<.4)S=Y;mueve(S,T,A,W);
+rd.forEach((n,k)=>{const d=D[k];if(!d)return;const f=n.firstElementChild;
+if(d.de){const a=su(cl(S/d.s)),ax=su(cl(S/d.s*1.7)),u=1-sal(cl((T-.2)/.75)),v=cl((S-d.s)/A);n.style.transform=`translate3d(${(d.de.x-d.x)*(1-ax)+(d.m?u*W*.5:0)+d.b*Math.sqrt(Math.sin(a*Math.PI)+1e-9)}px,${(d.de.y-d.y)*(1-a)+(d.m?0:u*d.de.w*1.4)}px,0) scale(${1+(d.de.w/d.w-1)*(1-a)})`;f.style.transform=`rotate(${d.m?u*9+Math.sin(a*Math.PI)*-7:u*60+a*200+v*70}deg)`;return}
+const v=(S+A-d.y)/A;if(v<-.5||v>1.6)return;const u=1-sal(cl((v-.02)/.46)),x=d.i*d.d*(u+(d.m?0:.3*cl(v-.72)));n.style.transform=`translate3d(${x}px,0,0)`;
+f.style.transform=d.m==='fijo'?'':`rotate(${d.m==='vaso'?-d.i*9*u*(1-u)*4*.5-d.i*3*u:d.m?d.g+d.i*(u*70-(v-.5)*16):x/d.r*G+v*24*d.i}deg)`});
+fo.forEach((n,k)=>{const[y,h]=F[k],v=(S+A-y)/(A+h);if(v>-.1&&v<1.1)n.style.transform=`translate3d(0,${(v-.5)*7}%,0) scale(1.09)`});
+raf=on&&(S!==Y||T<dura)?requestAnimationFrame(pinta):0};
+const pon=()=>{on=!mq.matches;R.classList.toggle('viva',on);if(on){S=scrollY;mide()}else{cancelAnimationFrame(raf);raf=0;for(const n of[...rd,...fo]){n.style.transform='';if(n.firstElementChild)n.firstElementChild.style.transform=''}quita()}};
+addEventListener('scroll',()=>{if(on&&!raf)raf=requestAnimationFrame(pinta)},{passive:true});addEventListener('resize',mide);new ResizeObserver(mide).observe(document.body);mq.addEventListener('change',pon);document.fonts&&document.fonts.ready.then(mide);pon()};
+/* pieza de portada que llega al abrir y se queda un poco atrás al bajar: [x, y (en % de su tamaño), giro, cuánto se queda] */
+const llega=(n,i,[x,y,g,k],S,T)=>{const u=1-sal(cl((T-.05-i*.08)/.75));n.style.transform=`translate3d(${x*u}%,calc(${y*u}% + ${S*k}px),0)`;n.firstElementChild.style.transform=`rotate(${g*u+S*k*.5}deg)`};
+/* Portada: el tinte baja por la melena. Al abrir se pone cobre; al bajar, rosa; y si tocas un color, se queda el tuyo */
+{const E=document.querySelector('.esc'),TX=E.querySelector('.tx'),mv=matchMedia('(max-width:860px)'),foto=k=>`img/${mv.matches?'mm':'md'}-${k}.webp`;
+const CA=['cobre','rosa','',''].map(k=>{const d=document.createElement('div');d.className='ca';d.innerHTML='<img alt="">';TX.before(d);d.k=k;return d});
+let hay=false,suyo=false,el=0,an=0,z=2,ar=0,ab=0;
+const pone=d=>{if(d.k){const s=foto(d.k);if(d.firstChild.getAttribute('src')!==s)d.firstChild.src=s}};mv.addEventListener('change',()=>{if(hay||suyo)CA.forEach(pone)});
 /* borde del tinte: ondulado, baja de 0 a 1 */
-const baja=(d,t,f)=>{if(t<=0){d.style.visibility='hidden';return}d.style.visibility='visible';if(t>=1){d.style.clipPath='none';return}const a=7,y=-a+t*(100+2*a),P=['0% 0%','100% 0%'];for(let i=16;i>=0;i--){const x=i/16;P.push(`${(x*100).toFixed(1)}% ${cl(y+a*.62*Math.sin(x*8.6+f)+a*.38*Math.sin(x*17+f*2.1),0,100).toFixed(2)}%`)}d.style.clipPath=`polygon(${P.join(',')})`};
-const M=()=>{$('mu').innerHTML=COL.map(([,n,,,a,b],i)=>`<button type="button" data-i="${i}" style="--a:${a};--b:${b}" aria-label="${n}" aria-pressed="${i===el}"></button>`).join('')};M();
-const elige=()=>{const c=COL[el];S.svc=c[2];S.tono=c[1].toLowerCase();S.time=null;cabe();draw()};
-$('mu').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===el)return;const an0=COL[el][0];el=i;M();elige();$('mu').children[i].focus({preventScroll:true});cancelAnimationFrame(an);
- const im=new Image();im.src=foto(COL[i][0]);im.decode().catch(()=>{}).then(()=>{CA[3].firstChild.src=foto(EX.k||an0);EX.k=COL[i][0];EX.firstChild.src=im.src;const t0=performance.now(),paso=t=>{const q=matchMedia('(prefers-reduced-motion:reduce)').matches?1:su(cl((t-t0)/750));baja(EX,Math.max(.001,q),i*1.7);if(q<1)an=requestAnimationFrame(paso)};an=requestAnimationFrame(paso)})};
-$('mub').onclick=elige;
-const A=.05,P=.19,Z=A+P*4;
-bajada($('inicio'),E,p=>{
- if(hay)CA.forEach((d,i)=>baja(d,su(tr(p,A+P*i,A+P*(i+.62))),i*1.9+p*9));
- const f=su(tr(p,Z+.02,Z+.10)),t=CA[3].lastChild;t.style.opacity=1-su(tr(p,Z,Z+.05));FI.style.visibility=f>0?'visible':'hidden';FI.style.opacity=f;FI.style.transform=`translateY(${(24*(1-f)).toFixed(1)}px)`;
- if(EX.k&&p<Z+.01){cancelAnimationFrame(an);EX.style.visibility='hidden';EX.k='';CA[3].firstChild.src=foto('rosa');el=4;M()}},
-()=>{},()=>{for(const d of[...CA,EX,FI])d.style.visibility=d.style.clipPath=d.style.opacity=d.style.transform=''})}
+const baja=(d,t,f=0)=>{if(t<=0){d.style.visibility='hidden';return}d.style.visibility='visible';if(t>=1){d.style.clipPath='none';return}const a=7,y=-a+t*(100+2*a),P=['0% 0%','100% 0%'];for(let i=16;i>=0;i--){const x=i/16;P.push(`${(x*100).toFixed(1)}% ${cl(y+a*.62*Math.sin(x*8.6+f)+a*.38*Math.sin(x*17+f*2.1),0,100).toFixed(2)}%`)}d.style.clipPath=`polygon(${P.join(',')})`};
+$('mu').innerHTML=COL.map(([,n,,,a,b],i)=>`<button type="button" data-i="${i}" style="--a:${a};--b:${b}" aria-label="${n}" aria-pressed="${i===0}"></button>`).join('');
+const marca=i=>{if(i!==el){el=i;[...$('mu').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}};
+const solo=()=>{if(hay&&!suyo){baja(CA[0],ab,1.9);baja(CA[1],ar,3.8+ar*5);marca(ar>.5?4:ab>.5?1:0)}};
+$('mu').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,c=COL[i];suyo=true;marca(i);S.svc=c[2];S.tono=c[1].toLowerCase();S.time=null;cabe();draw();
+ cancelAnimationFrame(an);if(CA[z].k)baja(CA[z],1);z=5-z;const X=CA[z],im=new Image();X.k=c[0];im.src=foto(X.k);
+ im.decode().catch(()=>{}).then(()=>{if(X.k!==c[0])return;X.style.visibility='hidden';X.firstChild.src=im.src;TX.before(X);const t0=performance.now(),paso=t=>{const q=matchMedia('(prefers-reduced-motion:reduce)').matches?1:su(cl((t-t0)/750));baja(X,Math.max(.001,q),i*1.7);if(q<1)an=requestAnimationFrame(paso)};an=requestAnimationFrame(paso)})};
+acompana({fotos:'.eq figure img',mueve(S,T,A){if(S>A*1.2)return;ar=su(cl((S/A-.06)/.5));solo()},quita(){if(!suyo)for(const d of CA)d.style.visibility=d.style.clipPath=''}});
+cargado(()=>{if(!document.documentElement.classList.contains('viva'))return;pone(CA[0]);pone(CA[1]);Promise.all([CA[0],CA[1]].map(d=>d.firstChild.decode().catch(()=>{}))).then(()=>{hay=true;const t0=performance.now()+500,paso=t=>{ab=su(cl((t-t0)/1100));solo();if(ab<1&&!suyo)requestAnimationFrame(paso)};requestAnimationFrame(paso)})})}
 horario([[],[T[0]],[T[1]],[T[2]],[T[3]],[T[4]],[]],$('hours'));draw();
 enviado($('f'),()=>{const d=DAYS.find(x=>iso(x)===S.day);return`Gracias, ${$('nombre').value.trim()}. En la web real tu cita del ${DIAS[d.getDay()]} ${d.getDate()} a las ${S.time} quedaría guardada y te llegaría un recordatorio. En esta demo no se guarda nada.`});
 }

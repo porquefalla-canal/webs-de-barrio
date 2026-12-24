@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siete Tallos</title>
 <meta name="description" content="Floristería en València. Ramos hechos a tu gusto, con entrega en el día.">
-<meta name="claude:search" content="Web de ejemplo para una floristería ficticia, pensada como demo de portafolio para tiendas de barrio. Portada en la que una mano sostiene un ramo que se deshace y se vuelve a montar tallo a tallo al bajar, con el precio de cada flor. Herramienta para hacer tu propio ramo, fechas señaladas, entrega en el día y encargo con el mensaje escrito en la tarjeta. Estilo alegre y serio, con fondos de color y flores de verdad.">
+<meta name="claude:search" content="Web de ejemplo para una floristería ficticia, pensada como demo de portafolio para tiendas de barrio. Portada en la que una mano ofrece un ramo, y el girasol baja rodando con quien visita la página. Herramienta para hacer tu propio ramo, fechas señaladas, entrega en el día y encargo con el mensaje escrito en la tarjeta. Estilo alegre y serio, con fondos de color y flores de verdad.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Siete Tallos">
 <meta property="og:description" content="Floristería con ramos a medida. Web de ejemplo hecha por Webarri.">
@@ -70,10 +70,17 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 /* alérgenos: ocultos hasta que se piden */
 .alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
 .al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+/* cosas que acompañan al bajar. Sin movimiento (o sin JavaScript) ya están en su sitio */
+.rd{position:absolute;width:var(--d);aspect-ratio:var(--ar,1);translate:-50% -50%;pointer-events:none;z-index:3}
+.viva .rd,.viva .rd img{will-change:transform}
+.rd img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px var(--som,#0005))}
+.rd[data-m=vaso] img{transform-origin:50% 100%}
+.viva .va{visibility:hidden}
+.solo-m{display:none}@media(max-width:860px){.solo-m{display:block}.solo-e{display:none}}
 :root{color-scheme:light;--hort:#c9d1ff;--menta:#bfe8cf;--polen:#ffe07a;--petalo:#ffc9d8;--tinta:#12301f;--hoja:#0f5132;--peo:#c4155a;--peoo:#9d0d46;--mut:#4b6354;--foco:#c4155a;--borde:#12301f2e;--rc:6px;--smp:#fff;--smi:#12301f;--smc:#c4155a;--hh:72px;--g:clamp(18px,4.5vw,60px)}
 html{scroll-padding-top:var(--hh)}
 body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--tinta);background:#fff}
-h1,h2,h3,.pal span{font-family:"Abril Fatface",Didot,serif;font-weight:400;line-height:1;letter-spacing:-.015em}
+h1,h2,h3{font-family:"Abril Fatface",Didot,serif;font-weight:400;line-height:1;letter-spacing:-.015em}
 h2{font-size:clamp(38px,5vw,72px)}
 .b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:var(--peo);color:#fff;font-weight:700;text-decoration:none}.b:hover{background:var(--peoo)}.b.c{background:#fff;color:var(--tinta)}.b:disabled{background:#12301f55;cursor:default}
 .bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.nota{color:var(--mut);font-size:15px}
@@ -85,16 +92,18 @@ nav{display:flex;gap:26px;align-items:center}nav a{text-decoration:none;font-wei
 .ramo{position:absolute;width:var(--rw);aspect-ratio:1780/1820;container-type:inline-size;--u:calc(100cqw/1780)}
 .ramo>img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .ramo>.fl{inset:auto;left:28.371%;top:68.132%;height:auto;transform-origin:50% 0;transform:rotate(var(--a)) translateY(calc(var(--d)*-1*var(--u))) scale(var(--e))}
-.ramo .fr{z-index:12}.cp{visibility:hidden}.lista .cp{visibility:visible}.lista .ent{visibility:hidden}
+.ramo .fr{z-index:12}
 /* portada */
-.hero{position:relative;background:var(--hort)}.esc{position:relative;overflow:hidden;height:calc(100svh - var(--hh));min-height:540px;background:var(--hort);--alt:max(100svh - var(--hh),540px);--k:min(calc(var(--alt)/1430),.0387vw);--iz:max(var(--g),calc(50vw - 620px));--ti:clamp(44px,calc((100vw - var(--k)*1500 - var(--iz))/5.8),120px)}
+.hero{position:relative;background:var(--hort)}.esc{--alt:clamp(500px,calc(100svh - var(--hh) - 92px),900px);--k:min(calc(var(--alt)/1430),.0387vw);--iz:max(var(--g),calc(50vw - 620px));--ti:clamp(44px,calc((100vw - var(--k)*1500 - var(--iz))/5.8),120px);position:relative;overflow:hidden;height:var(--alt);background:var(--hort)}
 .esc .ramo{--rw:calc(var(--k)*1780);right:0;top:calc((var(--alt) - var(--k)*1430)*.55 - var(--k)*40);z-index:2}
-.t,.fin,.pal{position:absolute;left:max(var(--g),calc(50vw - 620px))}
-.t{top:50%;translate:0 -52%;width:min(46vw,640px);z-index:3}.t h1{font-size:var(--ti);line-height:.94}.t p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:29ch;margin-top:20px}
-.pal,.fin{visibility:hidden}.pal{top:50%;z-index:1}.pal span{position:absolute;left:0;bottom:-.1em;font-size:min(12.4vw,29svh);line-height:1;letter-spacing:-.03em;white-space:nowrap;opacity:0}
-.cu{position:absolute;left:.3em;top:20px;white-space:nowrap;font-size:clamp(18px,1.6vw,23px);line-height:1.35;opacity:0}.cu b{display:block;font-size:1.35em}
-.fin{top:50%;translate:0 -52%;width:min(44vw,600px);z-index:3}.fin h2{font-size:var(--ti);line-height:.94}.fin p{font-size:20px;margin-top:18px;max-width:30ch}
-.viva .hero{height:560vh}.viva .esc{position:sticky;top:var(--hh)}
+.gira{position:absolute;left:36.05%;top:40.1%;width:24.7%;aspect-ratio:1;translate:-50% -50%}.gira img{width:100%;filter:drop-shadow(0 6px 8px #12301f66)}
+.t{position:absolute;left:max(var(--g),calc(50vw - 620px));top:50%;translate:0 -52%;width:min(46vw,640px);z-index:3}.t h1{font-size:var(--ti);line-height:.94}.t p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:29ch;margin-top:20px}
+.ra,.fec,.bod,.enc,.vis{position:relative;overflow-x:clip}.rd{--som:#12301f59}
+.ra .w{--d:clamp(120px,11vw,168px);position:relative;padding-right:calc(var(--g) + var(--d)*1.02)}.ra .rd{--b:.4;left:calc(100% - var(--g) - var(--d)*.42);top:calc(100% - var(--d)*.42)}
+.fec .f,.enc .w>div,.vis .w>div{position:relative}.fec .f{--d:clamp(92px,8.4vw,134px)}.fec h2.con{padding-right:calc(var(--d)*.6)}.fec .rd{left:calc(100% - var(--d)*.5);top:calc(var(--d)*.56)}
+.enc .m{--d:clamp(80px,7.6vw,124px)}.enc .m h2{font-size:clamp(38px,4vw,62px)}.enc .rd{left:calc(100% - var(--d)*.32);top:calc(var(--d)*.1)}
+.vis .rd{--ar:.3636;--d:clamp(70px,6.4vw,104px);left:calc(100% - var(--d)*1.2);top:calc(100% - var(--d)*1.1)}
+.bod figure,.tie{overflow:clip}
 .hero .fej{z-index:13;left:max(var(--g),calc(50vw - 620px));right:auto;bottom:16px}
 /* ramos de hoy */
 .ra{padding-top:clamp(56px,7vw,104px)}.ra .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:clamp(24px,3vw,42px)}
@@ -115,53 +124,52 @@ nav{display:flex;gap:26px;align-items:center}nav a{text-decoration:none;font-wei
 .fec h2{font-size:clamp(34px,3.7vw,56px)}.fec li{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center;padding:17px 0;border-bottom:2px solid #12301f1f}.fec ul{margin-top:18px}.fec h3{font-size:27px}.fec li span{grid-column:1}.fec li a{grid-column:2;grid-row:1/3;font-weight:700;color:var(--peoo);min-height:46px;display:grid;place-items:center;text-underline-offset:5px}
 .r p{font-size:19px;margin-top:16px;max-width:32ch}.r p.l{font-weight:800;font-size:22px;line-height:1.3}
 /* bodas */
-.bod{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;background:var(--hort)}.bod img{width:100%;height:clamp(380px,46vw,680px);object-fit:cover;object-position:50% 45%}.bod div{padding:clamp(36px,5vw,90px)}.bod p{font-size:20px;margin-top:18px;max-width:34ch}
+.bod{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;background:var(--hort)}.bod figure img{width:100%;height:clamp(380px,46vw,680px);object-fit:cover;object-position:50% 45%;display:block}.bod div{padding:clamp(36px,5vw,90px)}.bod p{font-size:20px;margin-top:18px;max-width:34ch}
 /* encargo y tarjeta */
 .enc{padding-block:clamp(56px,7vw,110px)}.enc .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
 .foto{position:sticky;top:calc(var(--hh) + 24px);overflow:hidden;border-radius:6px;container-type:inline-size}.foto img{width:100%}.foto .cd{position:absolute;inset:0;height:100%}
 .tar{position:absolute;left:25.3%;top:24.6%;width:62%;height:50%;background:#fdfbfb;box-shadow:0 1.6cqw 3cqw -1cqw #2b170a99,0 .4cqw .8cqw #2b170a40;padding:9cqw 5cqw 4cqw;display:grid;place-items:center;font:400 clamp(20px,5.4cqw,33px)/1.5 "La Belle Aurore",cursive;color:#1b2b63;text-align:center;overflow:hidden;overflow-wrap:anywhere}
 .enc h2{margin-bottom:12px}.enc form{margin-top:24px}.enc textarea{min-height:84px}.sum{display:flex;justify-content:space-between;gap:16px;font-weight:800;font-size:21px;border-top:2px solid var(--tinta);padding-top:14px}.sum span{font-weight:500;font-size:17px}.cuen{font-weight:500;color:var(--mut);font-size:15px;display:flex;justify-content:space-between}
 /* visita */
-.tie{width:100%;height:clamp(230px,32vw,480px);object-fit:cover}
+.tie img{width:100%;height:clamp(230px,32vw,480px);object-fit:cover;display:block}
 .vis{background:var(--menta);padding-block:clamp(56px,7vw,104px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:20px;font-size:clamp(34px,4vw,58px)}.dir{font:400 clamp(25px,2.6vw,36px)/1.2 "Abril Fatface",serif;margin-bottom:12px}.hoy td{font-weight:800}
 footer{background:var(--hoja);color:#fff;padding-block:34px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}footer b{font:400 22px "Abril Fatface",serif}
 @media(max-width:1100px){.fec{grid-template-columns:1fr 1fr}.fec>img{display:none}nav{gap:18px}.tuyo .w{grid-template-columns:minmax(0,.8fr) minmax(0,500px)}}
 @media(max-width:860px){.t .lg{display:none}:root{--hh:66px}nav{gap:8px}.logo{font-size:25px}
-.esc{--bar:0px;--alt:max(100svh - var(--hh) - var(--bar),430px);--k:calc((var(--alt) - var(--tx,176px))/1265);min-height:500px}
-.esc .ramo{right:auto;left:calc(50vw - var(--k)*625);top:auto;bottom:calc(var(--bar) - var(--k)*375)}
-.t,.fin{top:0;translate:none;width:auto;right:var(--g);left:var(--g);padding-top:clamp(8px,2svh,20px)}.t h1{font-size:clamp(40px,min(12.6vw,8.6svh),70px)}.t p{font-size:17px;margin-top:10px;max-width:none}.t .bs{margin-top:14px}
-.pal{top:0;left:var(--g)}.pal span{bottom:auto;top:.04em;font-size:min(20.5vw,15svh)}.cu{left:.15em;top:calc(min(20.5vw,15svh)*1.14);font-size:17px}.cu b{display:inline;font-size:1.1em}
-.fin h2{font-size:clamp(40px,min(12.2vw,8.4svh),68px)}.fin p{font-size:17px;margin-top:8px;max-width:none}.fin .bs{margin-top:12px}.fin .b.c{min-height:48px;padding:0 18px}
-.viva .hero{height:480vh}.hero .fej{left:auto;right:8px;bottom:calc(var(--bar) + 8px);font-size:11.5px}
+.esc{--alt:max(430px,calc(100svh - var(--hh) - 128px - env(safe-area-inset-bottom)));--k:calc((var(--alt) - var(--tx,190px))/1265)}
+.esc .ramo{right:auto;left:calc(50vw - var(--k)*625);top:auto;bottom:calc(var(--k)*-375)}
+.t{top:0;translate:none;width:auto;right:var(--g);left:var(--g);padding-top:clamp(8px,2svh,20px)}.t h1{font-size:clamp(40px,min(12.6vw,8.6svh),70px)}.t p{font-size:17px;margin-top:10px;max-width:none}
+.hero .fej{left:auto;right:8px;bottom:8px;font-size:11.5px}
+.ra{padding-top:32px}.ra .w{--d:clamp(74px,24vw,118px);padding-right:calc(var(--g) + var(--d)*.8)}.ra .rd{--b:1.2;left:calc(100% - var(--d)*.42);top:calc(var(--d)*-.16)}
+.fec .f{--d:clamp(74px,23vw,130px)}.fec .rd{left:calc(100% - var(--d)*.42);top:calc(var(--d)*.3)}.fec h2.con{padding-right:0}.enc .m{--d:clamp(76px,23vw,130px)}.enc .rd{left:calc(100% - var(--d)*.36);top:calc(var(--d)*-.4)}.vis .rd{--d:clamp(52px,14vw,84px);left:calc(100% - var(--d)*.9);top:calc(100% - var(--d)*1.24)}
 .gr{grid-template-columns:1fr 1fr}.gr div,.gr a:first-child div,.gr a:last-child div{padding:12px var(--g) 24px;grid-template-columns:1fr;gap:1px}.gr a:nth-child(even) div{padding-left:14px}.gr a:nth-child(odd) div{padding-right:8px}.gr h3{font-size:25px}.gr p{display:none}.gr figure{aspect-ratio:1/1.16}.gr u{margin-top:2px}
 .tuyo .w{grid-template-columns:minmax(0,1fr);gap:0}.mesa{min-height:0;height:min(98vw,56svh);order:2;z-index:1}.mesa .ramo{--rw:min(128vw,73svh);bottom:calc(var(--rw)*-.24);left:calc(50vw - var(--g) - var(--rw)*.655)}.pon{display:contents}.pon>p{margin:10px 0 0;font-size:17px}.pon>h2{padding-top:48px}.pon>*{order:1}.pon .tl{order:3;z-index:2;margin-inline:calc(var(--g)*-1);padding:10px 10px 0;background:var(--polen)}.pon .tot{order:4;padding-bottom:44px;margin-top:16px}
 .tl{gap:6px}.tl button{min-height:112px;padding:6px 2px 8px;font-size:15px}.tl img{width:56px;height:56px;margin-bottom:2px}.tl small{font-size:14px}.tl em{right:4px;top:4px}
-.fec,.bod,.enc .w,.vis .w{grid-template-columns:minmax(0,1fr)}.fec>div,.fec .f{padding:44px var(--g)}.fec>img{display:block;contain:none;height:70vw;object-position:50% 40%}.bod img{height:78vw}.bod div{padding:34px var(--g) 46px}.bod p{font-size:18px}
+.fec,.bod,.enc .w,.vis .w{grid-template-columns:minmax(0,1fr)}.fec>div,.fec .f{padding:44px var(--g)}.fec>img{display:block;contain:none;height:70vw;object-position:50% 40%}.bod figure img{height:78vw}.bod div{padding:34px var(--g) 46px}.bod p{font-size:18px}
 .foto{position:relative;top:auto;margin-inline:calc(var(--g)*-1);border-radius:0;order:-1}.enc{padding-top:0}}
-@media(max-width:860px) and (min-height:480px){.esc{--bar:74px}}
-@media(max-width:860px) and (max-height:479px){.esc{height:calc(100svh - var(--hh));min-height:310px;--alt:max(100svh - var(--hh),310px);--k:calc(var(--alt)/1330)}.esc .ramo{left:auto;right:0;bottom:auto;top:calc(var(--k)*-40)}.t,.fin{right:auto;width:46vw;padding-top:16px}.t h1{font-size:clamp(32px,5.6vw,50px)}.t p{font-size:16px}.hero .fej{right:auto;left:var(--g);bottom:8px}.mesa{height:min(98vw,300px)}.mesa .ramo{--rw:390px}}
+@media(max-width:860px) and (max-height:479px){.esc{--alt:max(100svh - var(--hh),310px);--k:calc(var(--alt)/1330)}.esc .ramo{left:auto;right:0;bottom:auto;top:calc(var(--k)*-40)}.t{right:auto;width:46vw;padding-top:16px}.t h1{font-size:clamp(32px,5.6vw,50px)}.t p{font-size:16px}.hero .fej{right:auto;left:var(--g);bottom:8px}.mesa{height:min(98vw,300px)}.mesa .ramo{--rw:390px}}
 @media(max-width:360px){.tl button{font-size:13.5px}}
+@media(max-width:480px){.ra .w{padding-right:var(--g)}}
+@media(max-width:380px){.ra h2,.enc .m h2{font-size:32px}.ra .rd{top:calc(var(--d)*-.26)}.enc .rd{top:calc(var(--d)*-.5)}.fec h2{font-size:31px}.vis .rd{--d:46px;top:calc(100% + var(--d)*.1)}}
 </style>
 </head>
 <body>
 <div style="background:#1240e0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap"><span>Web de ejemplo hecha por Webarri</span><a href="../../" style="color:#fff;display:inline-block;padding:10px 0;margin:-10px 0">Volver a Webarri</a></div>
 <header id="cab"><div class="w"><a class="logo" href="#inicio">Siete Tallos</a><nav aria-label="Principal"><a href="#ramos">Ramos y plantas</a><a href="#tuyo">Haz tu ramo</a><a href="#fechas">Fechas</a><a href="#visitanos">Horario</a><a class="b cta" href="#encargo" data-t="Encargar un ramo">Encargar</a></nav></div></header>
 <section class="hero" id="inicio"><div class="esc" id="esc">
-  <div class="pal" id="pal" aria-hidden="true"></div>
-  <div class="ramo" id="ramo"><img class="ent" src="img/ramo.webp" width="1780" height="1820" srcset="img/ramom.webp 1000w, img/ramo.webp 1780w" sizes="(max-width:860px) 90vw, 70vw" alt="Una mano ofrece un ramo envuelto en papel kraft, con girasol, peonía, rosa, dalia, tulipán, margarita y lirio" fetchpriority="high"><img class="cp" data-src="img/dentro.webp" width="1000" height="1022" alt=""><img class="cp" id="ver" data-src="img/atras.webp" width="1400" height="1431" alt=""><img class="cp fr" data-src="img/frente.webp" width="1400" height="1431" alt=""></div>
+  <div class="ramo"><img src="img/ramo.webp" width="1780" height="1820" srcset="img/ramom.webp 1000w, img/ramo.webp 1780w" sizes="(max-width:860px) 90vw, 70vw" alt="Una mano ofrece un ramo envuelto en papel kraft, con girasol, peonía, rosa, dalia, tulipán, margarita y lirio" fetchpriority="high"><div class="gira va" id="va"><img src="img/rueda.webp" width="560" height="560" alt=""></div></div>
   <div class="t" id="tit"><h1>Tu ramo, tallo a tallo</h1><p><span class="lg">Elige uno ya hecho o móntalo tú, flor a flor. </span>Lo llevamos hoy a toda València.</p><div class="bs dup"><a class="b" href="#ramos">Ver los ramos</a><a class="b c" href="#tuyo">Hacer el mío</a></div></div>
-  <div class="fin" id="fin"><h2>Siete tallos, <span id="f7"></span></h2><p>Con el verde, el papel, el lazo y tu tarjeta.</p><div class="bs"><a class="b dup" href="#encargo" data-r="Siete tallos">Encargar este</a><a class="b c" href="#tuyo">Hacer el mío</a></div></div>
   <span class="fej">Fotos de ejemplo</span>
 </div></section>
-<section class="ra" id="ramos"><div class="w"><h2>Para llevar hoy</h2><div class="tabs" role="tablist" aria-label="Qué buscas"><button type="button" role="tab" aria-selected="true" data-k="r">Ramos</button><button type="button" role="tab" aria-selected="false" data-k="p">Plantas</button></div></div><div class="gr" id="gr" role="tabpanel"></div></section>
+<section class="ra" id="ramos"><div class="w"><h2>Para llevar hoy</h2><span class="rd" data-de="#va" aria-hidden="true"><img src="img/rueda.webp" width="560" height="560" alt=""></span><div class="tabs" role="tablist" aria-label="Qué buscas"><button type="button" role="tab" aria-selected="true" data-k="r">Ramos</button><button type="button" role="tab" aria-selected="false" data-k="p">Plantas</button></div></div><div class="gr" id="gr" role="tabpanel"></div></section>
 <section class="tuyo" id="tuyo"><div class="w"><div class="mesa"><div class="ramo" id="mio" role="img" aria-label="Tu ramo"><img data-src="img/dentro.webp" width="1000" height="1022" alt=""><img data-src="img/atras.webp" width="1400" height="1431" alt=""><img class="fr" data-src="img/frente.webp" width="1400" height="1431" alt=""></div></div>
   <div class="pon"><h2>Haz tu ramo</h2><p>Toca una flor y entra en el papel. De tres a nueve tallos.</p><div class="tl" id="tl"></div><div class="tot"><div aria-live="polite"><b id="mt"></b><span id="mn"></span></div><button type="button" class="b" id="mb">Encargar este ramo</button></div></div></div></section>
-<section class="fec" id="fechas"><div class="f"><h2>Que no se te pase</h2><ul id="fl"></ul></div><img src="img/bici.webp" width="1000" height="1219" alt="Bicicleta con una cesta llena de flores" loading="lazy"><div class="r"><h2>Hoy, en su puerta</h2><p class="l" id="llega"></p><p>En València ciudad, 5 €. Recogerlo en la tienda es gratis.</p></div></section>
-<section class="bod" id="bodas"><img src="img/novia.webp" width="1500" height="1500" alt="Ramo de novia con rosas blancas, eucalipto y flor silvestre" loading="lazy"><div><h2>Flores para tu boda</h2><p>Ramo, prendidos, mesas y ceremonia. Te enseñamos una prueba antes de que decidas.</p><p class="bs"><a class="b" href="#encargo" data-r="Boda o evento">Contarnos tu boda</a></p></div></section>
+<section class="fec" id="fechas"><div class="f"><h2 class="con">Que no se te pase</h2><span class="rd" data-l="1" aria-hidden="true"><img src="img/gdalia.webp" width="300" height="296" alt=""></span><ul id="fl"></ul></div><img src="img/bici.webp" width="1000" height="1219" alt="Bicicleta con una cesta llena de flores" loading="lazy"><div class="r"><h2>Hoy, en su puerta</h2><p class="l" id="llega"></p><p>En València ciudad, 5 €. Recogerlo en la tienda es gratis.</p></div></section>
+<section class="bod" id="bodas"><figure><img src="img/novia.webp" width="1500" height="1500" alt="Ramo de novia con rosas blancas, eucalipto y flor silvestre" loading="lazy"></figure><div><h2>Flores para tu boda</h2><p>Ramo, prendidos, mesas y ceremonia. Te enseñamos una prueba antes de que decidas.</p><p class="bs"><a class="b" href="#encargo" data-r="Boda o evento">Contarnos tu boda</a></p></div></section>
 <section class="enc" id="encargo"><div class="w"><div class="foto"><img src="img/tarjeta.webp" width="1120" height="1060" alt="Tarjeta atada con cordel al papel del ramo" loading="lazy"><div class="tar" id="tar" aria-live="polite"></div><img class="cd" src="img/cordel.webp" width="1120" height="1060" alt="" loading="lazy"></div>
-  <div><h2>Encarga tu ramo</h2><p>Escribe el mensaje y míralo en la tarjeta.</p><form id="f"><label>Mensaje de la tarjeta<textarea id="msj" maxlength="90" placeholder="Feliz cumpleaños, mamá. Te queremos mucho"></textarea></label><label>Qué te preparamos<select id="que"></select></label><div class="fila"><label>Entrega<select id="ent"><option value="5">A domicilio, 5 €</option><option value="0">Recoger en la tienda</option></select></label><label>Día<input id="dia" type="date" required></label></div><label id="dirL">Dirección de entrega<input id="dire" autocomplete="street-address" required></label><div class="fila"><label>Tu nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required pattern="[+0-9 .\-]{9,18}" title="Nueve números, o con el prefijo si es de otro país" autocomplete="tel"></label></div><div class="sum"><span id="sq"></span><b id="st"></b></div><button class="b" type="submit">Encargar</button><div class="ok" role="status"></div></form></div></div></section>
-<img class="tie" src="img/tienda.webp" width="1900" height="1001" alt="Cubos con ramos de rosas y flor variada a la puerta de una floristería" loading="lazy">
-<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de les Roses, 7<br>46006 València</p><p>Teléfono: <a href="#" data-tel="555246810">555 246 810</a></p><p class="dup" style="margin-top:22px"><a class="b" href="#encargo">Encargar un ramo</a></p></div></div></section>
+  <div class="m"><h2>Encarga tu ramo</h2><span class="rd" data-l="1" aria-hidden="true"><img src="img/gmargarita.webp" width="300" height="297" alt=""></span><p>Escribe el mensaje y míralo en la tarjeta.</p><form id="f"><label>Mensaje de la tarjeta<textarea id="msj" maxlength="90" placeholder="Feliz cumpleaños, mamá. Te queremos mucho"></textarea></label><label>Qué te preparamos<select id="que"></select></label><div class="fila"><label>Entrega<select id="ent"><option value="5">A domicilio, 5 €</option><option value="0">Recoger en la tienda</option></select></label><label>Día<input id="dia" type="date" required></label></div><label id="dirL">Dirección de entrega<input id="dire" autocomplete="street-address" required></label><div class="fila"><label>Tu nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required pattern="[+0-9 .\-]{9,18}" title="Nueve números, o con el prefijo si es de otro país" autocomplete="tel"></label></div><div class="sum"><span id="sq"></span><b id="st"></b></div><button class="b" type="submit">Encargar</button><div class="ok" role="status"></div></form></div></div></section>
+<figure class="tie"><img src="img/tienda.webp" width="1900" height="1001" alt="Cubos con ramos de rosas y flor variada a la puerta de una floristería" loading="lazy"></figure>
+<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de les Roses, 7<br>46006 València</p><p>Teléfono: <a href="#" data-tel="555246810">555 246 810</a></p><p class="dup" style="margin-top:22px"><a class="b" href="#encargo">Encargar un ramo</a></p><span class="rd" data-m="util" data-l="1" data-g="24" aria-hidden="true"><img src="img/tulipan.webp" width="252" height="693" alt=""></span></div></div></section>
 <div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="555246810">Llamar</a><a class="b" href="#encargo">Encargar un ramo</a></div>
 <footer><div class="w"><b>Siete Tallos</b><span>Web de demostración. Negocio ficticio.</span></div></footer>
 <script>
@@ -212,26 +220,26 @@ const SRC={girasol:"img/girasol.webp",peonia:"img/peonia.webp",tulipan:"img/tuli
 const BASE=9,EU=v=>v%1?eur(v):v+' €';
 /* una flor colocada: ángulo desde el nudo, distancia de la cabeza al nudo, escala y orden */
 const flor=(k,a,r,e,z)=>{const[, , ,w,c]=F[k],i=new Image();i.src=SRC[k];i.alt='';i.className='fl';i.style.cssText=`width:${w/17.8}%;margin-left:${-w/35.6}%;--a:${a}deg;--d:${(r+c*e).toFixed(1)};--e:${e};z-index:${z}`;i._=[a,r+c*e,e];return i};
-/* Portada: el ramo se deshace y se vuelve a montar */
-{const E=$('esc'),R=$('ramo'),T=$('tit'),N=$('fin'),PA=$('pal'),V=$('ver'),C=$('cab'),mv=matchMedia('(max-width:860px)');
-const O=[["girasol",15,528,1.12,8],["peonia",-7.5,499,1.12,7],["tulipan",13.3,845,1.2,1],["rosa",32.7,568,1.22,6],["margarita",-13,682,1.15,3],["lirio",30.5,789,1,2],["dalia",1.2,720,1.12,4]];
-const CO=[[201,209,255],[191,232,207],[255,224,122],[255,201,216],[201,209,255],[255,224,122],[191,232,207]],total=O.reduce((s,o)=>s+F[o[0]][2],BASE);$('f7').textContent=EU(total);
-let s=BASE;PA.innerHTML=O.map(([k],i)=>{s+=F[k][2];return`<span>${F[k][0]}</span>`}).join('')+'<p class="cu"></p>';s=BASE;const tx=O.map(([k],i)=>{s+=F[k][2];return`<b>${EU(F[k][2])}</b> ${i?`Llevas ${i+1} tallos, ${EU(s)}`:'El primero de siete'}`});
-const wd=[...PA.children].slice(0,7),cu=PA.lastChild;let fl=[],u=1,ult=-1;
-cargado(()=>{fl=O.map(o=>{const i=flor(...o);i.classList.add('cp');R.insertBefore(i,R.lastChild);return i});Promise.all([...R.querySelectorAll('.cp')].map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>{R.classList.add('lista');dispatchEvent(new Event('scroll'))})});
-const A=.15,Z=.8,P=(Z-A)/7,campo=c=>{E.style.backgroundColor=C.style.backgroundColor=`rgb(${c.map(Math.round)})`};
-bajada($('inicio'),E,p=>{const a=su(tr(p,.015,.06)),lista=R.classList.contains('lista');
- T.style.cssText=`opacity:${1-a};transform:translate3d(0,${-40*a}px,0);visibility:${a>.98?'hidden':'visible'}`;
- const ve=su(tr(p,.05,.13)),vu=sal(tr(p,Z,.9));V.style.transform=p<.5?`translate3d(0,${-108*ve}%,0)`:`translate3d(0,${-108*(1-vu)}%,0)`;
- fl.forEach((n,i)=>{const[g,d,e]=n._,o=su(tr(p,.03+i*.006,.1+i*.006)),h=A+P*i,q=sal(tr(p,h-P*.12,h+P*.55)),m=p<A-P*.2?o:1-q;n.style.transform=`rotate(${g+(p<A-P*.2?0:11*(1-q))}deg) translateY(${-(d+1500*m)*u}px) scale(${e})`;n.style.opacity=m>.985?0:1});
- const f=(p-A)/P,j=p<A-P*.12?-1:p>Z+.005?7:cl(Math.floor(f+.12),0,6);
- wd.forEach((n,i)=>{const h=A+P*i,o=su(tr(p,h-P*.1,h+P*.22))*(1-su(tr(p,h+P*(i===6?1.05:.8),h+P*(i===6?1.35:.98))));n.style.opacity=o;n.style.transform=`translate3d(${(1-su(tr(p,h-P*.1,h+P*.3)))*46}px,0,0)`});
- PA.style.visibility=j<0||p>.9?'hidden':'visible';if(j!==ult&&j>=0&&j<7)cu.innerHTML=tx[j];ult=j;cu.style.opacity=su(tr(p,A-P*.1,A+P*.2))*(1-su(tr(p,Z,Z+.05)));
- if(p<A-P*.1)campo(CO[0]);else{const i=cl(Math.floor(f+.12),0,6),b=CO[i],y=CO[i?i-1:0],w=su(cl((f+.12-i)/.34)),z=su(tr(p,Z,Z+.07));campo(b.map((v,l)=>{const c=y[l]+(v-y[l])*w;return c+(CO[0][l]-c)*z}))}
- const n=su(tr(p,.87,.94));N.style.cssText=`opacity:${n};transform:translate3d(0,${30*(1-n)}px,0);visibility:${n>.02?'visible':'hidden'}`},
-()=>{u=R.offsetWidth/1780;if(mv.matches){E.style.setProperty('--tx',Math.max(T.offsetHeight,N.offsetHeight)+22+'px');u=R.offsetWidth/1780}ult=-2},
-()=>{for(const n of[T,N,PA,V,C,E,cu,...wd])n.removeAttribute('style');for(const n of fl){n.style.transform=n.style.opacity=''}});
-if(mv.matches)E.style.setProperty('--tx',Math.max(T.offsetHeight,N.offsetHeight)+22+'px')}
+/* Las cosas acompañan al bajar: nunca paran la página ni tapan el texto. Con «reducir movimiento» se quedan en su sitio.
+   data-m: vaso (se desliza, no gira), util (gira poco), fijo (no gira), nada = plato que rueda. data-l: lado del que entra. data-de: sale de esa pieza de la portada y baja contigo; data-b (o --b en el CSS): cuánto se abre hacia fuera por el camino (en veces su ancho); data-g: inclinación con la que se queda. */
+const acompana=({fotos='',mueve=()=>{},monta=()=>{},quita=()=>{},dura=1.6}={})=>{const R=document.documentElement,rd=[...document.querySelectorAll('.rd')],fo=fotos?[...document.querySelectorAll(fotos)]:[],mq=matchMedia('(prefers-reduced-motion:reduce)'),G=180/Math.PI;let on=false,W=0,A=0,S=0,t0=0,raf=0,D=[],F=[];
+const pag=e=>{const c=e.getBoundingClientRect();return{x:c.left,y:c.top+scrollY,w:c.width,h:c.height}},cen=n=>{const o=n.offsetParent;if(!o)return null;const c=pag(o);return{x:c.x+o.clientLeft+n.offsetLeft,y:c.y+o.clientTop+n.offsetTop,w:n.offsetWidth,h:n.offsetHeight}};
+const mide=()=>{if(!on)return;W=R.clientWidth;A=innerHeight;monta(W,A);
+D=rd.map(n=>{const c=cen(n);if(!c)return null;const i=+n.dataset.l||(c.x<W/2?-1:1),de=n.dataset.de&&cen(document.querySelector(n.dataset.de));return{...c,r:c.w/2,i,b:(+getComputedStyle(n).getPropertyValue('--b')||+n.dataset.b||0)*c.w,g:+n.dataset.g||0,m:n.dataset.m,d:(i>0?W-c.x:c.x)+c.w/2+14,de,s:Math.max(120,c.y-A*(W<=860?.44:.5))}});
+F=fo.map(n=>{const c=pag(n.parentElement);return[c.y,c.h]});raf||(raf=requestAnimationFrame(pinta))};
+const pinta=t=>{t0||(t0=t);const Y=scrollY,T=(t-t0)/1000;S+=(Y-S)*.22;if(Math.abs(Y-S)<.4)S=Y;mueve(S,T,A,W);
+rd.forEach((n,k)=>{const d=D[k];if(!d)return;const f=n.firstElementChild;
+if(d.de){const a=su(cl(S/d.s)),ax=su(cl(S/d.s*1.7)),u=1-sal(cl((T-.2)/.75)),v=cl((S-d.s)/A);n.style.transform=`translate3d(${(d.de.x-d.x)*(1-ax)+(d.m?u*W*.5:0)+d.b*Math.sqrt(Math.sin(a*Math.PI)+1e-9)}px,${(d.de.y-d.y)*(1-a)+(d.m?0:u*d.de.w*1.4)}px,0) scale(${1+(d.de.w/d.w-1)*(1-a)})`;f.style.transform=`rotate(${d.m?u*9+Math.sin(a*Math.PI)*-7:u*60+a*200+v*70}deg)`;return}
+const v=(S+A-d.y)/A;if(v<-.5||v>1.6)return;const u=1-sal(cl((v-.02)/.46)),x=d.i*d.d*(u+(d.m?0:.3*cl(v-.72)));n.style.transform=`translate3d(${x}px,0,0)`;
+f.style.transform=d.m==='fijo'?'':`rotate(${d.m==='vaso'?-d.i*9*u*(1-u)*4*.5-d.i*3*u:d.m?d.g+d.i*(u*70-(v-.5)*16):x/d.r*G+v*24*d.i}deg)`});
+fo.forEach((n,k)=>{const[y,h]=F[k],v=(S+A-y)/(A+h);if(v>-.1&&v<1.1)n.style.transform=`translate3d(0,${(v-.5)*7}%,0) scale(1.09)`});
+raf=on&&(S!==Y||T<dura)?requestAnimationFrame(pinta):0};
+const pon=()=>{on=!mq.matches;R.classList.toggle('viva',on);if(on){S=scrollY;mide()}else{cancelAnimationFrame(raf);raf=0;for(const n of[...rd,...fo]){n.style.transform='';if(n.firstElementChild)n.firstElementChild.style.transform=''}quita()}};
+addEventListener('scroll',()=>{if(on&&!raf)raf=requestAnimationFrame(pinta)},{passive:true});addEventListener('resize',mide);new ResizeObserver(mide).observe(document.body);mq.addEventListener('change',pon);document.fonts&&document.fonts.ready.then(mide);pon()};
+/* pieza de portada que llega al abrir y se queda un poco atrás al bajar: [x, y (en % de su tamaño), giro, cuánto se queda] */
+const llega=(n,i,[x,y,g,k],S,T)=>{const u=1-sal(cl((T-.05-i*.08)/.75));n.style.transform=`translate3d(${x*u}%,calc(${y*u}% + ${S*k}px),0)`;n.firstElementChild.style.transform=`rotate(${g*u+S*k*.5}deg)`};
+/* Portada: el girasol llega rodando a su hueco del ramo y luego baja contigo */
+{const E=$('esc'),T=$('tit');acompana({fotos:'.bod figure img,.tie img',monta(){E.style.setProperty('--tx',T.offsetHeight+42+'px')},quita(){E.style.setProperty('--tx',T.offsetHeight+42+'px')}})}
 /* ramos y plantas */
 const PR={r:[["Fuego","Rosas naranjas, tulipanes y conejitos.",38,"img/r1.webp","Ramo naranja en un tarro de cristal"],["Lazada","Tulipanes frescos en agua, con su lazo.",29,"img/r2.webp","Tulipanes rosas en un jarrón con un lazo"],["Melocotón","Rosas de jardín en tonos melocotón.",45,"img/r3.webp","Ramo de rosas de color melocotón"],["Cuento","Rosas y flor silvestre en papel de seda.",36,"img/r4.webp","Ramo de rosas rosas envuelto en papel blanco"]],p:[["Cactus","El que no se muere. Agua, una vez al mes.",9,"img/p1.webp","Cactus en una maceta de barro"],["Haworthia","Pequeña y dura. Riego cada dos semanas.",12,"img/p2.webp","Haworthia en una maceta verde agua"],["Monstera","Mucha luz, pero sin sol directo.",34,"img/p3.webp","Monstera en una maceta blanca"],["Ficus ginseng","Luz, poca agua y algo de paciencia.",18,"img/p4.webp","Ficus ginseng en una maceta blanca"]]};
 const gr=k=>{$('gr').innerHTML=PR[k].map(([n,d,p,i,a])=>`<a href="#encargo" data-r="${n}"><figure><img src="${i}" alt="${a}" loading="lazy"></figure><div><h3>${n}</h3><i>${p} €</i><p>${d}</p><u>Encargar</u></div></a>`).join('')};gr('r');

@@ -70,6 +70,13 @@ body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{pa
 /* alérgenos: ocultos hasta que se piden */
 .alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
 .al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+/* cosas que acompañan al bajar. Sin movimiento (o sin JavaScript) ya están en su sitio */
+.rd{position:absolute;width:var(--d);aspect-ratio:var(--ar,1);translate:-50% -50%;pointer-events:none;z-index:3}
+.viva .rd,.viva .rd img{will-change:transform}
+.rd img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px var(--som,#0005))}
+.rd[data-m=vaso] img{transform-origin:50% 100%}
+.viva .va{visibility:hidden}
+.solo-m{display:none}@media(max-width:860px){.solo-m{display:block}.solo-e{display:none}}
 :root{color-scheme:light;--azul:#1f55b5;--azulo:#143a80;--cielo:#e4eefc;--corteza:#a34f12;--tinta:#15233f;--mut:#51607c;--foco:#a34f12;--borde:#1f55b52e;--rc:6px;--smp:#e4eefc;--smi:#15233f;--smc:#1f55b5;--hh:74px}
 html{scroll-padding-top:var(--hh)}
 body{font-family:Figtree,system-ui,sans-serif;color:var(--tinta);background:#fff}
@@ -83,22 +90,25 @@ header .w{display:flex;align-items:center;justify-content:space-between;gap:16px
 nav{display:flex;align-items:center;gap:28px}nav a{text-decoration:none;font-weight:600}nav a:not(.cta):hover{color:var(--azul);text-decoration:underline;text-underline-offset:6px}
 nav .cta{min-height:46px;padding:0 20px;color:#fff}
 .hero{position:relative}
-.esc{position:relative;overflow:hidden;height:calc(100svh - var(--hh));min-height:540px;max-height:1200px;background:#dfe8f6}
+.esc{position:relative;overflow:hidden;height:clamp(500px,calc(100svh - var(--hh) - 92px),900px);background:#dfe8f6}
 .mantel{background:url(img/mantel.webp) 50% 0/144px}
 .esc::before{content:"";position:absolute;inset:0;background:url(img/arrugas.webp) 50%/cover;opacity:.55}
-.papel,.fin{position:absolute;inset:0 0 auto;z-index:1;background:#fff;box-shadow:0 10px 26px -12px #0b1f4a66}
-.papel .w,.fin .w{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end;padding-block:clamp(26px,5.2svh,54px) clamp(40px,8.6svh,84px)}
-.papel h1,.fin h2{font-size:clamp(44px,min(5.7vw,10svh),84px);color:var(--azulo);line-height:.98}
-.papel p,.fin p{font-size:clamp(18px,1.5vw,21px);line-height:1.45;color:var(--mut);max-width:34ch}
+.papel{position:absolute;inset:0 0 auto;z-index:1;background:#fff;box-shadow:0 10px 26px -12px #0b1f4a66}
+.papel .w{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end;padding-block:clamp(22px,4.4svh,46px) clamp(26px,5svh,50px)}
+.papel h1{font-size:clamp(42px,min(5.4vw,9.2svh),80px);color:var(--azulo);line-height:.98}
+.papel p{font-size:clamp(18px,1.5vw,21px);line-height:1.45;color:var(--mut);max-width:34ch}
 .bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.fin{visibility:hidden}.fin .pr{font:400 clamp(44px,min(5.7vw,11svh),92px)/.98 "Young Serif",serif;color:var(--corteza);white-space:nowrap}.fin .w>div:last-child{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:flex-end}
-/* el pan: ocho piezas que se separan */
-.hog{--L:min(96vw,176svh);position:absolute;z-index:2;left:50%;top:71.5%;width:var(--L);aspect-ratio:2700/1020;transform:translate(-50%,-50%) scale(.74);will-change:transform}
-.hog img{position:absolute;max-width:none;height:auto}
-.tira{position:absolute;z-index:1;inset:0;margin:auto;visibility:hidden;background:#fff;width:min(47vw,760px)}
-.tira>div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:24px clamp(14px,1.6vw,30px);visibility:hidden}
-.tira b{font:400 clamp(52px,min(7.3vw,16svh),124px)/.95 "Young Serif",serif;letter-spacing:-.02em;color:var(--azulo)}.tira p{font-size:clamp(18px,1.6vw,23px);line-height:1.4;color:var(--mut);margin-top:20px;max-width:24ch}
-.viva .hero{height:560vh}.viva .esc{position:sticky;top:var(--hh)}
+/* el pan: ocho rebanadas que se abren, y una hogaza que baja rodando contigo */
+.hog{--L:min(60vw,104svh,1180px);position:absolute;z-index:2;left:39%;top:70.5%;width:var(--L);aspect-ratio:2700/1020;translate:-50% -50%}
+.hog img{position:absolute;max-width:none;height:auto;will-change:transform}
+.ron{position:absolute;z-index:2;left:83%;top:70%;width:min(20vw,36svh,390px);aspect-ratio:1;translate:-50% -50%}.ron img{width:100%;filter:drop-shadow(0 16px 14px #0b1f4a80)}
+.prod,.masa,.enc,.visita{position:relative;overflow-x:clip}
+.prod .cab{--d:clamp(128px,12.6vw,190px);position:relative;padding-right:calc(var(--d)*1.05)}.prod .rd{--b:.45;left:calc(100% - var(--d)*.42);top:calc(var(--d)*.2)}
+@media(min-width:861px){.hornadas ol{padding-right:clamp(150px,15vw,230px)}}
+.masa .t{--d:clamp(112px,10.4vw,160px);position:relative}.masa h2{padding-right:calc(var(--d)*.4)}.masa .rd{left:calc(100% - var(--d)*.22);top:calc(var(--d)*.62)}
+.enc .rd{--ar:1.255;--d:clamp(190px,20vw,290px);left:50%;top:calc(100% + var(--d)*.62)}.enc .w>div{position:relative}
+.visita .w>div{position:relative}.visita .rd{--ar:1.229;--d:clamp(150px,16vw,230px);left:calc(100% - var(--d)*.5);top:calc(100% - var(--d)*.41)}
+.masa figure,.visita figure{overflow:clip}
 .hornadas{background:var(--azul);color:#fff}
 .hornadas .w{padding-block:26px 30px}
 .hornadas h2{font:700 18px Figtree,sans-serif;letter-spacing:0;margin-bottom:16px}
@@ -120,7 +130,7 @@ nav .cta{min-height:46px;padding:0 20px;color:#fff}
 .nota{font-size:15px;color:var(--mut);margin-top:28px}
 .masa{background:var(--cielo)}
 .masa .w{display:grid;grid-template-columns:1.05fr 1fr;width:min(1440px,100%);align-items:stretch}
-.masa img{width:100%;height:100%;min-height:360px;object-fit:cover}
+.masa figure img{width:100%;height:100%;min-height:360px;object-fit:cover;display:block}
 .masa .t{padding:clamp(36px,6vw,96px) clamp(22px,5vw,80px)}
 .masa ol{margin-top:28px;display:grid;gap:22px}.masa li{display:grid;grid-template-columns:86px 1fr;gap:16px;align-items:baseline}
 .masa li b{font:400 24px "Young Serif",serif;color:var(--corteza)}
@@ -132,7 +142,7 @@ nav .cta{min-height:46px;padding:0 20px;color:#fff}
 .vac{padding:18px 0;color:var(--mut)}.tot{display:flex;justify-content:space-between;font:400 28px "Young Serif",serif;padding-top:16px}
 .enc form{background:var(--cielo);padding:clamp(20px,3vw,36px);border-radius:6px}
 .visita .w{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,90px);padding-bottom:clamp(56px,8vw,110px)}
-.visita .foto{width:100%;height:clamp(220px,34vw,460px);object-fit:cover}
+.visita .foto{width:100%;height:clamp(220px,34vw,460px);object-fit:cover;display:block}
 .visita h2{margin:clamp(36px,5vw,64px) 0 20px}.hoy td{font-weight:700;color:var(--corteza)}
 .dir{font:400 clamp(24px,2.6vw,34px)/1.25 "Young Serif",serif;margin-bottom:16px}
 footer{padding:44px 0}footer .w{background:#fff;padding:22px 26px;border-radius:6px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
@@ -141,11 +151,14 @@ footer{padding:44px 0}footer .w{background:#fff;padding:22px 26px;border-radius:
 @media(max-width:980px){.lista{grid-template-columns:repeat(2,minmax(0,1fr))}.hornadas ol{grid-template-columns:repeat(2,1fr);row-gap:22px}}
 @media(max-width:820px){.masa .w,.enc .w,.visita .w{grid-template-columns:minmax(0,1fr)}.visita .w{gap:0}nav{gap:10px}}
 @media(max-width:860px){:root{--hh:66px}.mantel{background-size:112px}
-.papel .w,.fin .w{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:24px 44px}.papel h1,.fin h2{font-size:clamp(38px,min(11.4vw,7.6svh),72px)}.papel p{font-size:18px}.fin .pr{font-size:clamp(34px,9vw,56px)}.fin .w>div:last-child{justify-content:space-between}
-.hog{--L:min(128vw,96svh);top:calc((100% - var(--bar))*.71);transform:translate(-50%,-50%) rotate(-9deg)}.esc{--bar:0px}.viva .hog{--L:min(205vw,104svh)}
-.tira{width:100%;height:46%;top:0;bottom:var(--bar)}.tira b{font-size:clamp(50px,min(16vw,11svh),104px)}.tira p{margin-top:12px;font-size:18px}
-.viva .hero{height:480vh}}
-@media(max-width:860px) and (min-height:480px){.esc{--bar:74px}.barra{display:none}}
+.papel .w{grid-template-columns:minmax(0,1fr);gap:10px;padding-block:clamp(14px,2.6svh,24px) clamp(18px,3svh,28px)}.papel h1{font-size:clamp(36px,min(10.9vw,7.2svh),70px)}.papel p{font-size:18px}
+.esc{height:max(430px,calc(100svh - var(--hh) - 128px - env(safe-area-inset-bottom)))}.hog{--L:min(96vw,60svh);left:47.5%;top:calc(34% + 17svh);rotate:-8deg}.ron{width:min(41vw,23svh);left:76%;top:calc(100% - min(41vw,23svh)*.46)}
+.prod .cab{--d:clamp(70px,22.5vw,130px);padding-right:calc(var(--d)*.8)}.prod .rd{--b:1.35;left:calc(100% - var(--d)*.36);top:0}.masa .t{--d:clamp(80px,23vw,98px)}.masa h2{padding-right:calc(var(--d)*.66)}.masa .rd{left:calc(100% - var(--d)*.4);top:calc(var(--d)*.54)}
+.enc .rd{--d:clamp(100px,31vw,128px);left:calc(100% - var(--d)*.44);top:14px}.visita .rd{--d:clamp(96px,32vw,130px);top:calc(100% + var(--d)*.04)}}
+@media(min-width:821px) and (max-width:860px){.enc .rd{display:none}}
+@media(max-width:380px){.prod .rd{--b:1.6}}
+@media(max-width:860px) and (max-height:700px){.papel p{display:none}}
+@media(max-width:860px) and (min-height:480px){.barra{display:none}}
 @media(max-width:680px){.hornadas .w{padding-block:22px 24px}.hornadas ol{grid-template-columns:minmax(0,1fr)!important;row-gap:0!important}.hornadas li{display:grid;grid-template-columns:78px 1fr auto;align-items:baseline;padding:8px 0;border-top:1.5px solid #ffffff52}.hornadas li b{font-size:24px}.hornadas li.sig::before{display:none}}
 @media(max-width:480px){.lista{gap:26px 12px}.pz h3{font-size:19px}.pz p{font-size:15px}.pz.g p{font-size:16px}.pie{flex-direction:column;align-items:stretch;gap:8px}.pz.g .pie{flex-direction:row;align-items:center}nav .cta{padding:0 14px}.logo{font-size:23px}}
 </style>
@@ -157,38 +170,37 @@ footer{padding:44px 0}footer .w{background:#fff;padding:22px 26px;border-radius:
   <nav aria-label="Principal"><a href="#productos">Productos</a><a href="#obrador">Obrador</a><a href="#visitanos">Horario</a><a class="b cta" href="#encargos">Encargar</a></nav>
 </div></header>
 
-<section class="hero" id="inicio"><div class="esc mantel" id="esc">
-  <div class="papel" id="papel"><div class="w"><h1>Pan de masa madre, hecho esta madrugada</h1><div><p>Dos días de fermentación, y a las siete ya está en el mostrador.</p><div class="bs dup"><a class="b" href="#productos">Ver qué hay hoy</a><a class="b c" href="#visitanos" id="estado">Horario</a></div></div></div></div>
-  <div class="tira" id="tira"><div><b>Harina</b><p>Integral de trigo, molida a la piedra.</p></div><div><b>Masa madre</b><p>Viva. La alimentamos todos los días.</p></div><div><b>Agua y sal</b><p>Sin conservantes ni mejorantes.</p></div><div><b>Nueces</b><p>Peladas y partidas a mano.</p></div></div>
+<section class="hero" id="inicio"><div class="esc mantel">
+  <div class="papel"><div class="w"><h1>Pan de masa madre, hecho esta madrugada</h1><div><p>Dos días de fermentación, y a las siete ya está en el mostrador.</p><div class="bs dup"><a class="b" href="#productos">Ver qué hay hoy</a><a class="b c" href="#visitanos" id="estado">Horario</a></div></div></div></div>
   <div class="hog" id="hog" role="img" aria-label="Hogaza de nueces cortada en rebanadas"><img src="img/reb0.webp" width="762" height="650" alt="" style="left:-0.41%;top:0.59%;width:44.85%" fetchpriority="high"><img src="img/reb1.webp" width="170" height="545" alt="" style="left:39.67%;top:4.02%;width:10.0%" fetchpriority="high"><img src="img/reb2.webp" width="160" height="569" alt="" style="left:44.11%;top:0.29%;width:9.37%" fetchpriority="high"><img src="img/reb3.webp" width="170" height="555" alt="" style="left:49.0%;top:0.78%;width:9.96%" fetchpriority="high"><img src="img/reb4.webp" width="265" height="538" alt="" style="left:53.74%;top:0.78%;width:15.59%" fetchpriority="high"><img src="img/reb5.webp" width="180" height="548" alt="" style="left:62.59%;top:2.94%;width:10.59%" fetchpriority="high"><img src="img/reb6.webp" width="192" height="539" alt="" style="left:66.74%;top:5.88%;width:11.22%" fetchpriority="high"><img src="img/reb7.webp" width="460" height="507" alt="" style="left:73.22%;top:4.51%;width:27.04%" fetchpriority="high"></div>
-  <div class="fin" id="fin"><div class="w"><h2>Hogaza de nueces</h2><div><span class="pr">5,60 €</span><button type="button" class="b" id="una">Encargar una</button></div></div></div>
+  <div class="ron va" id="va"><img src="img/ronda.webp" width="760" height="761" alt="Hogaza redonda recién hecha"></div>
 </div></section>
 
 <section class="hornadas"><div class="w"><h2>Cuándo sale el pan del horno</h2><ol id="horn"></ol></div></section>
 
 <section class="prod" id="productos"><div class="w">
-  <div class="cab"><h2>En el mostrador</h2><div class="chips" id="cats" role="group" aria-label="Filtrar productos"></div></div>
+  <div class="cab"><h2>En el mostrador</h2><span class="rd" data-de="#va" aria-hidden="true"><img src="img/ronda.webp" width="760" height="761" alt=""></span><div class="chips" id="cats" role="group" aria-label="Filtrar productos"></div></div>
   <div class="lista corta3" id="list" data-mas="Ver todo el mostrador"></div>
   <p class="nota">Negocio, productos y precios inventados para esta demo.</p>
 </div></section>
 
 <section class="masa" id="obrador"><div class="w">
-  <img src="img/amasar.webp" width="1300" height="867" alt="Manos amasando pan sobre una mesa enharinada" loading="lazy">
-  <div class="t"><h2>Tres días para hacer una hogaza</h2>
+  <figure><img src="img/amasar.webp" width="1300" height="867" alt="Manos amasando pan sobre una mesa enharinada" loading="lazy"></figure>
+  <div class="t"><h2>Tres días para hacer una hogaza</h2><span class="rd" aria-hidden="true"><img src="img/caracola.webp" width="380" height="374" alt=""></span>
     <ol><li><b>Día 1</b><span>Refrescamos la masa madre y la mezclamos con harina ecológica y agua.</span></li><li><b>Día 2</b><span>Amasamos, plegamos y damos forma a mano. Fermenta en frío toda la noche.</span></li><li><b>Día 3</b><span>Entra al horno de madrugada. A las 7:00 está en el mostrador.</span></li></ol></div>
 </div></section>
 
 <section class="enc" id="encargos"><div class="w">
-  <div><h2>Tu encargo</h2><ul class="ticket" id="ticket"></ul><div class="tot"><span>Total</span><span id="tot">0,00 €</span></div><p class="nota">Se paga al recoger, con tarjeta, Bizum o efectivo. Las tartas necesitan 48 horas.</p></div>
+  <div><h2>Tu encargo</h2><ul class="ticket" id="ticket"></ul><div class="tot"><span>Total</span><span id="tot">0,00 €</span></div><p class="nota">Se paga al recoger, con tarjeta, Bizum o efectivo. Las tartas necesitan 48 horas.</p><span class="rd" data-m="util" data-g="-8" aria-hidden="true"><img src="img/croissant.webp" width="600" height="478" alt=""></span></div>
   <form id="f"><div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required pattern="[+0-9 .\-]{9,18}" title="Nueve números, o con el prefijo si es de otro país" autocomplete="tel"></label></div>
     <div class="fila"><label>Día de recogida<input id="dia" type="date" required></label><label>Hora<select id="hora" required><option>7:00 a 10:00</option><option>10:00 a 14:00</option><option>17:00 a 20:00</option></select></label></div>
     <label>Algo más<textarea id="com" placeholder="Cortado en rebanadas, mensaje para la tarta"></textarea></label>
     <button class="b" type="submit">Enviar encargo</button><div class="ok" role="status"></div></form>
 </div></section>
 
-<section class="visita" id="visitanos"><img class="foto" src="img/tienda.webp" width="1700" height="1266" alt="Mostrador de una panadería lleno de pan y bollería" loading="lazy">
+<section class="visita" id="visitanos"><figure><img class="foto" src="img/tienda.webp" width="1700" height="1266" alt="Mostrador de una panadería lleno de pan y bollería" loading="lazy"></figure>
   <div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table></div>
-  <div><h2>Dónde estamos</h2><p class="dir">Carrer del Forn, 12<br>46006 València</p><p>hola@laespiga.example</p><p class="dup" style="margin-top:22px"><a class="b" href="#" data-tel="555123456">Llamar al 555 123 456</a></p></div></div>
+  <div><h2>Dónde estamos</h2><p class="dir">Carrer del Forn, 12<br>46006 València</p><p>hola@laespiga.example</p><p class="dup" style="margin-top:22px"><a class="b" href="#" data-tel="555123456">Llamar al 555 123 456</a></p><span class="rd" data-m="vaso" aria-hidden="true"><img src="img/tarta.webp" width="480" height="390" alt=""></span></div></div>
 </section>
 <footer class="mantel"><div class="w"><strong>Panadería La Espiga</strong><span>Web de demostración. Negocio ficticio.</span></div></footer>
 <div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="555123456">Llamar</a><a class="b" href="#productos" id="fb">Encargar</a></div>
@@ -236,20 +248,27 @@ const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,
 cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
 /* botón que enseña u oculta los alérgenos de una lista */
 const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
-/* Portada: el pan se abre por cuatro cortes y en cada hueco sale un ingrediente */
-{const E=$('esc'),HO=$('hog'),PZ=[...HO.children],TI=$('tira'),IN=[...TI.children],PA=$('papel'),FI=$('fin'),mv=matchMedia('(max-width:860px)');
-/* cortes: dónde están (en parte del largo) y tras qué pieza */
-const CU=[.421,.512,.66,.754],TR=[0,2,4,6],A=.1,P=.17,Z=A+P*4,px=v=>v.toFixed(1)+'px';let v,W,Y,L,ab;
-bajada($('inicio'),E,(p,e)=>{
- const k=su(tr(p,.015,A))*(1-su(tr(p,Z,Z+.11))),g=CU.map((_,i)=>su(tr(p,A+P*i,A+P*(i+.36)))*(1-su(tr(p,A+P*(i+.70),A+P*(i+.98))))),n=Math.min(3,Math.floor(cl(p-A,0,1)/P)),o=g[n]*ab;
- let q=CU[0]-.5;for(let i=1;i<4;i++)q+=(CU[i]-CU[i-1])*su(tr(p,A+P*(i-.3),A+P*(i+.3)));
- const s=su(tr(p,Z+.03,Z+.14))*L*(v?.012:.016),m=1-k,r=v?-9+99*k:0,z=v?.62+.38*k:.74+.26*k,t=1-e;
- PZ.forEach((im,i)=>{let d=-q*L*k+(i-3.5)*(s+t*L*.05);g.forEach((h,j)=>d+=(i>TR[j]?.5:-.5)*h*ab);im.style.transform=`translate3d(${px(d)},0,0)`});
- HO.style.transform=`translate(-50%,-50%) translate3d(0,${px(Y*k)},0) rotate(${r.toFixed(2)}deg) scale(${z.toFixed(4)})`;
- PA.style.transform=`translateY(${(-112*su(tr(p,.015,A*.95))).toFixed(1)}%)`;const f=su(tr(p,Z+.02,Z+.13));FI.style.visibility=f>0?'visible':'hidden';FI.style.transform=`translateY(${(-112*(1-f)).toFixed(1)}%)`;
- TI.style.visibility=o>1?'visible':'hidden';const c=px(Math.max(0,((v?TI.clientHeight:TI.clientWidth)-o)/2-1));TI.style.clipPath=v?`inset(${c} 0)`:`inset(0 ${c})`;IN.forEach((x,i)=>x.style.visibility=i===n&&o>1?'visible':'hidden')},
-()=>{v=mv.matches;W=E.clientWidth;L=HO.offsetWidth;const b=v?parseFloat(getComputedStyle(E).getPropertyValue('--bar'))||0:0,H=E.clientHeight-b;Y=H*.5-HO.offsetTop;ab=v?TI.clientHeight:TI.clientWidth},
-()=>{for(const x of[HO,PA,FI,TI,...PZ,...IN])x.style.transform=x.style.visibility=x.style.clipPath=''})}
+/* Las cosas acompañan al bajar: nunca paran la página ni tapan el texto. Con «reducir movimiento» se quedan en su sitio.
+   data-m: vaso (se desliza, no gira), util (gira poco), fijo (no gira), nada = plato que rueda. data-l: lado del que entra. data-de: sale de esa pieza de la portada y baja contigo; data-b (o --b en el CSS): cuánto se abre hacia fuera por el camino (en veces su ancho); data-g: inclinación con la que se queda. */
+const acompana=({fotos='',mueve=()=>{},monta=()=>{},quita=()=>{},dura=1.6}={})=>{const R=document.documentElement,rd=[...document.querySelectorAll('.rd')],fo=fotos?[...document.querySelectorAll(fotos)]:[],mq=matchMedia('(prefers-reduced-motion:reduce)'),G=180/Math.PI;let on=false,W=0,A=0,S=0,t0=0,raf=0,D=[],F=[];
+const pag=e=>{const c=e.getBoundingClientRect();return{x:c.left,y:c.top+scrollY,w:c.width,h:c.height}},cen=n=>{const o=n.offsetParent;if(!o)return null;const c=pag(o);return{x:c.x+o.clientLeft+n.offsetLeft,y:c.y+o.clientTop+n.offsetTop,w:n.offsetWidth,h:n.offsetHeight}};
+const mide=()=>{if(!on)return;W=R.clientWidth;A=innerHeight;monta(W,A);
+D=rd.map(n=>{const c=cen(n);if(!c)return null;const i=+n.dataset.l||(c.x<W/2?-1:1),de=n.dataset.de&&cen(document.querySelector(n.dataset.de));return{...c,r:c.w/2,i,b:(+getComputedStyle(n).getPropertyValue('--b')||+n.dataset.b||0)*c.w,g:+n.dataset.g||0,m:n.dataset.m,d:(i>0?W-c.x:c.x)+c.w/2+14,de,s:Math.max(120,c.y-A*(W<=860?.44:.5))}});
+F=fo.map(n=>{const c=pag(n.parentElement);return[c.y,c.h]});raf||(raf=requestAnimationFrame(pinta))};
+const pinta=t=>{t0||(t0=t);const Y=scrollY,T=(t-t0)/1000;S+=(Y-S)*.22;if(Math.abs(Y-S)<.4)S=Y;mueve(S,T,A,W);
+rd.forEach((n,k)=>{const d=D[k];if(!d)return;const f=n.firstElementChild;
+if(d.de){const a=su(cl(S/d.s)),ax=su(cl(S/d.s*1.7)),u=1-sal(cl((T-.2)/.75)),v=cl((S-d.s)/A);n.style.transform=`translate3d(${(d.de.x-d.x)*(1-ax)+(d.m?u*W*.5:0)+d.b*Math.sqrt(Math.sin(a*Math.PI)+1e-9)}px,${(d.de.y-d.y)*(1-a)+(d.m?0:u*d.de.w*1.4)}px,0) scale(${1+(d.de.w/d.w-1)*(1-a)})`;f.style.transform=`rotate(${d.m?u*9+Math.sin(a*Math.PI)*-7:u*60+a*200+v*70}deg)`;return}
+const v=(S+A-d.y)/A;if(v<-.5||v>1.6)return;const u=1-sal(cl((v-.02)/.46)),x=d.i*d.d*(u+(d.m?0:.3*cl(v-.72)));n.style.transform=`translate3d(${x}px,0,0)`;
+f.style.transform=d.m==='fijo'?'':`rotate(${d.m==='vaso'?-d.i*9*u*(1-u)*4*.5-d.i*3*u:d.m?d.g+d.i*(u*70-(v-.5)*16):x/d.r*G+v*24*d.i}deg)`});
+fo.forEach((n,k)=>{const[y,h]=F[k],v=(S+A-y)/(A+h);if(v>-.1&&v<1.1)n.style.transform=`translate3d(0,${(v-.5)*7}%,0) scale(1.09)`});
+raf=on&&(S!==Y||T<dura)?requestAnimationFrame(pinta):0};
+const pon=()=>{on=!mq.matches;R.classList.toggle('viva',on);if(on){S=scrollY;mide()}else{cancelAnimationFrame(raf);raf=0;for(const n of[...rd,...fo]){n.style.transform='';if(n.firstElementChild)n.firstElementChild.style.transform=''}quita()}};
+addEventListener('scroll',()=>{if(on&&!raf)raf=requestAnimationFrame(pinta)},{passive:true});addEventListener('resize',mide);new ResizeObserver(mide).observe(document.body);mq.addEventListener('change',pon);document.fonts&&document.fonts.ready.then(mide);pon()};
+/* pieza de portada que llega al abrir y se queda un poco atrás al bajar: [x, y (en % de su tamaño), giro, cuánto se queda] */
+const llega=(n,i,[x,y,g,k],S,T)=>{const u=1-sal(cl((T-.05-i*.08)/.75));n.style.transform=`translate3d(${x*u}%,calc(${y*u}% + ${S*k}px),0)`;n.firstElementChild.style.transform=`rotate(${g*u+S*k*.5}deg)`};
+/* al abrir se separan las rebanadas, y al bajar se abren un poco más */
+{const HO=$('hog'),PZ=[...HO.children];let L=0;
+acompana({fotos:'.masa figure img,.visita .foto',mueve(S,T,A){if(S>A*1.2)return;const k=.016*su(cl((T-.15)/1.1))+.05*cl(S/A);PZ.forEach((n,i)=>n.style.transform=`translate3d(${((i-3.5)*L*k).toFixed(1)}px,0,0)`)},monta(){L=HO.offsetWidth},quita(){for(const n of PZ)n.style.transform=''}})}
 const P=[["Panes","Hogaza de masa madre","Trigo ecológico y 48 horas de fermentación. 1 kg.",4.8,"hogaza"],["Panes","Hogaza de nueces","Harina integral, masa madre, agua, sal y nueces.",5.6,"nueces"],["Panes","Baguette","Tres hornadas al día.",1.6,"baguette"],["Bollería","Croissant de mantequilla","27 capas de hojaldre.",1.8,"croissant"],["Bollería","Caracola de canela","Masa brioche y azúcar glas.",2.4,"caracola"],["Tartas","Tarta de queso al horno","Cremosa por dentro. 8 raciones.",28,"queso"],["Bollería","Napolitana de chocolate","Con dos barritas de chocolate negro.",1.9,"napolitana"],["Tartas","Tarta de limón y merengue","Merengue tostado al soplete. 8 raciones.",24,"limon"]];
 let cat="Todo";const C={};
 const draw=()=>{$('cats').innerHTML=["Todo","Panes","Bollería","Tartas"].map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
@@ -263,7 +282,6 @@ $('cats').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;d
 $('list').onclick=e=>{const b=e.target.closest('.mas');if(b){C[b.dataset.i]=(C[b.dataset.i]||0)+1;b.classList.add('si');b.textContent=`Añadido (${C[b.dataset.i]})`;cesta()}};
 $('ticket').onclick=e=>{const b=e.target.closest('button');if(b){const i=b.dataset.i;C[i]+=+b.dataset.d;if(C[i]<1)delete C[i];cesta();draw()}};
 draw();cesta();
-$('una').onclick=()=>{C[1]=(C[1]||0)+1;cesta();draw();$('encargos').scrollIntoView()};
 const H=[[[7,14]],[[7,14],[17,20]],[[7,14],[17,20]],[[7,14],[17,20]],[[7,14],[17,20]],[[8,14]],[]];
 horario(H,$('hours'));$('estado').textContent=estado(H).t;
 const HN=[[7,"Hogazas y barras"],[9.5,"Croissants y napolitanas"],[12,"Segunda hornada de baguettes"],[17,"Pan de la tarde"]];const si=H[dsem].length?HN.findIndex(x=>x[0]>horaN):-1;
