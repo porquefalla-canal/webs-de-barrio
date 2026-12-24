@@ -20,7 +20,7 @@ a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
 .b,.cta,button{transition:scale .16s cubic-bezier(.23,1,.32,1)}.b:active,.cta:active,button:not(:disabled):active{scale:.97}
 a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
-:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
+:focus-visible,::-webkit-calendar-picker-indicator:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 label{display:grid;gap:6px;min-width:0;font-weight:600;font-size:15px}
 input,select,textarea{width:100%;min-width:0;min-height:52px;padding:10px 14px;background:#fff;border:1.5px solid var(--borde,#0003);border-radius:var(--rc,8px);font-weight:400;font-size:17px}
@@ -28,6 +28,7 @@ textarea{min-height:96px;resize:vertical}
 .fila{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 form{display:grid;gap:14px}
 .ok{display:none;padding:14px 16px;border-radius:var(--rc,8px);background:var(--okbg,#e6f6ea);color:#103d1f;font-size:16px}
+form label{align-content:start}@media(max-width:480px){form input[type=date],form select{padding-inline:11px 6px;font-size:16px;letter-spacing:-.01em}}.err{display:block;font-weight:600;font-size:15.5px;line-height:1.35;color:var(--err,#a3180c)}[aria-invalid=true]{border-color:var(--err,#a3180c);box-shadow:0 0 0 1px var(--err,#a3180c)}
 .b{text-align:center;line-height:1.2}
 table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px solid var(--borde,#0002);vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .pitch{font-size:14px;line-height:1.4}.pitch .w{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;padding-block:9px}
@@ -53,8 +54,8 @@ body{overflow-x:clip}
 /* botones fijos en el móvil */
 .fija{display:none}
 @media(max-width:860px) and (min-height:480px){
-.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
-.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s,visibility .25s}html:has(.fija){scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%);visibility:hidden}
 body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
 /* menos cosas en el móvil: lo que ya está en los botones fijos no se repite, y las listas largas se despliegan */
 .pitch .co,.vermas{display:none}
@@ -79,6 +80,6 @@ figure{align-self:end;justify-self:end;width:min(100%,560px)}figure img{width:10
 </head>
 <body>
 <header><div class="w"><a class="logo" href="https://porquefalla-canal.github.io/webs-de-barrio/">Webarri</a></div></header>
-<main><div class="w"><div class="t"><h1>Esta página no existe</h1><p>Puede que falte algún trozo del enlace. Si te mandé una propuesta, vuelve a abrirla desde el mensaje o escríbeme y te la paso otra vez.</p><div class="bs"><a class="b" href="https://porquefalla-canal.github.io/webs-de-barrio/">Ir a la portada</a><a class="b c" href="https://wa.me/34627264723" target="_blank" rel="noopener">Escribir por WhatsApp</a></div></div><figure><img src="https://porquefalla-canal.github.io/webs-de-barrio/img/e404.webp" width="900" height="881" alt=""></figure></div></main>
+<main><div class="w"><div class="t"><h1>Esta página no existe</h1><p>Puede que falte algún trozo del enlace. Si te mandé una propuesta, vuelve a abrirla desde el mensaje o escríbeme y te la paso otra vez.</p><div class="bs"><a class="b" href="https://porquefalla-canal.github.io/webs-de-barrio/">Ir a la portada</a><a class="b c" href="https://porquefalla-canal.github.io/webs-de-barrio/#trabajos">Ver ejemplos</a><a class="b c" href="https://wa.me/34627264723" target="_blank" rel="noopener">Escribir por WhatsApp</a></div></div><figure><img src="https://porquefalla-canal.github.io/webs-de-barrio/img/e404.webp" width="900" height="881" alt=""></figure></div></main>
 </body>
 </html>

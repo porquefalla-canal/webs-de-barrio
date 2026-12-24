@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#1c6a45">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Panel JM</title>
+<link rel="icon" type="image/png" href="../img/icono.png">
+<link rel="apple-touch-icon" href="../img/icono.png">
 <meta name="description" content="Menú del día y reservas del restaurante.">
 <link rel="preload" href="fuentes/playfair-display-61a963.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/source-sans-3-48884e.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +30,7 @@ a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
 .b,.cta,button{transition:scale .16s cubic-bezier(.23,1,.32,1)}.b:active,.cta:active,button:not(:disabled):active{scale:.97}
 a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
-:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
+:focus-visible,::-webkit-calendar-picker-indicator:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 label{display:grid;gap:6px;min-width:0;font-weight:600;font-size:15px}
 input,select,textarea{width:100%;min-width:0;min-height:52px;padding:10px 14px;background:#fff;border:1.5px solid var(--borde,#0003);border-radius:var(--rc,8px);font-weight:400;font-size:17px}
@@ -36,6 +38,7 @@ textarea{min-height:96px;resize:vertical}
 .fila{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 form{display:grid;gap:14px}
 .ok{display:none;padding:14px 16px;border-radius:var(--rc,8px);background:var(--okbg,#e6f6ea);color:#103d1f;font-size:16px}
+form label{align-content:start}@media(max-width:480px){form input[type=date],form select{padding-inline:11px 6px;font-size:16px;letter-spacing:-.01em}}.err{display:block;font-weight:600;font-size:15.5px;line-height:1.35;color:var(--err,#a3180c)}[aria-invalid=true]{border-color:var(--err,#a3180c);box-shadow:0 0 0 1px var(--err,#a3180c)}
 .b{text-align:center;line-height:1.2}
 table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px solid var(--borde,#0002);vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .pitch{font-size:14px;line-height:1.4}.pitch .w{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;padding-block:9px}
@@ -61,8 +64,8 @@ body{overflow-x:clip}
 /* botones fijos en el móvil */
 .fija{display:none}
 @media(max-width:860px) and (min-height:480px){
-.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
-.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s,visibility .25s}html:has(.fija){scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%);visibility:hidden}
 body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
 /* menos cosas en el móvil: lo que ya está en los botones fijos no se repite, y las listas largas se despliegan */
 .pitch .co,.vermas{display:none}
@@ -87,17 +90,18 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1
 .tabs i{font-style:normal;display:inline-block;min-width:26px;margin-left:6px;padding:0 7px;border-radius:13px;background:#f6dc97;color:#3d2b02}
 .est{margin:8px 0 22px;color:var(--mut)}
 form{gap:20px}label{font-size:18px;font-weight:700}label small{font-weight:400;font-size:16px;color:var(--mut)}
-input,select,textarea{font-size:19px;min-height:56px}textarea{min-height:152px;line-height:1.5;field-sizing:content;resize:none}
+input,select,textarea{font-size:19px;min-height:56px}form input[type=date],form select{font-size:19px}textarea{min-height:152px;line-height:1.5;field-sizing:content;resize:none}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dos label{font-size:17px}.pre{position:relative;display:block}.pre input{padding-right:38px}.pre::after{content:"€";position:absolute;right:15px;top:50%;translate:0 -50%;color:var(--mut);font-weight:400}
 .pub{position:fixed;inset:auto 0 0;background:#fff;box-shadow:0 -1px 0 var(--borde);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}.pub .b{width:100%;min-height:58px;font-size:19px}
-.av{display:none;margin-bottom:18px;padding:14px 18px;border-radius:var(--rc);background:#fff;border-left:6px solid var(--ver);font-weight:600}.av.si{display:block}.av.mal{border-color:#9b2613;color:#7a1c0c}
+.av{display:none;margin-bottom:18px;padding:14px 18px;border-radius:var(--rc);background:#fff;border:2px solid var(--ver);font-weight:600}.av.si{display:block}.av.mal{border-color:#9b2613;color:#7a1c0c}
 .dia{margin-bottom:30px}.dia h2+p{color:var(--mut);margin:2px 0 12px}
 .rs{background:#fff;border-radius:10px;padding:18px;margin-bottom:12px;display:grid;grid-template-columns:auto 1fr;gap:2px 18px}
 .rs .h{font:700 32px/1.1 "Playfair Display",serif;color:var(--ver);font-variant-numeric:lining-nums}.rs b{font-size:21px;line-height:1.25;overflow-wrap:anywhere}.rs p{grid-column:2;color:var(--mut);overflow-wrap:anywhere}.rs .co{color:var(--tinta)}
 .rs .es{font-weight:700}.rs .es.P{color:#7d5a0c}.rs .es.C{color:var(--ver)}.rs .es.X{color:#9b2613}
-.rs .bs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.rs .bs .b{flex:1 1 0;padding:8px 14px;font-size:17px}@media(max-width:560px){.rs .bs [data-e]{flex-basis:100%}}.rs.X .h,.rs.X b{opacity:.55;text-decoration:line-through}
+.rs .bs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.rs .bs .b{flex:1 1 0;padding:8px 14px;font-size:17px}@media(max-width:560px){.rs .bs [data-e],.rs .bs [data-v=wa],.rs .bs [href*="wa.me"]{flex-basis:100%}}.rs.X .h,.rs.X b{opacity:.55;text-decoration:line-through}
 .na{background:#fff;border-radius:10px;padding:26px 20px;margin-bottom:30px}.na b{display:block;font-size:21px}
 .ce{border-top:2px solid var(--oro);padding-top:20px}.ce p{color:var(--mut);margin:4px 0 14px}.ce form{grid-template-columns:1fr auto;gap:10px;align-items:end}.ce li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--borde);font-weight:600}.ce li button{border:0;background:none;color:var(--ver);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+dialog{width:min(440px,calc(100vw - 32px));border:0;border-radius:12px;padding:24px 22px;color:var(--tinta);box-shadow:0 30px 70px #0007}dialog::backdrop{background:#0b1f15b3}dialog h2{font-size:24px}dialog p{margin-top:8px;color:var(--mut)}dialog blockquote{margin:16px 0 0;padding:14px 16px;border-radius:4px 14px 14px 14px;background:var(--verc);line-height:1.45;overflow-wrap:anywhere}dialog .b{width:100%;margin-top:20px}
 .fuera{padding-top:40px}.fuera p{margin-top:12px;font-size:20px;max-width:34ch}
 [hidden]{display:none!important}
 </style>
@@ -120,6 +124,7 @@ input,select,textarea{font-size:19px;min-height:56px}textarea{min-height:152px;l
 <section id="s1" role="tabpanel" aria-labelledby="t1" hidden><h1 class="vh">Reservas</h1><div id="lista"></div>
 <div class="ce"><h2>Días sin reservas</h2><p>Vacaciones, festivos o un día completo. La web deja de ofrecerlos.</p><form id="fc"><label>Día<input type="date" id="dc" required></label><button class="b" type="submit">Cerrar día</button></form><ul id="cerr"></ul></div></section>
 </div></main>
+<dialog id="vp" aria-labelledby="vpt"><h2 id="vpt"></h2><p id="vpa"></p><blockquote id="vpm"></blockquote><p id="vpn"></p><button type="button" class="b" id="vpx">Cerrar</button></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -138,7 +143,19 @@ const estado=H=>{const ay=H[(dsem+6)%7];for(const[,b]of ay)if(b>24&&horaN<b-24)r
 const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado',D=i=>DIAS[(i+1)%7],fila=(n,t,c)=>`<tr${c?' class="hoy"':''}><td>${n}</td><td>${t}</td></tr>`;let o='';
  if(el.classList.contains('junto')){o=fila('Hoy, '+D(dsem),f(H[dsem]),1);for(let i=0;i<7;){let j=i;while(j<6&&f(H[j+1])===f(H[i]))j++;o+=fila(May(D(i))+(j>i?(j===i+1?' y ':' a ')+D(j):''),f(H[i]));i=j+1}}
  else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
-const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
+const calla=f=>{const o=f.querySelector('.ok');if(o)o.style.display='none'};
+const enviado=(f,txt)=>{f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});f.addEventListener('input',()=>calla(f))};
+/* primer y último día que se pueden elegir. Solo se tocan si cambian: reescribirlos borra la fecha a medio teclear */
+const tope=(e,a,b)=>{if(e.min!==a)e.min=a;if(b&&e.max!==b)e.max=b};
+/* un nombre lleva alguna letra; un teléfono, nueve cifras de aquí o el prefijo de otro país. telN lo devuelve limpio (+34600123123) o vacío */
+const nomOk=s=>/\p{L}/u.test(s),telN=s=>{s=s.trim();if(!/^(\+|00)?[\d\s().\-]+$/.test(s))return'';const c=s.replace(/\(0\)/,'').replace(/[\s().\-]/g,'').replace(/^00/,'+').replace(/^(?=34[6-9]\d{8}$)/,'+').replace(/^(?=[6-9]\d{8}$)/,'+34');return(/^\+34/.test(c)?/^\+34[6-9]\d{8}$/:/^\+[1-9]\d{7,14}$/).test(c)?c:''};
+/* comprueba el formulario al enviarlo: cada fallo se explica junto a su campo, en el idioma de la página, y no se borra nada. R: {campo: valor => aviso} */
+const valida=(f,R={})=>{f.noValidate=true;const G={nombre:v=>nomOk(v)?'':'Escribe tu nombre.',tel:v=>telN(v)?'':'Escribe un teléfono completo: nueve cifras, o con el prefijo si es de otro país.',...R};
+const fallo=e=>{const m=G[e.id]&&G[e.id](e.value),v=e.validity;if(m)return m;if(!e.willValidate||v.valid)return'';if(v.customError)return e.validationMessage;if(e.type==='date'){if(v.rangeUnderflow)return`Elige un día a partir del ${fecha(e.min)}.`;if(v.rangeOverflow)return`Elige un día hasta el ${fecha(e.max)}.`;return'Elige un día.'}return e.tagName==='SELECT'?'Elige una hora.':'Falta este dato.'};
+const mira=e=>{const m=fallo(e);let s=$('e-'+e.id);if(!m){s&&s.remove();e.removeAttribute('aria-invalid');return true}if(!s){s=document.createElement('small');s.className='err';s.id='e-'+e.id;(e.closest('label')||e.parentElement).append(s)}s.textContent=m;e.setAttribute('aria-invalid','true');return false};
+const campos=()=>[...f.elements].filter(e=>e.id&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName));
+f.addEventListener('submit',e=>{const mal=campos().filter(x=>!mira(x));if(!mal.length)return;e.preventDefault();e.stopImmediatePropagation();calla(f);mal[0].focus()},true);
+for(const t of['input','change'])f.addEventListener(t,()=>campos().forEach(x=>x.hasAttribute('aria-invalid')&&mira(x)));return i=>mira($(i))};
 const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
 /* horas de una lista que valen ese día: dentro de un turno, «fin» horas antes de cerrar y «ya» horas después de ahora */
 const nh=t=>{const[h,m]=t.split(':');return +h+m/60},validas=(T,v,H,fin,ya)=>{const n=mad(),y=v===iso(n)?n.getHours()+n.getMinutes()/60+ya:-1,R=H[(new Date(v+'T12:00').getDay()+6)%7];return T.filter(t=>R.some(([a,b])=>nh(t)>=a&&nh(t)<=b-fin)&&nh(t)>=y)};
@@ -163,28 +180,38 @@ cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.datas
 /* botón que enseña u oculta los alérgenos de una lista */
 const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
 /* Menú y reservas. Modos: muestra (todo se queda en este móvil), prueba (Google de verdad, sin avisar al local) y real. */
-const CX={"id": "jm", "modo": "muestra", "url": "", "nombre": "Restaurante JM", "tel": "963 73 95 32", "caben": 24},FALLO={datos:'Falta algún dato o no es correcto. Revísalo, por favor.',telefono:'Ese teléfono no parece correcto. Revísalo, por favor.',grupo:'Para un grupo tan grande, llámanos y lo preparamos.',cerrado:'Ese día no abrimos para eso. Elige otro.',tarde:'Para tan pronto, mejor llámanos.',lejos:'Aún no cogemos reservas para esa fecha.',lleno:'A esa hora ya no queda sitio. Prueba con otra.',muchas:'Ahora mismo no podemos coger más reservas por aquí. Llámanos, por favor.',menu:'Escribe al menos un primero, un segundo y el precio.',clave:'clave',fallo:'No hemos podido conectar.'};
-const CAJA=CX.id+'-muestra',mira=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},mete=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const CX={"id": "jm", "modo": "muestra", "url": "", "nombre": "Restaurante JM", "tel": "963 73 95 32", "caben": 24, "grupo": 20, "antes": 60, "vista": 60, "turnos": {"Comida": ["13:00", "13:30", "14:00", "14:30", "15:00", "15:30"], "Almuerzo": ["9:00", "9:30", "10:00", "10:30", "11:00", "11:30"]}, "semana": [["Comida", "Almuerzo"], ["Comida", "Almuerzo"], ["Comida", "Almuerzo"], ["Comida", "Almuerzo"], ["Comida", "Almuerzo"], ["Almuerzo"], []]},FALLO={datos:'Falta algún dato o no es correcto. Revísalo, por favor.',telefono:'Ese teléfono no parece correcto. Revísalo, por favor.',grupo:'Para un grupo tan grande, llámanos y lo preparamos.',cerrado:'Ese día no abrimos para eso. Elige otro.',tarde:'Esa hora ya no se puede pedir por aquí: hace falta una hora de antelación. Elige otra o llámanos.',lejos:'Aún no cogemos reservas para esa fecha.',lleno:'A esa hora ya no queda sitio. Prueba con otra.',muchas:'Ahora mismo no podemos coger más reservas por aquí. Llámanos, por favor.',menu:'Escribe al menos un primero, un segundo y el precio.',guardar:'Este navegador no ha podido guardarlo. No se ha perdido lo que has escrito: vuelve a probar.',clave:'clave',fallo:'No hemos podido conectar.'};
+const CAJA=CX.id+'-muestra',mira=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},
+/* guarda y comprueba que ha quedado guardado: sin eso no se dice que sí */
+mete=(k,v)=>{const s=JSON.stringify(v);try{localStorage.setItem(k,s);return localStorage.getItem(k)===s}catch{return false}},quita=k=>{try{localStorage.removeItem(k);return localStorage.getItem(k)===null}catch{return false}};
+/* precio positivo, con coma o punto y hasta dos decimales: devuelve «17.50», o vacío si no lo es */
+const precio=s=>{const m=String(s??'').replace(/[€\s]/g,'').replace(',','.');return/^\d{1,3}(\.\d{1,2})?$/.test(m)&&+m>0?m:''};
+const minu=h=>{const[a,b]=h.split(':');return a*60+ +b};
 const mas=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return iso(x)};
 /* en modo muestra hace de Google, con lo guardado en este móvil */
 const muestra=d=>{const hoy=iso(mad()),B=mira(CAJA,{menus:[],reservas:[],cierres:[]}),no=(e,m)=>({ok:false,error:e,...m});B.reservas=B.reservas.filter(r=>r.dia>=hoy);const viva=r=>r.estado!=='Cancelada',caben=(dia,hora)=>CX.caben-B.reservas.filter(r=>viva(r)&&r.dia===dia&&r.hora===hora).reduce((s,r)=>s+r.personas,0);
 const panel=()=>({ok:true,hoy,menus:B.menus,cierres:B.cierres,reservas:B.reservas});
 if(!d){const quedan={};for(const r of B.reservas)if(viva(r))(quedan[r.dia]??={})[r.hora]=caben(r.dia,r.hora);return{ok:true,hoy,menu:B.menus[0]||null,cierres:B.cierres,quedan}}
-if(d.accion==='reservar'){const q=caben(d.dia,d.hora);if(d.personas>20)return no('grupo');if(B.cierres.includes(d.dia))return no('cerrado');if(q<d.personas)return no('lleno',{quedan:Math.max(0,q)});if(!B.reservas.some(r=>r.id===d.id))B.reservas.push({id:d.id,dia:d.dia,hora:d.hora,para:d.para,personas:+d.personas,nombre:d.nombre,telefono:d.telefono,comentarios:d.comentarios,estado:'Pendiente'});mete(CAJA,B);return{ok:true,recibida:true}}
-if(d.accion==='menu'){if(!d.menu.primeros.length||!d.menu.segundos.length||!d.menu.sala)return no('menu');B.menus=[{...d.menu,fecha:hoy,publicado:new Date().toISOString()},...B.menus.filter(m=>m.fecha!==hoy)].slice(0,15)}
-if(d.accion==='estado'){const r=B.reservas.find(r=>r.id===d.id);if(r)r.estado=d.estado}
+if(d.accion==='panel')return panel();
+if(d.accion==='reservar'){if(B.reservas.some(r=>r.id===d.id))return{ok:true,recibida:true};const n=mad(),q=caben(d.dia,d.hora),k=(new Date(d.dia+'T12:00').getDay()+6)%7;
+if(!/^\d{4}-\d\d-\d\d$/.test(d.dia)||!Number.isInteger(d.personas)||d.personas<1||!nomOk(d.nombre))return no('datos');if(!telN(d.telefono))return no('telefono');if(d.personas>CX.grupo)return no('grupo');
+if(!CX.semana[k].includes(d.para)||B.cierres.includes(d.dia))return no('cerrado');if(!CX.turnos[d.para].includes(d.hora))return no('datos');
+if(d.dia<hoy||d.dia===hoy&&minu(d.hora)<n.getHours()*60+n.getMinutes()+CX.antes)return no('tarde');if(d.dia>mas(hoy,CX.vista))return no('lejos');if(q<d.personas)return no('lleno',{quedan:Math.max(0,q)});
+B.reservas.push({id:d.id,dia:d.dia,hora:d.hora,para:d.para,personas:d.personas,nombre:d.nombre,telefono:d.telefono,comentarios:d.comentarios,estado:'Pendiente'});return mete(CAJA,B)?{ok:true,recibida:true}:no('guardar')}
+if(d.accion==='menu'){if(!d.menu.primeros.length||!d.menu.segundos.length||!precio(d.menu.sala)||d.menu.llevar&&!precio(d.menu.llevar))return no('menu');B.menus=[{...d.menu,fecha:hoy,publicado:new Date().toISOString()},...B.menus.filter(m=>m.fecha!==hoy)].slice(0,15)}
+if(d.accion==='estado'){const r=B.reservas.find(r=>r.id===d.id);if(!r)return no('datos');r.estado=d.estado}
 if(d.accion==='cierre')B.cierres=[...B.cierres.filter(x=>x!==d.dia),...(d.cerrado?[d.dia]:[])].sort();
-mete(CAJA,B);return panel()};
+return mete(CAJA,B)?panel():no('guardar')};
 const pide=async d=>{if(CX.modo==='muestra')return muestra(d);const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(CX.url,d?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:c.signal}:{signal:c.signal});return await r.json()}catch{return{ok:false,error:'fallo'}}finally{clearTimeout(t)}};
 const EJ={primeros:["Meloso de costillas","Crema de guisantes","Ensalada César","Tallarines a la marinera"],segundos:["Revuelto de bacalao y espárragos","Pechuga de pollo rebozada con salsa de setas","Calamarcitos con ajos tiernos","Chuleta de pierna de cordero a la brasa"],postres:["Piña natural","Helado de contesa","Pan de calatrava","Flan de frutas"],sala:"14",llevar:"13"};
 const BOR=CX.id+'-borrador',CLA=CX.id+'-clave',LI=['primeros','segundos','postres'],PR=['sala','llevar'],esM=CX.modo==='muestra';
-const diaL=v=>{const d=new Date(v+'T12:00');return`${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`},pers=n=>`${n} persona${n===1?'':'s'}`,mins=h=>{const[a,b]=h.split(':');return a*60+ +b};
+const diaL=v=>{const d=new Date(v+'T12:00');return`${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`},pers=n=>`${n} persona${n===1?'':'s'}`,mins=minu;
 let D=null,clave='';
 if(!esM){const h=location.hash.slice(1);if(/^\w{40,}$/.test(h)){try{localStorage.setItem(CLA,h)}catch{}clave=h;history.replaceState(null,'',location.pathname)}else try{clave=localStorage.getItem(CLA)||''}catch{}}
 const avisa=(t,mal)=>{const a=$('av');a.textContent=t;a.className='av'+(t?' si':'')+(mal?' mal':'');if(t)a.scrollIntoView({block:'nearest'})};
 const manda=async d=>{const r=await pide({...d,clave});if(r.error==='clave'){try{localStorage.removeItem(CLA)}catch{}clave='';$('todo').hidden=true;$('fuera').hidden=false;return null}if(!r.ok){avisa(r.error==='fallo'?'No hay conexión. No se ha guardado: vuelve a probar.':FALLO[r.error]||FALLO.fallo,1);return null}D=r;return r};
 /* --- menú --- */
-const lee=()=>Object.fromEntries([...LI.map(k=>[k,$(k).value.split('\n').map(x=>x.replace(/^[\s\-•*·]+/,'').trim()).filter(Boolean)]),...PR.map(k=>[k,$(k).value.replace(/[€\s]/g,'').replace(',','.')])]);
+const lee=()=>Object.fromEntries([...LI.map(k=>[k,$(k).value.split('\n').map(x=>x.replace(/^[\s\-•*·]+/,'').trim()).filter(Boolean)]),...PR.map(k=>[k,$(k).value.trim()])]);
 const crece=t=>{if(CSS.supports('field-sizing','content'))return;t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};
 const pon=m=>{for(const k of LI){$(k).value=(m[k]||[]).join('\n');crece($(k))}for(const k of PR)$(k).value=String(m[k]||'').replace('.',',')};
 const hora=t=>{const d=new Date(t);return`${d.getHours()}:${p2(d.getMinutes())}`};
@@ -195,27 +222,31 @@ $('antl').hidden=!v.length;$('ant').innerHTML='<option value="">Elegir</option>'
 if(ini){const b=mira(BOR,null);if(b&&b.dia===D.hoy)pon(b.m);else if(h)pon(h);else if(esM&&!v.length)pon(EJ);else pon({sala:v[0]?.sala,llevar:v[0]?.llevar})}};
 $('fm').oninput=e=>{if(LI.includes(e.target.id))crece(e.target);if(e.target.id!=='ant')mete(BOR,{dia:D.hoy,m:lee()})};
 $('ant').onchange=e=>{const m=D.menus.find(m=>m.fecha===e.target.value);if(m){pon(m);mete(BOR,{dia:D.hoy,m:lee()})}};
-$('fm').onsubmit=async e=>{e.preventDefault();const m=lee(),falta=!m.primeros.length?'primeros':!m.segundos.length?'segundos':!(+m.sala>0)?'sala':'';if(falta){avisa(FALLO.menu,1);$(falta).focus();return}
-const b=$('pub'),t=b.textContent;b.disabled=true;b.textContent='Publicando…';const r=await manda({accion:'menu',menu:m});b.disabled=false;b.textContent=t;if(r){try{localStorage.removeItem(BOR)}catch{}pintaMenu();avisa('Publicado. Ya se ve en la web.')}};
+const pla=v=>/\p{L}/u.test(v)?'':'Escribe al menos un plato.';valida($('fm'),{primeros:pla,segundos:pla,sala:v=>precio(v)?'':'Escribe el precio con números, por ejemplo 14 o 14,50.',llevar:v=>!v.trim()||precio(v)?'':'Escribe el precio con números, por ejemplo 13 o 13,50, o déjalo vacío.'});
+$('fm').addEventListener('submit',async e=>{e.preventDefault();const m=lee();for(const k of PR)m[k]=precio(m[k]);
+const b=$('pub'),t=b.textContent;b.disabled=true;b.textContent='Publicando…';const r=await manda({accion:'menu',menu:m});b.disabled=false;b.textContent=t;if(r){quita(BOR);pintaMenu();avisa(esM?'Publicado. Ya se ve en la web de muestra, en este navegador.':'Publicado. Ya se ve en la web.')}});
 /* --- reservas --- */
-const wa=(r,t)=>{let n=r.telefono.replace(/[^\d+]/g,'').replace(/^00/,'+');if(n[0]==='+')n=n.slice(1);else if(/^[67]\d{8}$/.test(n))n='34'+n;else return'';return`https://wa.me/${n}?text=${encodeURIComponent((CX.modo==='real'?'':'(Prueba) ')+t)}`};
+const wa=(r,t)=>{const n=telN(r.telefono).slice(1);if(!n||/^34[89]/.test(n))return'';return`https://wa.me/${n}?text=${encodeURIComponent((CX.modo==='real'?'':'(Prueba) ')+t)}`};
 const frase=r=>`${pers(r.personas)}, ${diaL(r.dia)} a las ${r.hora}`;
-const carta=r=>{const E={Pendiente:['P','Sin confirmar'],Confirmada:['C','Confirmada'],Cancelada:['X','Cancelada']}[r.estado],si=wa(r,`Hola, ${r.nombre}. Tu mesa en ${CX.nombre} está confirmada: ${frase(r)}. Si no puedes venir, avísanos por aquí.`),no=wa(r,`Hola, ${r.nombre}. Sentimos no poder atender tu reserva de ${frase(r)}. Llámanos al ${CX.tel} y buscamos otra hora.`);
-return`<article class="rs ${E[0]}" data-id="${esc(r.id)}"><span class="h">${esc(r.hora)}</span><b>${esc(r.nombre)}, ${pers(r.personas)}</b><p><span class="es ${E[0]}">${E[1]}</span>, ${esc(r.para.toLowerCase())}</p>${r.comentarios?`<p class="co">${esc(r.comentarios)}</p>`:''}<div class="bs">${r.estado==='Pendiente'?(si?`<a class="b" data-e="Confirmada" href="${si}" target="_blank" rel="noopener">Confirmar por WhatsApp</a>`:`<button type="button" class="b" data-e="Confirmada">Confirmar</button>`):''}${r.estado==='Cancelada'?(no?`<a class="b c" href="${no}" target="_blank" rel="noopener">Avisar por WhatsApp</a>`:''):''}<a class="b c" href="tel:${esc(r.telefono.replace(/[^\d+]/g,''))}">Llamar</a>${r.estado!=='Cancelada'?'<button type="button" class="b r" data-x>Cancelar</button>':''}</div></article>`};
+const texto=r=>r.estado==='Cancelada'?`Hola, ${r.nombre}. Sentimos no poder atender tu reserva de ${frase(r)}. Llámanos al ${CX.tel} y buscamos otra hora.`:`Hola, ${r.nombre}. Tu mesa en ${CX.nombre} está confirmada: ${frase(r)}. Si no puedes venir, avísanos por aquí.`;
+/* en la muestra, avisar y llamar solo enseñan lo que pasaría: ni salen de la página ni cambian la reserva */
+const previa=(r,q)=>{const w=q==='wa';$('vpt').textContent=w?'Así le llegaría el aviso':'Llamar al cliente';$('vpa').textContent=`Para ${r.nombre}, ${r.telefono}`;$('vpm').hidden=!w;$('vpm').textContent=w?texto(r):'';$('vpn').textContent=w?'En la web real se abre WhatsApp con este mensaje escrito y lo envías tú. Aquí no se envía nada.':'En la web real, este botón marca el número. Aquí no llama.';$('vp').showModal()};$('vpx').onclick=()=>$('vp').close();
+const carta=r=>{const E={Pendiente:['P','Sin confirmar'],Confirmada:['C','Confirmada'],Cancelada:['X','Cancelada']}[r.estado],w=r.estado!=='Pendiente'&&wa(r,texto(r));
+return`<article class="rs ${E[0]}" data-id="${esc(r.id)}"><span class="h">${esc(r.hora)}</span><b>${esc(r.nombre)}, ${pers(r.personas)}</b><p><span class="es ${E[0]}">${E[1]}</span>, ${esc(r.para.toLowerCase())}</p>${r.comentarios?`<p class="co">${esc(r.comentarios)}</p>`:''}<div class="bs">${r.estado==='Pendiente'?`<button type="button" class="b" data-e="Confirmada">Confirmar reserva</button>`:''}${w?(esM?`<button type="button" class="b" data-v="wa">Avisar al cliente</button>`:`<a class="b" href="${w}" target="_blank" rel="noopener">Avisar al cliente</a>`):''}${esM?`<button type="button" class="b c" data-v="tel">Llamar</button>`:`<a class="b c" href="tel:${esc(telN(r.telefono)||r.telefono.replace(/[^\d+]/g,''))}">Llamar</a>`}${r.estado!=='Cancelada'?'<button type="button" class="b r" data-x>Cancelar</button>':''}</div></article>`};
 const pintaRes=()=>{const R=[...D.reservas].sort((a,b)=>a.dia<b.dia?-1:a.dia>b.dia?1:mins(a.hora)-mins(b.hora)),P=R.filter(r=>r.estado==='Pendiente').length,ds=[...new Set(R.map(r=>r.dia))];$('pend').hidden=!P;$('pend').textContent=P;$('pend').setAttribute('aria-label',P+' sin confirmar');
 $('lista').innerHTML=ds.map(d=>{const l=R.filter(r=>r.dia===d),v=l.filter(r=>r.estado!=='Cancelada');return`<section class="dia"><h2>${d===D.hoy?'Hoy, ':d===mas(D.hoy,1)?'Mañana, ':''}${d===D.hoy||d===mas(D.hoy,1)?diaL(d):May(diaL(d))}</h2><p>${v.length} reserva${v.length===1?'':'s'}, ${pers(v.reduce((s,r)=>s+r.personas,0))}</p>${l.map(carta).join('')}</section>`}).join('')||`<div class="na"><b>Todavía no hay reservas</b><p>Cuando alguien reserve en la web, aparecerá aquí.</p></div>`;
 $('dc').min=D.hoy;$('cerr').innerHTML=D.cierres.map(d=>`<li>${May(diaL(d))}<button type="button" data-d="${d}">Volver a abrir</button></li>`).join('')};
-$('lista').onclick=async e=>{const b=e.target.closest('[data-e],[data-x]');if(!b)return;const id=b.closest('.rs').dataset.id;
+$('lista').onclick=async e=>{const b=e.target.closest('[data-e],[data-x],[data-v]');if(!b)return;const id=b.closest('.rs').dataset.id;if(b.dataset.v){previa(D.reservas.find(r=>r.id===id),b.dataset.v);return}
 if(b.matches('[data-x]')&&!b.classList.contains('ya')){b.classList.add('ya');b.textContent='Sí, cancelar';setTimeout(()=>{if(b.isConnected&&!b.disabled){b.classList.remove('ya');b.textContent='Cancelar'}},5000);return}
-if(b.matches('button'))b.disabled=true;if(await manda({accion:'estado',id,estado:b.dataset.e||'Cancelada'})){avisa('');pintaRes()}else b.disabled=false};
+b.disabled=true;if(await manda({accion:'estado',id,estado:b.dataset.e||'Cancelada'})){avisa('');pintaRes();document.querySelector(`.rs[data-id="${CSS.escape(id)}"] .bs>*`)?.focus({preventScroll:true})}else b.disabled=false};
 $('fc').onsubmit=async e=>{e.preventDefault();const d=$('dc').value,n=D.reservas.filter(r=>r.dia===d&&r.estado!=='Cancelada').length;if(await manda({accion:'cierre',dia:d,cerrado:true})){$('dc').value='';pintaRes();avisa(n?`Día cerrado. Ojo: ya había ${n} reserva${n===1?'':'s'} ese día. Avisa a los clientes.`:'Día cerrado. La web ya no lo ofrece.')}};
 $('cerr').onclick=async e=>{const b=e.target.closest('[data-d]');if(b&&await manda({accion:'cierre',dia:b.dataset.d,cerrado:false})){pintaRes();avisa('Día abierto otra vez.')}};
 /* --- pestañas y arranque --- */
 const T=[$('t0'),$('t1')],abre=i=>{T.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$('s'+j).hidden=i!==j});avisa('');if(!i)LI.forEach(k=>crece($(k)));scrollTo(0,0)};T.forEach((t,i)=>{t.onclick=()=>abre(i);t.onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){abre(1-i);T[1-i].focus()}}});
 const carga=async ini=>{if(!esM&&!clave){$('fuera').hidden=false;return}const dia=D?.hoy;if(ini&&!esM){$('todo').hidden=true}const r=await manda({accion:'panel'});if(!r){if(ini&&clave){$('todo').hidden=false;$('s0').hidden=true;$('tit').textContent=''}return}if(ini)$('s0').hidden=false;$('todo').hidden=false;pintaMenu(ini||dia!==r.hoy);if(!document.querySelector('.rs .ya'))pintaRes()};
-$('modo').hidden=CX.modo==='real';$('modot').textContent=esM?'Muestra: solo cambia en este móvil':'Prueba: el restaurante no recibe estas reservas';$('cero').hidden=!esM;$('cero').onclick=()=>{try{localStorage.removeItem(CAJA);localStorage.removeItem(BOR)}catch{}D=null;carga(true);avisa('Listo, todo como al principio.')};
+$('modo').hidden=CX.modo==='real';$('modot').textContent=esM?'Muestra: funciona solo en este navegador. Desde otro móvil no se ve.':'Prueba: el restaurante no recibe estas reservas';$('cero').hidden=!esM;$('cero').onclick=()=>{if(!(quita(BOR)&quita(CAJA))){avisa('Este navegador no ha podido borrarlo. Todo sigue como estaba: vuelve a probar.',1);return}D=null;carga(true);avisa('Listo, todo como al principio.')};
 if(!esM&&!clave)$('todo').hidden=true;carga(true).then(()=>{if(location.search==='?reservas')abre(1)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D)carga()});addEventListener('storage',e=>{if(esM&&e.key===CAJA)carga()});setInterval(()=>{if(!document.hidden&&D&&!esM)carga()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D)carga()});addEventListener('storage',e=>{if(esM&&(!e.key||e.key===CAJA))carga()});setInterval(()=>{if(!document.hidden&&D&&!esM)carga()},60000);
 }
 </script>
 </body>

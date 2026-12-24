@@ -34,7 +34,7 @@ a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
 .b,.cta,button{transition:scale .16s cubic-bezier(.23,1,.32,1)}.b:active,.cta:active,button:not(:disabled):active{scale:.97}
 a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
-:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
+:focus-visible,::-webkit-calendar-picker-indicator:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 label{display:grid;gap:6px;min-width:0;font-weight:600;font-size:15px}
 input,select,textarea{width:100%;min-width:0;min-height:52px;padding:10px 14px;background:#fff;border:1.5px solid var(--borde,#0003);border-radius:var(--rc,8px);font-weight:400;font-size:17px}
@@ -42,6 +42,7 @@ textarea{min-height:96px;resize:vertical}
 .fila{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 form{display:grid;gap:14px}
 .ok{display:none;padding:14px 16px;border-radius:var(--rc,8px);background:var(--okbg,#e6f6ea);color:#103d1f;font-size:16px}
+form label{align-content:start}@media(max-width:480px){form input[type=date],form select{padding-inline:11px 6px;font-size:16px;letter-spacing:-.01em}}.err{display:block;font-weight:600;font-size:15.5px;line-height:1.35;color:var(--err,#a3180c)}[aria-invalid=true]{border-color:var(--err,#a3180c);box-shadow:0 0 0 1px var(--err,#a3180c)}
 .b{text-align:center;line-height:1.2}
 table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px solid var(--borde,#0002);vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .pitch{font-size:14px;line-height:1.4}.pitch .w{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;padding-block:9px}
@@ -67,8 +68,8 @@ body{overflow-x:clip}
 /* botones fijos en el móvil */
 .fija{display:none}
 @media(max-width:860px) and (min-height:480px){
-.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s}
-.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%)}
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s,visibility .25s}html:has(.fija){scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%);visibility:hidden}
 body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
 /* menos cosas en el móvil: lo que ya está en los botones fijos no se repite, y las listas largas se despliegan */
 .pitch .co,.vermas{display:none}
@@ -202,8 +203,8 @@ footer{padding:44px 0}footer .w{background:#fff;padding:22px 26px;border-radius:
 
 <section class="enc" id="encargos"><div class="w">
   <div><h2>Tu encargo</h2><ul class="ticket" id="ticket"></ul><div class="tot"><span>Total</span><span id="tot">0,00 €</span></div><p class="nota">Se paga al recoger, con tarjeta, Bizum o efectivo. Las tartas necesitan 48 horas.</p><span class="rd" data-m="util" data-g="-8" aria-hidden="true"><img src="img/croissant.webp" width="600" height="478" alt=""></span></div>
-  <form id="f"><div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required pattern="[+0-9 .\-]{9,18}" title="Nueve números, o con el prefijo si es de otro país" autocomplete="tel"></label></div>
-    <div class="fila"><label>Día de recogida<input id="dia" type="date" required></label><label>Hora<select id="hora" required><option>7:00 a 10:00</option><option>10:00 a 14:00</option><option>17:00 a 20:00</option></select></label></div>
+  <form id="f"><div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label></div>
+    <div class="fila"><label>Día de recogida<input id="dia" type="date" required></label><label>Hora<select id="hora" required><option>7:00 a 10:00</option><option>10:00 a 14:00</option><option>17:00 a 20:00</option></select></label></div><p class="plazo" id="plazo" role="status"></p>
     <label>Algo más<textarea id="com" placeholder="Cortado en rebanadas, mensaje para la tarta"></textarea></label>
     <button class="b" type="submit">Enviar encargo</button><div class="ok" role="status"></div></form>
 </div></section>
@@ -234,7 +235,19 @@ const estado=H=>{const ay=H[(dsem+6)%7];for(const[,b]of ay)if(b>24&&horaN<b-24)r
 const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado',D=i=>DIAS[(i+1)%7],fila=(n,t,c)=>`<tr${c?' class="hoy"':''}><td>${n}</td><td>${t}</td></tr>`;let o='';
  if(el.classList.contains('junto')){o=fila('Hoy, '+D(dsem),f(H[dsem]),1);for(let i=0;i<7;){let j=i;while(j<6&&f(H[j+1])===f(H[i]))j++;o+=fila(May(D(i))+(j>i?(j===i+1?' y ':' a ')+D(j):''),f(H[i]));i=j+1}}
  else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
-const enviado=(f,txt)=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});
+const calla=f=>{const o=f.querySelector('.ok');if(o)o.style.display='none'};
+const enviado=(f,txt)=>{f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});f.addEventListener('input',()=>calla(f))};
+/* primer y último día que se pueden elegir. Solo se tocan si cambian: reescribirlos borra la fecha a medio teclear */
+const tope=(e,a,b)=>{if(e.min!==a)e.min=a;if(b&&e.max!==b)e.max=b};
+/* un nombre lleva alguna letra; un teléfono, nueve cifras de aquí o el prefijo de otro país. telN lo devuelve limpio (+34600123123) o vacío */
+const nomOk=s=>/\p{L}/u.test(s),telN=s=>{s=s.trim();if(!/^(\+|00)?[\d\s().\-]+$/.test(s))return'';const c=s.replace(/\(0\)/,'').replace(/[\s().\-]/g,'').replace(/^00/,'+').replace(/^(?=34[6-9]\d{8}$)/,'+').replace(/^(?=[6-9]\d{8}$)/,'+34');return(/^\+34/.test(c)?/^\+34[6-9]\d{8}$/:/^\+[1-9]\d{7,14}$/).test(c)?c:''};
+/* comprueba el formulario al enviarlo: cada fallo se explica junto a su campo, en el idioma de la página, y no se borra nada. R: {campo: valor => aviso} */
+const valida=(f,R={})=>{f.noValidate=true;const G={nombre:v=>nomOk(v)?'':'Escribe tu nombre.',tel:v=>telN(v)?'':'Escribe un teléfono completo: nueve cifras, o con el prefijo si es de otro país.',...R};
+const fallo=e=>{const m=G[e.id]&&G[e.id](e.value),v=e.validity;if(m)return m;if(!e.willValidate||v.valid)return'';if(v.customError)return e.validationMessage;if(e.type==='date'){if(v.rangeUnderflow)return`Elige un día a partir del ${fecha(e.min)}.`;if(v.rangeOverflow)return`Elige un día hasta el ${fecha(e.max)}.`;return'Elige un día.'}return e.tagName==='SELECT'?'Elige una hora.':'Falta este dato.'};
+const mira=e=>{const m=fallo(e);let s=$('e-'+e.id);if(!m){s&&s.remove();e.removeAttribute('aria-invalid');return true}if(!s){s=document.createElement('small');s.className='err';s.id='e-'+e.id;(e.closest('label')||e.parentElement).append(s)}s.textContent=m;e.setAttribute('aria-invalid','true');return false};
+const campos=()=>[...f.elements].filter(e=>e.id&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName));
+f.addEventListener('submit',e=>{const mal=campos().filter(x=>!mira(x));if(!mal.length)return;e.preventDefault();e.stopImmediatePropagation();calla(f);mal[0].focus()},true);
+for(const t of['input','change'])f.addEventListener(t,()=>campos().forEach(x=>x.hasAttribute('aria-invalid')&&mira(x)));return i=>mira($(i))};
 const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
 /* horas de una lista que valen ese día: dentro de un turno, «fin» horas antes de cerrar y «ya» horas después de ahora */
 const nh=t=>{const[h,m]=t.split(':');return +h+m/60},validas=(T,v,H,fin,ya)=>{const n=mad(),y=v===iso(n)?n.getHours()+n.getMinutes()/60+ya:-1,R=H[(new Date(v+'T12:00').getDay()+6)%7];return T.filter(t=>R.some(([a,b])=>nh(t)>=a&&nh(t)<=b-fin)&&nh(t)>=y)};
@@ -285,23 +298,26 @@ const draw=()=>{$('cats').innerHTML=["Todo","Panes","Bollería","Tartas"].map(c=
  $('list').innerHTML=P.map((x,i)=>[x,i]).filter(([x])=>cat==="Todo"||x[0]===cat).map(([x,i],j)=>`<article class="pz${cat==="Todo"&&[0,5,6,7].includes(i)?' g':''}"><img src="img/p-${x[4]}.webp" alt="${esc(x[1])}" loading="lazy"><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p><div class="pie"><b>${eur(x[3])}</b><button type="button" class="mas${C[i]?' si':''}" data-i="${i}">${C[i]?`Añadido (${C[i]})`:'Añadir'}</button></div></article>`).join('')};
 const cesta=()=>{const e=Object.entries(C).filter(([,q])=>q>0),n=e.reduce((a,[,q])=>a+q,0),t=e.reduce((a,[i,q])=>a+P[i][3]*q,0);
  $('ticket').innerHTML=e.length?e.map(([i,q])=>`<li><span>${esc(P[i][1])}</span><span class="ct"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${q}</span><button type="button" data-i="${i}" data-d="1" aria-label="Añadir uno">+</button></span><b>${eur(P[i][3]*q)}</b></li>`).join(''):'<li class="vac" style="display:block">Aún no has añadido nada. Elige en el mostrador y aparecerá aquí.</li>';
- $('tot').textContent=eur(t);$('barraT').textContent=`${n} ${n===1?'producto':'productos'}, ${eur(t)}`;hayCesta=n>0;$('fb').textContent=n?`Encargo (${n}), ${eur(t)}`:'Encargar';$('fb').href=n?'#encargos':'#productos';ver()};
+ $('tot').textContent=eur(t);$('barraT').textContent=`${n} ${n===1?'producto':'productos'}, ${eur(t)}`;hayCesta=n>0;$('fb').textContent=n?`Encargo (${n}), ${eur(t)}`:'Encargar';$('fb').href=n?'#encargos':'#productos';ver();turno()};
 let hayCesta=false,enForm=false;const ver=()=>$('barra').classList.toggle('on',hayCesta&&!enForm);
 new IntersectionObserver(([e])=>{enForm=e.isIntersecting;ver()}).observe($('encargos'));
 $('cats').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;draw()}};
 $('list').onclick=e=>{const b=e.target.closest('.mas');if(b){C[b.dataset.i]=(C[b.dataset.i]||0)+1;b.classList.add('si');b.textContent=`Añadido (${C[b.dataset.i]})`;cesta()}};
 $('ticket').onclick=e=>{const b=e.target.closest('button');if(b){const i=b.dataset.i;C[i]+=+b.dataset.d;if(C[i]<1)delete C[i];cesta();draw()}};
-draw();cesta();
 const H=[[[7,14]],[[7,14],[17,20]],[[7,14],[17,20]],[[7,14],[17,20]],[[7,14],[17,20]],[[8,14]],[]];
 horario(H,$('hours'));$('estado').textContent=estado(H).t;
-const HN=[[7,"Hogazas y barras"],[9.5,"Croissants y napolitanas"],[12,"Segunda hornada de baguettes"],[17,"Pan de la tarde"]];const si=H[dsem].length?HN.findIndex(x=>x[0]>horaN):-1;
-$('horn').innerHTML=HN.map((x,i)=>`<li class="${x[0]<=horaN&&H[dsem].length?'hecha':''}${i===si?' sig':''}"><b>${hh(x[0])}</b>${x[1]}${i===si?'<small>La próxima</small>':''}</li>`).join('');
-const m=mad();m.setDate(m.getDate()+1);$('dia').min=iso(m);
-/* franjas de recogida: las del horario de ese día. Las tartas, con dos días */
-const turno=()=>{const D=$('dia'),v=D.value,T=v?H[(new Date(v+'T12:00').getDay()+6)%7]:H[1],a=$('hora').value,L=[[7,10],[10,14],[17,20]].map(([a,b])=>{const t=T.find(([x,y])=>x<b&&y>a);return t&&[Math.max(a,t[0]),Math.min(b,t[1])]}).filter(Boolean).map(([a,b])=>`${hh(a)} a ${hh(b)}`),d2=mad();d2.setDate(d2.getDate()+2);
-$('hora').innerHTML=(L.includes(a)?'':'<option value="">Elige hora</option>')+L.map(x=>`<option>${x}</option>`).join('');$('hora').value=L.includes(a)?a:'';D.setCustomValidity(v&&!T.length?'Ese día está cerrado. Elige otro.':v&&v<iso(d2)&&Object.keys(C).some(i=>P[i][0]==='Tartas')?'Las tartas necesitan 48 horas. Elige otro día.':'')};
-$('dia').addEventListener('change',()=>{turno();if(!$('dia').validity.valid)$('dia').reportValidity()});turno();
-$('f').querySelector('[type=submit]').onclick=turno;$('f').addEventListener('submit',e=>{if(!hayCesta){e.preventDefault();e.stopImmediatePropagation();const o=$('f').querySelector('.ok');o.innerHTML='Tu encargo está vacío. <a href="#productos">Elige algo del mostrador</a>.';o.style.display='block'}});
+const HN=[[7,"Hogazas y barras"],[9.5,"Croissants y napolitanas"],[12,"Segunda hornada de baguettes"],[17,"Pan de la tarde"]];/* una hornada solo cuenta si ese día la tienda sigue abierta cuando sale */
+const hoyH=HN.map(([h])=>H[dsem].some(([a,b])=>h>=a-1&&h<b)),si=HN.findIndex(([h],i)=>hoyH[i]&&h>horaN);
+$('horn').innerHTML=HN.map((x,i)=>`<li class="${x[0]<=horaN&&hoyH[i]?'hecha':''}${i===si?' sig':''}"><b>${hh(x[0])}</b>${x[1]}${i===si?'<small>La próxima</small>':H[dsem].length&&!hoyH[i]?'<small>Hoy no hay</small>':''}</li>`).join('');
+/* franjas de recogida: las del horario de ese día. El pan, para el día siguiente; las tartas, 48 horas antes de que empiece la franja */
+const FR=[[7,10],[10,14],[17,20]],tarta=()=>Object.keys(C).some(i=>P[i][0]==='Tartas'),inicio=(v,h)=>new Date(v+'T00:00').getTime()+h*36e5;
+const franjas=v=>{const T=H[(new Date(v+'T12:00').getDay()+6)%7],min=mad().getTime()+48*36e5;return FR.map(([a,b])=>{const t=T.find(([x,y])=>x<b&&y>a);return t&&[Math.max(a,t[0]),Math.min(b,t[1])]}).filter(f=>f&&(!tarta()||inicio(v,f[0])>=min)).map(([a,b])=>`${hh(a)} a ${hh(b)}`)};
+const manana=n=>{const d=mad();d.setDate(d.getDate()+n);return iso(d)};
+function turno(){const D=$('dia'),v=D.value,a=$('hora').value,L=v?franjas(v):FR.map(([a,b])=>`${hh(a)} a ${hh(b)}`),ce=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;tope(D,manana(1));
+let n=1;while(!franjas(manana(n)).length)n++;const p=manana(n);$('plazo').textContent=tarta()?`Con tarta, puedes recoger desde el ${DIAS[new Date(p+'T12:00').getDay()]} ${+p.slice(8)}, de ${franjas(p)[0]}.`:'';
+$('hora').innerHTML=(L.includes(a)?'':'<option value="">Elige hora</option>')+L.map(x=>`<option>${x}</option>`).join('');$('hora').value=L.includes(a)?a:'';D.setCustomValidity(ce?'Ese día está cerrado. Elige otro.':v&&!L.length?'Las tartas necesitan 48 horas. Elige otro día.':'')}
+$('f').addEventListener('submit',turno,true);const VA=valida($('f'));draw();cesta();$('dia').addEventListener('change',()=>{turno();if($('dia').value>'2000')VA('dia')});alVolver(turno);
+$('f').addEventListener('submit',e=>{if(!hayCesta){e.preventDefault();e.stopImmediatePropagation();const o=$('f').querySelector('.ok');o.innerHTML='Tu encargo está vacío. <a href="#productos">Elige algo del mostrador</a>.';o.style.display='block'}});
 enviado($('f'),()=>`Gracias, ${$('nombre').value.trim()}. En la web real, la panadería recibiría este encargo por WhatsApp: ${Object.entries(C).map(([i,q])=>`${q} × ${P[i][1]}`).join(', ')}. Para el ${fecha($('dia').value)}, de ${$('hora').value}${$('com').value.trim()?'. '+$('com').value.trim():''}. Total, ${$('tot').textContent}. En esta demo no se envía nada.`);
 }
 </script>
