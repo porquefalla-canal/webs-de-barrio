@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c6a45">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Pruebas · Panel JM</title>
+<link rel="icon" type="image/png" href="../img/icono.png">
+<link rel="apple-touch-icon" href="../img/icono.png">
+<meta name="description" content="Menú del día y reservas del restaurante.">
+<link rel="preload" href="fuentes/playfair-display-61a963.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/source-sans-3-48884e.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face {font-family: 'Playfair Display';font-style: normal;font-weight: 600;font-display: swap;src: url(fuentes/playfair-display-61a963.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Playfair Display';font-style: normal;font-weight: 700;font-display: swap;src: url(fuentes/playfair-display-61a963.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Source Sans 3';font-style: normal;font-weight: 400;font-display: swap;src: url(fuentes/source-sans-3-48884e.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Source Sans 3';font-style: normal;font-weight: 600;font-display: swap;src: url(fuentes/source-sans-3-48884e.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Source Sans 3';font-style: normal;font-weight: 700;font-display: swap;src: url(fuentes/source-sans-3-48884e.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0;min-width:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+/* al tocar: responde al dedo, sin destello gris ni zoom por tocar dos veces seguidas */
+a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,.b,.cta{-webkit-user-select:none;user-select:none}
+.b,.cta,button{transition:scale .16s cubic-bezier(.23,1,.32,1)}.b:active,.cta:active,button:not(:disabled):active{scale:.97}
+a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
+:focus-visible,::-webkit-calendar-picker-indicator:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:grid;gap:6px;min-width:0;font-weight:600;font-size:15px}
+input,select,textarea{width:100%;min-width:0;min-height:52px;padding:10px 14px;background:#fff;border:1.5px solid var(--borde,#0003);border-radius:var(--rc,8px);font-weight:400;font-size:17px}
+textarea{min-height:96px;resize:vertical}
+.fila{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+form{display:grid;gap:14px}
+.ok{display:none;padding:14px 16px;border-radius:var(--rc,8px);background:var(--okbg,#e6f6ea);color:#103d1f;font-size:16px}
+form label{align-content:start}@media(max-width:480px){form input[type=date],form select{padding-inline:11px 6px;font-size:16px;letter-spacing:-.01em}}.err{display:block;font-weight:600;font-size:15.5px;line-height:1.35;color:var(--err,#a3180c)}[aria-invalid=true]{border-color:var(--err,#a3180c);box-shadow:0 0 0 1px var(--err,#a3180c)}
+.b{text-align:center;line-height:1.2}
+table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px solid var(--borde,#0002);vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pitch{font-size:14px;line-height:1.4}.pitch .w{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;padding-block:9px}
+.fej{position:absolute;right:10px;bottom:10px;background:#fff;color:#1a1a1a;font:500 12.5px/1.3 system-ui,sans-serif;padding:5px 9px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* menú lateral */
+.sm-btn{display:none;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:var(--rc,8px);background:var(--smb,#0001);color:inherit;font-weight:600;font-size:16px}
+.sm-btn svg{width:20px;height:20px}
+header nav a,.logo,.sm-btn{white-space:nowrap}
+header nav a.lang.lang{display:inline-grid!important;place-items:center;min-width:46px;min-height:46px;border-radius:var(--rc,8px);box-shadow:inset 0 0 0 1.5px var(--borde,#0003);font-weight:700;font-size:16px;text-decoration:none}
+@media(max-width:480px){.sm-btn{padding:0 13px;font-size:0;gap:0}.sm-btn svg{width:24px;height:24px}}
+@media(max-width:860px){.sm-btn{display:inline-flex}header nav a:not(.cta){display:none!important}}
+@media(max-width:369px){header nav .cta{display:none!important}}
+.sm-veil{position:fixed;inset:0;background:#0006;opacity:0;pointer-events:none;transition:opacity .25s;z-index:1000}
+.sm-panel{position:fixed;inset:0 0 0 auto;width:min(84vw,350px);background:var(--smp,#fff);color:var(--smi,#141414);z-index:1001;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.sm-open .sm-veil{opacity:1;pointer-events:auto}.sm-open .sm-panel{transform:none;visibility:visible}
+.sm-head{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 14px 24px;font-weight:700;font-size:18px}
+.sm-x{width:46px;height:46px;border:0;border-radius:var(--rc,8px);background:#0001;font-size:26px;line-height:1}
+.sm-links{display:flex;flex-direction:column;padding:4px 0;overflow:auto}
+.sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
+.sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
+body{overflow-x:clip}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s,visibility .25s}html:has(.fija){scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%);visibility:hidden}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
+/* menos cosas en el móvil: lo que ya está en los botones fijos no se repite, y las listas largas se despliegan */
+.pitch .co,.vermas{display:none}
+@media(max-width:860px){.pitch .lg{display:none}.pitch .co{display:inline}.pitch{font-size:13px}.pitch .w{padding-block:7px}.pitch span{gap:0}}
+@media(max-width:860px) and (min-height:480px){body:has(.fija) .dup{display:none!important}}
+@media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
+.vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
+@media(max-width:380px){.pitch{font-size:12px}}
+/* alérgenos: ocultos hasta que se piden */
+.alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
+.al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+:root{color-scheme:light;--ver:#1c6a45;--vero:#124a30;--verc:#dcefe2;--oro:#c1912c;--tinta:#142e20;--mut:#4c6656;--foco:#7d5a0c;--borde:#1c6a4559;--rc:6px}
+html{scroll-padding-top:20px}
+body{font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;color:var(--tinta);background:var(--verc);padding-bottom:110px}
+.w{width:min(720px,100% - 32px)}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}h1{font-size:clamp(29px,7.6vw,42px)}h2{font-size:25px}
+.b{display:inline-grid;place-items:center;min-height:54px;padding:8px 20px;border:0;border-radius:var(--rc);background:var(--ver);color:#fff;font-weight:700;text-decoration:none}@media(hover:hover){.b:hover{background:var(--vero)}}.b.c{background:#fff;color:var(--ver);box-shadow:inset 0 0 0 2px var(--ver)}.b.r{background:#fff;color:#9b2613;box-shadow:inset 0 0 0 2px #9b261366}.b.r.ya{background:#9b2613;color:#fff}.b:disabled{opacity:.6;cursor:default}
+.top{background:var(--ver);color:#fff}.top .w{display:flex;align-items:center;gap:12px;min-height:66px}.top b{flex:1;font-size:19px;line-height:1.2}.top a{color:#fff;font-weight:600;padding:12px 0}
+.oval{display:grid;place-items:center;width:58px;height:38px;border-radius:50%;background:var(--vero);font:700 19px "Playfair Display",serif;box-shadow:inset 0 0 0 2px #f0d48a}
+.modo{background:#f6dc97;color:#3d2b02;font-size:16px;line-height:1.35}.modo .w{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:space-between;padding-block:5px}.modo button{border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:18px auto 24px;padding:6px;background:#fff;border-radius:10px}.tabs button{min-height:52px;border:0;border-radius:var(--rc);background:none;font-weight:700}.tabs [aria-selected=true]{background:var(--ver);color:#fff}
+.tabs i{font-style:normal;display:inline-block;min-width:26px;margin-left:6px;padding:0 7px;border-radius:13px;background:#f6dc97;color:#3d2b02}
+.est{margin:8px 0 22px;color:var(--mut)}
+form{gap:20px}label{font-size:18px;font-weight:700}label small{font-weight:400;font-size:16px;color:var(--mut)}
+input,select,textarea{font-size:19px;min-height:56px}form input[type=date],form select{font-size:19px}textarea{min-height:152px;line-height:1.5;field-sizing:content;resize:none}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dos label{font-size:17px}.pre{position:relative;display:block}.pre input{padding-right:38px}.pre::after{content:"€";position:absolute;right:15px;top:50%;translate:0 -50%;color:var(--mut);font-weight:400}
+.pub{position:fixed;inset:auto 0 0;background:#fff;box-shadow:0 -1px 0 var(--borde);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}.pub .b{width:100%;min-height:58px;font-size:19px}
+.av{display:none;margin-bottom:18px;padding:14px 18px;border-radius:var(--rc);background:#fff;border:2px solid var(--ver);font-weight:600}.av.si{display:block}.av.mal{border-color:#9b2613;color:#7a1c0c}
+.dia{margin-bottom:30px}.dia h2+p{color:var(--mut);margin:2px 0 12px}
+.rs{background:#fff;border-radius:10px;padding:18px;margin-bottom:12px;display:grid;grid-template-columns:auto 1fr;gap:2px 18px}
+.rs .h{font:700 32px/1.1 "Playfair Display",serif;color:var(--ver);font-variant-numeric:lining-nums}.rs b{font-size:21px;line-height:1.25;overflow-wrap:anywhere}.rs p{grid-column:2;color:var(--mut);overflow-wrap:anywhere}.rs .co{color:var(--tinta)}
+.rs .es{font-weight:700}.rs .es.P{color:#7d5a0c}.rs .es.C{color:var(--ver)}.rs .es.X{color:#9b2613}
+.rs .bs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.rs .bs .b{flex:1 1 0;padding:8px 14px;font-size:17px}@media(max-width:560px){.rs .bs [data-e],.rs .bs [data-v=wa],.rs .bs [href*="wa.me"]{flex-basis:100%}}.rs.X .h,.rs.X b{opacity:.55;text-decoration:line-through}
+.na{background:#fff;border-radius:10px;padding:26px 20px;margin-bottom:30px}.na b{display:block;font-size:21px}
+.ce{border-top:2px solid var(--oro);padding-top:20px}.ce p{color:var(--mut);margin:4px 0 14px}.ce form{grid-template-columns:1fr auto;gap:10px;align-items:end}.ce li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--borde);font-weight:600}.ce li button{border:0;background:none;color:var(--ver);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+dialog{width:min(440px,calc(100vw - 32px));border:0;border-radius:12px;padding:24px 22px;color:var(--tinta);box-shadow:0 30px 70px #0007}dialog::backdrop{background:#0b1f15b3}dialog h2{font-size:24px}dialog p{margin-top:8px;color:var(--mut)}dialog blockquote{margin:16px 0 0;padding:14px 16px;border-radius:4px 14px 14px 14px;background:var(--verc);line-height:1.45;overflow-wrap:anywhere}dialog .b{width:100%;margin-top:20px}
+.fuera{padding-top:40px}.fuera p{margin-top:12px;font-size:20px;max-width:34ch}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><span class="oval" aria-hidden="true">JM</span><b>Panel del restaurante</b><a href="../" id="web">Ver la web</a></div></header>
+<div class="modo" id="modo" hidden><div class="w"><span id="modot"></span><button type="button" id="cero">Reiniciar</button></div></div>
+<main class="w">
+<section class="fuera" id="fuera" hidden><h1>Abre tu enlace</h1><p>Para entrar, pulsa el enlace que recibiste por correo. Solo hace falta la primera vez en cada móvil.</p></section>
+<div id="todo" hidden>
+<div class="tabs" role="tablist" aria-label="Panel"><button type="button" role="tab" id="t0" aria-controls="s0" aria-selected="true">Menú</button><button type="button" role="tab" id="t1" aria-controls="s1" aria-selected="false" tabindex="-1">Reservas<i id="pend" hidden></i></button></div>
+<div class="av" id="av" role="status"></div>
+<section id="s0" role="tabpanel" aria-labelledby="t0"><h1 id="tit"></h1><p class="est" id="est"></p>
+<form id="fm"><label id="antl" hidden>Empezar con un menú anterior<select id="ant"></select></label>
+<label><span>Primeros <small>un plato por línea</small></span><textarea id="primeros" rows="5"></textarea></label>
+<label><span>Segundos <small>un plato por línea</small></span><textarea id="segundos" rows="5"></textarea></label>
+<label><span>Postres <small>uno por línea</small></span><textarea id="postres" rows="4"></textarea></label>
+<div class="dos"><label>En el restaurante<span class="pre"><input id="sala" inputmode="decimal" autocomplete="off"></span></label><label>Para llevar<span class="pre"><input id="llevar" inputmode="decimal" autocomplete="off"></span></label></div>
+<div class="pub"><div class="w"><button class="b" type="submit" id="pub">Publicar el menú de hoy</button></div></div></form></section>
+<section id="s1" role="tabpanel" aria-labelledby="t1" hidden><h1 class="vh">Reservas</h1><div id="lista"></div>
+<div class="ce"><h2>Días sin reservas</h2><p>Vacaciones, festivos o un día completo. La web deja de ofrecerlos.</p><form id="fc"><label>Día<input type="date" id="dc" required></label><button class="b" type="submit">Cerrar día</button></form><ul id="cerr"></ul></div></section>
+</div></main>
+<dialog id="vp" aria-labelledby="vpt"><h2 id="vpt"></h2><p id="vpa"></p><blockquote id="vpm"></blockquote><p id="vpn"></p><a class="b" id="vpg" target="_blank" rel="noopener" hidden></a><button type="button" class="b" id="vpx">Cerrar</button></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+/* hora de Valencia, esté donde esté quien mira la web */
+const mad=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid',hourCycle:'h23'}));
+const FES=['01-01','01-06','03-19','05-01','08-15','10-09','10-12','11-01','12-06','12-08','12-25'];
+const ahora=mad(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
+const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,May=s=>s[0].toUpperCase()+s.slice(1);
+const eur=v=>v.toFixed(2).replace('.',',')+' €',hh=h=>`${Math.floor(h)%24}:${p2(Math.round(h%1*60))}`;
+/* H: 7 días desde lunes; cada día es una lista de tramos [abre,cierra] (cierra puede pasar de 24) */
+const estado=H=>{const ay=H[(dsem+6)%7];for(const[,b]of ay)if(b>24&&horaN<b-24)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
+ for(const[a,b]of H[dsem])if(horaN>=a&&horaN<b)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
+ for(const[a]of H[dsem])if(horaN<a)return{ab:false,t:`Abre hoy a las ${hh(a)}`};
+ for(let i=1;i<8;i++){const d=H[(dsem+i)%7];if(d.length)return{ab:false,t:`Cerrado. Abre ${i===1?'mañana':'el '+DIAS[((dsem+i)%7+1)%7]} a las ${hh(d[0][0])}`}}return{ab:false,t:'Cerrado'}};
+const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado',D=i=>DIAS[(i+1)%7],fila=(n,t,c)=>`<tr${c?' class="hoy"':''}><td>${n}</td><td>${t}</td></tr>`;let o='';
+ if(el.classList.contains('junto')){o=fila('Hoy, '+D(dsem),f(H[dsem]),1);for(let i=0;i<7;){let j=i;while(j<6&&f(H[j+1])===f(H[i]))j++;o+=fila(May(D(i))+(j>i?(j===i+1?' y ':' a ')+D(j):''),f(H[i]));i=j+1}}
+ else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
+const calla=f=>{const o=f.querySelector('.ok');if(o)o.style.display='none'};
+const enviado=(f,txt)=>{f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});f.addEventListener('input',()=>calla(f))};
+/* primer y último día que se pueden elegir. Solo se tocan si cambian: reescribirlos borra la fecha a medio teclear */
+const tope=(e,a,b)=>{if(e.min!==a)e.min=a;if(b&&e.max!==b)e.max=b};
+/* un nombre lleva alguna letra; un teléfono, nueve cifras de aquí o el prefijo de otro país. telN lo devuelve limpio (+34600123123) o vacío */
+const nomOk=s=>/\p{L}/u.test(s),telN=s=>{s=s.trim();if(!/^(\+|00)?[\d\s().\-]+$/.test(s))return'';const c=s.replace(/\(0\)/,'').replace(/[\s().\-]/g,'').replace(/^00/,'+').replace(/^(?=34[6-9]\d{8}$)/,'+').replace(/^(?=[6-9]\d{8}$)/,'+34');return(/^\+34/.test(c)?/^\+34[6-9]\d{8}$/:/^\+[1-9]\d{7,14}$/).test(c)?c:''};
+/* comprueba el formulario al enviarlo: cada fallo se explica junto a su campo, en el idioma de la página, y no se borra nada. R: {campo: valor => aviso} */
+const valida=(f,R={})=>{f.noValidate=true;const G={nombre:v=>nomOk(v)?'':'Escribe tu nombre.',tel:v=>telN(v)?'':'Escribe un teléfono completo: nueve cifras, o con el prefijo si es de otro país.',...R};
+const fallo=e=>{const m=G[e.id]&&G[e.id](e.value),v=e.validity;if(m)return m;if(!e.willValidate||v.valid)return'';if(v.customError)return e.validationMessage;if(e.type==='date'){if(v.rangeUnderflow)return`Elige un día a partir del ${fecha(e.min)}.`;if(v.rangeOverflow)return`Elige un día hasta el ${fecha(e.max)}.`;return'Elige un día.'}return e.tagName==='SELECT'?'Elige una hora.':'Falta este dato.'};
+const mira=e=>{const m=fallo(e);let s=$('e-'+e.id);if(!m){s&&s.remove();e.removeAttribute('aria-invalid');return true}if(!s){s=document.createElement('small');s.className='err';s.id='e-'+e.id;(e.closest('label')||e.parentElement).append(s)}s.textContent=m;e.setAttribute('aria-invalid','true');return false};
+const campos=()=>[...f.elements].filter(e=>e.id&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName));
+f.addEventListener('submit',e=>{const mal=campos().filter(x=>!mira(x));if(!mal.length)return;e.preventDefault();e.stopImmediatePropagation();calla(f);mal[0].focus()},true);
+for(const t of['input','change'])f.addEventListener(t,()=>campos().forEach(x=>x.hasAttribute('aria-invalid')&&mira(x)));return i=>mira($(i))};
+const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
+/* horas de una lista que valen ese día: dentro de un turno, «fin» horas antes de cerrar y «ya» horas después de ahora */
+const nh=t=>{const[h,m]=t.split(':');return +h+m/60},validas=(T,v,H,fin,ya)=>{const n=mad(),y=v===iso(n)?n.getHours()+n.getMinutes()/60+ya:-1,R=H[(new Date(v+'T12:00').getDay()+6)%7];return T.filter(t=>R.some(([a,b])=>nh(t)>=a&&nh(t)<=b-fin)&&nh(t)>=y)};
+const alVolver=f=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)f()});
+/* día y hora: la lista solo ofrece las horas de ese día; si la elegida deja de valer, se pide otra */
+const porHorario=(D,S,H,{fin=.5,ya=.5}={})=>{const T=[...S.options].map(o=>o.value);S.required=true;
+const pon=()=>{const v=D.value,L=v?validas(T,v,H,fin,ya):T,a=S.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;S.innerHTML=(L.includes(a)?'':'<option value="">Elige hora</option>')+L.map(t=>`<option>${t}</option>`).join('');S.value=L.includes(a)?a:'';D.setCustomValidity(c?'Ese día está cerrado. Elige otro.':L.length?'':'Para ese día ya no quedan horas. Elige otro.')};
+D.min=iso(ahora);D.addEventListener('change',()=>{pon();if(!D.validity.valid)D.reportValidity()});alVolver(pon);pon();return pon};
+/* sin selector de día: se ofrece el primer día con horas y la etiqueta dice cuál es */
+const proximo=(S,H,E,txt,{fin=.5,ya=.5,pronto}={})=>{const T=[...S.options].map(o=>o.value);const pon=()=>{const a=S.value;for(let i=0;i<8;i++){const d=mad();d.setDate(d.getDate()+i);const L=validas(T,iso(d),H,fin,ya);if(!L.length)continue;const y=!i&&pronto&&estado(H).ab;S.innerHTML=(y?`<option>${pronto}</option>`:'')+L.map(t=>`<option>${t}</option>`).join('');S.value=y&&(a===pronto||!L.includes(a))?pronto:L.includes(a)?a:L[0];S.dataset.dia=i===0?'hoy':i===1?'mañana':'el '+DIAS[d.getDay()];E.textContent=txt(S.dataset.dia);return}};alVolver(pon);pon()};
+const fecha=v=>v?v.split('-').reverse().join('/'):'';
+/* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
+const bajada=(H,E,pinta,monta,quita)=>{const mq=matchMedia('(prefers-reduced-motion:reduce)');let on=false,obj=0,act=-1,raf=0,t0=0;
+const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
+const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
+const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q){cancelAnimationFrame(raf);raf=0;quita()}}if(on)monta();lee()};
+addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
+/* fotos que no se ven al entrar: se piden cuando la página ya ha cargado */
+const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,{once:true});
+cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
+/* botón que enseña u oculta los alérgenos de una lista */
+const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
+/* Menú y reservas. Modos: muestra (todo se queda en este móvil), prueba (Google de verdad, sin avisar al local) y real. */
+const CX={"id": "jm-pruebas", "modo": "prueba", "url": "", "nombre": "Restaurante JM (pruebas)", "tel": "000 00 00 00", "caben": 24, "grupo": 20, "antes": 60, "vista": 60, "turnos": {"Comida": ["13:00", "13:30", "14:00", "14:30", "15:00", "15:30"], "Almuerzo": ["9:00", "9:30", "10:00", "10:30", "11:00", "11:30"]}, "semana": [["Comida", "Almuerzo"], ["Comida", "Almuerzo"], ["Comida", "Almuerzo"], ["Comida", "Almuerzo"], ["Comida", "Almuerzo"], ["Almuerzo"], []]},FALLO={datos:'Falta algún dato o no es correcto. Revísalo, por favor.',telefono:'Ese teléfono no parece correcto. Revísalo, por favor.',grupo:'Para un grupo tan grande, llámanos y lo preparamos.',cerrado:'Ese día no abrimos para eso. Elige otro.',tarde:'Esa hora ya no se puede pedir por aquí: hace falta una hora de antelación. Elige otra o llámanos.',lejos:'Aún no cogemos reservas para esa fecha.',lleno:'A esa hora ya no queda sitio. Prueba con otra.',muchas:'Ahora mismo no podemos coger más reservas por aquí. Llámanos, por favor.',robot:'No hemos podido enviarla desde este navegador. Llámanos, por favor.',cambio:'Esta reserva acaba de cambiar. Mira cómo está ahora.',menu:'Escribe al menos un primero, un segundo y el precio.',guardar:'Este navegador no ha podido guardarlo. No se ha perdido lo que has escrito: vuelve a probar.',clave:'clave',fallo:'No hemos podido conectar.',sinurl:'Esta versión todavía no está conectada a Google.'};
+const CAJA=CX.id+'-muestra',mira=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},
+/* guarda y comprueba que ha quedado guardado: sin eso no se dice que sí */
+mete=(k,v)=>{const s=JSON.stringify(v);try{localStorage.setItem(k,s);return localStorage.getItem(k)===s}catch{return false}},quita=k=>{try{localStorage.removeItem(k);return localStorage.getItem(k)===null}catch{return false}};
+/* precio positivo, con coma o punto y hasta dos decimales: devuelve «17.50», o vacío si no lo es */
+const precio=s=>{const m=String(s??'').replace(/[€\s]/g,'').replace(',','.');return/^\d{1,3}(\.\d{1,2})?$/.test(m)&&+m>0?m:''};
+const minu=h=>{const[a,b]=h.split(':');return a*60+ +b};
+/* ¿ya no se llega a esa hora? El margen se cuenta con los segundos, igual que en Google: a las 12:00:00 aún se pide para las 13:00; a las 12:00:01, no */
+const tarde=(dia,h)=>{const n=mad(),hoy=iso(n);return dia<hoy||dia===hoy&&minu(h)*60<n.getHours()*3600+n.getMinutes()*60+n.getSeconds()+CX.antes*60};
+const mas=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return iso(x)};
+/* en modo muestra hace de Google, con lo guardado en este móvil */
+const muestra=d=>{const hoy=iso(mad()),B=mira(CAJA,{menus:[],reservas:[],cierres:[]}),no=(e,m)=>({ok:false,error:e,...m});B.reservas=B.reservas.filter(r=>r.dia>=hoy);const viva=r=>r.estado!=='Cancelada',caben=(dia,hora)=>CX.caben-B.reservas.filter(r=>viva(r)&&r.dia===dia&&r.hora===hora).reduce((s,r)=>s+r.personas,0);
+const panel=()=>({ok:true,hoy,menus:B.menus,cierres:B.cierres,reservas:B.reservas});
+if(!d){const quedan={};for(const r of B.reservas)if(viva(r))(quedan[r.dia]??={})[r.hora]=caben(r.dia,r.hora);return{ok:true,hoy,menu:B.menus[0]||null,cierres:B.cierres,quedan}}
+if(d.accion==='panel')return panel();
+const dice=r=>({ok:true,recibida:viva(r),reserva:{estado:r.estado,dia:r.dia,hora:r.hora,para:r.para,personas:r.personas}});
+if(d.accion==='reservar'){const ya=B.reservas.find(r=>r.id===d.id);if(ya)return dice(ya);const q=caben(d.dia,d.hora),k=(new Date(d.dia+'T12:00').getDay()+6)%7;
+if(!/^\d{4}-\d\d-\d\d$/.test(d.dia)||!Number.isInteger(d.personas)||d.personas<1||!nomOk(d.nombre))return no('datos');if(!telN(d.telefono))return no('telefono');if(d.personas>CX.grupo)return no('grupo');
+if(!CX.semana[k].includes(d.para)||B.cierres.includes(d.dia))return no('cerrado');if(!CX.turnos[d.para].includes(d.hora))return no('datos');
+if(tarde(d.dia,d.hora))return no('tarde');if(d.dia>mas(hoy,CX.vista))return no('lejos');if(q<d.personas)return no('lleno',{quedan:Math.max(0,q)});
+B.reservas.push({id:d.id,dia:d.dia,hora:d.hora,para:d.para,personas:d.personas,nombre:d.nombre,telefono:d.telefono,comentarios:d.comentarios,estado:'Pendiente'});return mete(CAJA,B)?dice(B.reservas.at(-1)):no('guardar')}
+if(d.accion==='menu'){if(!d.menu.primeros.length||!d.menu.segundos.length||!precio(d.menu.sala)||d.menu.llevar&&!precio(d.menu.llevar))return no('menu');B.menus=[{...d.menu,fecha:hoy,publicado:new Date().toISOString()},...B.menus.filter(m=>m.fecha!==hoy)].slice(0,15)}
+if(d.accion==='estado'){const r=B.reservas.find(r=>r.id===d.id);if(!r)return no('datos');r.estado=d.estado}
+if(d.accion==='cierre')B.cierres=[...B.cierres.filter(x=>x!==d.dia),...(d.cerrado?[d.dia]:[])].sort();
+return mete(CAJA,B)?panel():no('guardar')};
+const pide=async d=>{if(CX.modo==='muestra')return muestra(d);if(!CX.url)return{ok:false,error:'sinurl'};const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(CX.url,d?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:c.signal}:{signal:c.signal});return await r.json()}catch{return{ok:false,error:'fallo'}}finally{clearTimeout(t)}};
+const EJ={primeros:["Meloso de costillas","Crema de guisantes","Ensalada César","Tallarines a la marinera"],segundos:["Revuelto de bacalao y espárragos","Pechuga de pollo rebozada con salsa de setas","Calamarcitos con ajos tiernos","Chuleta de pierna de cordero a la brasa"],postres:["Piña natural","Helado de contesa","Pan de calatrava","Flan de frutas"],sala:"14",llevar:"13"};
+const BOR=CX.id+'-borrador',CLA=CX.id+'-clave',LI=['primeros','segundos','postres'],PR=['sala','llevar'],esM=CX.modo==='muestra',real=CX.modo==='real';
+const diaL=v=>{const d=new Date(v+'T12:00');return`${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`},pers=n=>`${n} persona${n===1?'':'s'}`,mins=minu;
+let D=null,clave='';
+if(!esM){const h=location.hash.slice(1);if(/^\w{40,}$/.test(h)){try{localStorage.setItem(CLA,h)}catch{}clave=h;history.replaceState(null,'',location.pathname)}else try{clave=localStorage.getItem(CLA)||''}catch{}}
+const avisa=(t,mal)=>{const a=$('av');a.textContent=t;a.className='av'+(t?' si':'')+(mal?' mal':'');if(t)a.scrollIntoView({block:'nearest'})};
+const viva=r=>r.estado!=='Cancelada'&&r.estado!=='Cambiada';
+const manda=async d=>{const r=await pide({...d,clave});if(r.error==='clave'){try{localStorage.removeItem(CLA)}catch{}clave='';$('todo').hidden=true;$('fuera').hidden=false;return null}if(!r.ok){avisa(r.error==='fallo'?'No hay conexión. No se ha guardado: vuelve a probar.':FALLO[r.error]||FALLO.fallo,1);if(r.error==='cambio')carga();return null}D=r;return r};
+/* --- menú --- */
+const lee=()=>Object.fromEntries([...LI.map(k=>[k,$(k).value.split('\n').map(x=>x.replace(/^[\s\-•*·]+/,'').trim()).filter(Boolean)]),...PR.map(k=>[k,$(k).value.trim()])]);
+const crece=t=>{if(CSS.supports('field-sizing','content'))return;t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};
+const pon=m=>{for(const k of LI){$(k).value=(m[k]||[]).join('\n');crece($(k))}for(const k of PR)$(k).value=String(m[k]||'').replace('.',',')};
+const hora=t=>{const d=new Date(t);return`${d.getHours()}:${p2(d.getMinutes())}`};
+const pintaMenu=ini=>{const h=D.menus.find(m=>m.fecha===D.hoy),v=D.menus.filter(m=>m.fecha!==D.hoy);$('tit').textContent='Menú del '+diaL(D.hoy);
+$('est').textContent=h?`Publicado hoy a las ${hora(h.publicado)}. Puedes corregirlo cuando quieras.`:esM&&!v.length?'Estos platos son de ejemplo. Cámbialos y pulsa Publicar.':'El de hoy todavía no está publicado.';
+$('pub').textContent=h?'Guardar los cambios':'Publicar el menú de hoy';
+$('antl').hidden=!v.length;$('ant').innerHTML='<option value="">Elegir</option>'+v.map(m=>`<option value="${m.fecha}">${May(diaL(m.fecha))}: ${esc(m.primeros[0]||'')}</option>`).join('');
+if(ini){const b=mira(BOR,null);if(b&&b.dia===D.hoy)pon(b.m);else if(h)pon(h);else if(esM&&!v.length)pon(EJ);else pon({sala:v[0]?.sala,llevar:v[0]?.llevar})}};
+$('fm').oninput=e=>{if(LI.includes(e.target.id))crece(e.target);if(e.target.id!=='ant')mete(BOR,{dia:D.hoy,m:lee()})};
+$('ant').onchange=e=>{const m=D.menus.find(m=>m.fecha===e.target.value);if(m){pon(m);mete(BOR,{dia:D.hoy,m:lee()})}};
+const pla=v=>/\p{L}/u.test(v)?'':'Escribe al menos un plato.';valida($('fm'),{primeros:pla,segundos:pla,sala:v=>precio(v)?'':'Escribe el precio con números, por ejemplo 14 o 14,50.',llevar:v=>!v.trim()||precio(v)?'':'Escribe el precio con números, por ejemplo 13 o 13,50, o déjalo vacío.'});
+$('fm').addEventListener('submit',async e=>{e.preventDefault();const m=lee();for(const k of PR)m[k]=precio(m[k]);
+const b=$('pub'),t=b.textContent;b.disabled=true;b.textContent='Publicando…';const r=await manda({accion:'menu',menu:m});b.disabled=false;b.textContent=t;if(r){quita(BOR);pintaMenu();avisa(esM?'Publicado. Ya se ve en la web de muestra, en este navegador.':'Publicado. Ya se ve en la web.')}});
+/* --- reservas --- */
+const wa=(r,t)=>{const n=telN(r.telefono).slice(1);if(!n||/^34[89]/.test(n))return'';return`https://wa.me/${n}?text=${encodeURIComponent((CX.modo==='real'?'':'(Prueba) ')+t)}`};
+const frase=r=>`${pers(r.personas)}, ${diaL(r.dia)} a las ${r.hora}`;
+const texto=r=>r.estado==='Cancelada'?`Hola, ${r.nombre}. Sentimos no poder atender tu reserva de ${frase(r)}. Llámanos al ${CX.tel} y buscamos otra hora.`:`Hola, ${r.nombre}. Tu mesa en ${CX.nombre} está confirmada: ${frase(r)}. Si no puedes venir, avísanos por aquí.`;
+/* en la muestra, avisar y llamar solo enseñan lo que pasaría: ni salen de la página ni cambian la reserva. En la de pruebas se pregunta antes, porque el número inventado puede ser de alguien */
+const previa=(r,q)=>{const w=q==='wa';$('vpt').textContent=w?'Así le llegaría el aviso':'Llamar al cliente';$('vpa').textContent=`Para ${r.nombre}, ${r.telefono}`;$('vpm').hidden=!w;$('vpm').textContent=w?texto(r):'';$('vpn').textContent=w?'En la web real se abre WhatsApp con este mensaje escrito y lo envías tú. Aquí no se envía nada.':'En la web real, este botón marca el número. Aquí no llama.';if(!esM){$('vpn').textContent=`Ojo: ${w?'se abre un chat de verdad con ese número':'se llama de verdad a ese número'}. Sigue solo si es tuyo o tienes permiso.`;$('vpg').textContent=w?'Abrir WhatsApp':'Llamar';$('vpg').href=w?wa(r,texto(r)):'tel:'+telN(r.telefono)}$('vpg').hidden=esM;$('vpx').className=esM?'b':'b c';$('vp').showModal()};$('vpx').onclick=$('vpg').onclick=()=>$('vp').close();
+const carta=r=>{const E={Pendiente:['P','Sin confirmar'],Confirmada:['C','Confirmada'],Cancelada:['X','Cancelada'],Cambiada:['X','El cliente la cambió por otra']}[r.estado],w=r.estado!=='Pendiente'&&r.estado!=='Cambiada'&&wa(r,texto(r));
+return`<article class="rs ${E[0]}" data-id="${esc(r.id)}"><span class="h">${esc(r.hora)}</span><b>${esc(r.nombre)}, ${pers(r.personas)}</b><p><span class="es ${E[0]}">${E[1]}</span>, ${esc(r.para.toLowerCase())}</p>${r.comentarios?`<p class="co">${esc(r.comentarios)}</p>`:''}<div class="bs">${r.estado==='Pendiente'?`<button type="button" class="b" data-e="Confirmada">Confirmar reserva</button>`:''}${w?(!real?`<button type="button" class="b" data-v="wa">Avisar al cliente</button>`:`<a class="b" href="${w}" target="_blank" rel="noopener">Avisar al cliente</a>`):''}${!real?`<button type="button" class="b c" data-v="tel">Llamar</button>`:`<a class="b c" href="tel:${esc(telN(r.telefono)||r.telefono.replace(/[^\d+]/g,''))}">Llamar</a>`}${viva(r)?'<button type="button" class="b r" data-x>Cancelar</button>':''}</div></article>`};
+const pintaRes=()=>{const R=[...D.reservas].sort((a,b)=>a.dia<b.dia?-1:a.dia>b.dia?1:mins(a.hora)-mins(b.hora)),P=R.filter(r=>r.estado==='Pendiente').length,ds=[...new Set(R.map(r=>r.dia))];$('pend').hidden=!P;$('pend').textContent=P;$('pend').setAttribute('aria-label',P+' sin confirmar');
+$('lista').innerHTML=ds.map(d=>{const l=R.filter(r=>r.dia===d),v=l.filter(viva);return`<section class="dia"><h2>${d===D.hoy?'Hoy, ':d===mas(D.hoy,1)?'Mañana, ':''}${d===D.hoy||d===mas(D.hoy,1)?diaL(d):May(diaL(d))}</h2><p>${v.length} reserva${v.length===1?'':'s'}, ${pers(v.reduce((s,r)=>s+r.personas,0))}</p>${l.map(carta).join('')}</section>`}).join('')||`<div class="na"><b>Todavía no hay reservas</b><p>Cuando alguien reserve en la web, aparecerá aquí.</p></div>`;
+$('dc').min=D.hoy;$('cerr').innerHTML=D.cierres.map(d=>`<li>${May(diaL(d))}<button type="button" data-d="${d}">Volver a abrir</button></li>`).join('')};
+$('lista').onclick=async e=>{const b=e.target.closest('[data-e],[data-x],[data-v]');if(!b)return;const id=b.closest('.rs').dataset.id;if(b.dataset.v){previa(D.reservas.find(r=>r.id===id),b.dataset.v);return}
+if(b.matches('[data-x]')&&!b.classList.contains('ya')){b.classList.add('ya');b.textContent='Sí, cancelar';setTimeout(()=>{if(b.isConnected&&!b.disabled){b.classList.remove('ya');b.textContent='Cancelar'}},5000);return}
+b.disabled=true;if(await manda({accion:'estado',id,estado:b.dataset.e||'Cancelada'})){avisa('');pintaRes();document.querySelector(`.rs[data-id="${CSS.escape(id)}"] .bs>*`)?.focus({preventScroll:true})}else b.disabled=false};
+$('fc').onsubmit=async e=>{e.preventDefault();const d=$('dc').value,n=D.reservas.filter(r=>r.dia===d&&viva(r)).length;if(await manda({accion:'cierre',dia:d,cerrado:true})){$('dc').value='';pintaRes();avisa(n?`Día cerrado. Ojo: ya había ${n} reserva${n===1?'':'s'} ese día. Avisa a los clientes.`:'Día cerrado. La web ya no lo ofrece.')}};
+$('cerr').onclick=async e=>{const b=e.target.closest('[data-d]');if(b&&await manda({accion:'cierre',dia:b.dataset.d,cerrado:false})){pintaRes();avisa('Día abierto otra vez.')}};
+/* --- pestañas y arranque --- */
+const T=[$('t0'),$('t1')],abre=i=>{T.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$('s'+j).hidden=i!==j});avisa('');if(!i)LI.forEach(k=>crece($(k)));scrollTo(0,0)};T.forEach((t,i)=>{t.onclick=()=>abre(i);t.onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){abre(1-i);T[1-i].focus()}}});
+const carga=async ini=>{if(!esM&&!clave){$('fuera').hidden=false;return}const dia=D?.hoy;if(ini&&!esM){$('todo').hidden=true}const r=await manda({accion:'panel'});if(!r){if(ini&&clave){$('todo').hidden=false;$('s0').hidden=true;$('tit').textContent=''}return}if(ini)$('s0').hidden=false;$('todo').hidden=false;pintaMenu(ini||dia!==r.hoy);if(!document.querySelector('.rs .ya'))pintaRes()};
+$('modo').hidden=CX.modo==='real';$('modot').textContent=esM?'Muestra: funciona solo en este navegador. Desde otro móvil no se ve.':'Prueba: el restaurante no recibe estas reservas';$('cero').hidden=!esM;$('cero').onclick=()=>{if(!(quita(BOR)&quita(CAJA))){avisa('Este navegador no ha podido borrarlo. Todo sigue como estaba: vuelve a probar.',1);return}D=null;carga(true);avisa('Listo, todo como al principio.')};
+if(!esM&&!clave)$('todo').hidden=true;carga(true).then(()=>{if(location.search==='?reservas')abre(1)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D)carga()});addEventListener('storage',e=>{if(esM&&(!e.key||e.key===CAJA))carga()});setInterval(()=>{if(!document.hidden&&D&&!esM)carga()},60000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pruebas · Restaurante JM</title>
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<meta name="description" content="Menú del día, almuerzos y reservas en Monteolivete, València.">
+<link rel="preload" href="fuentes/playfair-display-61a963.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/source-sans-3-48884e.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face {font-family: 'Pinyon Script';font-style: normal;font-weight: 400;font-display: swap;src: url(fuentes/pinyon-script-9a3ba6.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Playfair Display';font-style: normal;font-weight: 500;font-display: swap;src: url(fuentes/playfair-display-61a963.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Playfair Display';font-style: normal;font-weight: 600;font-display: swap;src: url(fuentes/playfair-display-61a963.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Playfair Display';font-style: normal;font-weight: 700;font-display: swap;src: url(fuentes/playfair-display-61a963.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Source Sans 3';font-style: normal;font-weight: 400;font-display: swap;src: url(fuentes/source-sans-3-48884e.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Source Sans 3';font-style: normal;font-weight: 600;font-display: swap;src: url(fuentes/source-sans-3-48884e.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Source Sans 3';font-style: normal;font-weight: 700;font-display: swap;src: url(fuentes/source-sans-3-48884e.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0;min-width:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+/* al tocar: responde al dedo, sin destello gris ni zoom por tocar dos veces seguidas */
+a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,.b,.cta{-webkit-user-select:none;user-select:none}
+.b,.cta,button{transition:scale .16s cubic-bezier(.23,1,.32,1)}.b:active,.cta:active,button:not(:disabled):active{scale:.97}
+a{color:inherit}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.w{width:min(1240px,100% - 2*clamp(18px,4.5vw,60px));margin-inline:auto}
+:focus-visible,::-webkit-calendar-picker-indicator:focus-visible{outline:3px solid var(--foco,#1240e0);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:grid;gap:6px;min-width:0;font-weight:600;font-size:15px}
+input,select,textarea{width:100%;min-width:0;min-height:52px;padding:10px 14px;background:#fff;border:1.5px solid var(--borde,#0003);border-radius:var(--rc,8px);font-weight:400;font-size:17px}
+textarea{min-height:96px;resize:vertical}
+.fila{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+form{display:grid;gap:14px}
+.ok{display:none;padding:14px 16px;border-radius:var(--rc,8px);background:var(--okbg,#e6f6ea);color:#103d1f;font-size:16px}
+form label{align-content:start}@media(max-width:480px){form input[type=date],form select{padding-inline:11px 6px;font-size:16px;letter-spacing:-.01em}}.err{display:block;font-weight:600;font-size:15.5px;line-height:1.35;color:var(--err,#a3180c)}[aria-invalid=true]{border-color:var(--err,#a3180c);box-shadow:0 0 0 1px var(--err,#a3180c)}
+.b{text-align:center;line-height:1.2}
+table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px solid var(--borde,#0002);vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pitch{font-size:14px;line-height:1.4}.pitch .w{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;padding-block:9px}
+.fej{position:absolute;right:10px;bottom:10px;background:#fff;color:#1a1a1a;font:500 12.5px/1.3 system-ui,sans-serif;padding:5px 9px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* menú lateral */
+.sm-btn{display:none;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:var(--rc,8px);background:var(--smb,#0001);color:inherit;font-weight:600;font-size:16px}
+.sm-btn svg{width:20px;height:20px}
+header nav a,.logo,.sm-btn{white-space:nowrap}
+header nav a.lang.lang{display:inline-grid!important;place-items:center;min-width:46px;min-height:46px;border-radius:var(--rc,8px);box-shadow:inset 0 0 0 1.5px var(--borde,#0003);font-weight:700;font-size:16px;text-decoration:none}
+@media(max-width:480px){.sm-btn{padding:0 13px;font-size:0;gap:0}.sm-btn svg{width:24px;height:24px}}
+@media(max-width:860px){.sm-btn{display:inline-flex}header nav a:not(.cta){display:none!important}}
+@media(max-width:369px){header nav .cta{display:none!important}}
+.sm-veil{position:fixed;inset:0;background:#0006;opacity:0;pointer-events:none;transition:opacity .25s;z-index:1000}
+.sm-panel{position:fixed;inset:0 0 0 auto;width:min(84vw,350px);background:var(--smp,#fff);color:var(--smi,#141414);z-index:1001;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.sm-open .sm-veil{opacity:1;pointer-events:auto}.sm-open .sm-panel{transform:none;visibility:visible}
+.sm-head{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 14px 24px;font-weight:700;font-size:18px}
+.sm-x{width:46px;height:46px;border:0;border-radius:var(--rc,8px);background:#0001;font-size:26px;line-height:1}
+.sm-links{display:flex;flex-direction:column;padding:4px 0;overflow:auto}
+.sm-links a{padding:14px 24px;text-decoration:none;font-size:21px;font-weight:600;border-top:1px solid #0000001a}
+.sm-cta{margin:18px 24px;display:grid;place-items:center;min-height:54px;border-radius:var(--rc,8px);background:var(--smc,#141414);color:var(--smct,#fff);font-weight:700;font-size:18px;text-decoration:none}
+body{overflow-x:clip}
+/* botones fijos en el móvil */
+.fija{display:none}
+@media(max-width:860px) and (min-height:480px){
+.fija{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:9px clamp(14px,4vw,40px) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--borde,#0002),0 -10px 24px -14px #0005;transition:transform .25s,visibility .25s}html:has(.fija){scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.fija .b{min-height:56px;padding:0 10px;font-size:18px}.fija .b.c{box-shadow:inset 0 0 0 2px currentColor}.fija.no{transform:translateY(110%);visibility:hidden}
+body:has(.fija) header nav .cta{display:none!important}body:has(.fija) footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}}
+/* menos cosas en el móvil: lo que ya está en los botones fijos no se repite, y las listas largas se despliegan */
+.pitch .co,.vermas{display:none}
+@media(max-width:860px){.pitch .lg{display:none}.pitch .co{display:inline}.pitch{font-size:13px}.pitch .w{padding-block:7px}.pitch span{gap:0}}
+@media(max-width:860px) and (min-height:480px){body:has(.fija) .dup{display:none!important}}
+@media(max-width:680px){.corta3:not(.abierta)>:nth-child(n+4),.corta4:not(.abierta)>:nth-child(n+5){display:none!important}
+.vermas{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:var(--rc,8px);background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}.vermas[hidden]{display:none}}
+@media(max-width:380px){.pitch{font-size:12px}}
+/* alérgenos: ocultos hasta que se piden */
+.alb{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;margin-top:16px;border:0;border-radius:var(--rc,8px);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600;font-size:16px}
+.al{display:none;font-size:15px;line-height:1.4;font-weight:600;grid-column:1/-1}.ver-al .al{display:block}.aln{font-size:15px;line-height:1.45;margin-top:10px}.aln[hidden]{display:none}
+.mc summary{display:inline-block;font-weight:600;color:var(--ver);padding:9px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.mc label{margin-top:6px}
+.tr{position:absolute;left:-9999px}.ok.mal{background:#fde9e4;color:#7a1c0c}.ok a{font-weight:700}.ok .ac{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.ok .ac .b{flex:1 1 auto;padding:10px 16px;font-size:17px}.pv{font-size:15.5px;color:var(--mut)}
+:root{color-scheme:light;--hh:84px;--ver:#1c6a45;--vero:#124a30;--verc:#dcefe2;--oro:#c1912c;--oroo:#7d5a0c;--tinta:#142e20;--mut:#4c6656;--foco:#7d5a0c;--borde:#1c6a4533;--rc:3px;--smp:#dcefe2;--smi:#142e20;--smc:#1c6a45}
+body{font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;color:var(--tinta);background:#fff}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.012em}h2{font-size:clamp(34px,4.6vw,60px)}
+.sc{font-family:"Pinyon Script",cursive;letter-spacing:0;line-height:1}
+.b{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border:0;border-radius:3px;background:var(--ver);color:#fff;font-weight:700;text-decoration:none}@media(hover:hover){.b:hover{background:var(--vero)}}.b.c{background:#fff;color:var(--ver);box-shadow:inset 0 0 0 2px var(--ver)}
+.pitch{background:var(--oro);color:#241a02}
+header{background:#fff;position:sticky;top:0;z-index:20}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:var(--hh)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.oval{display:grid;place-items:center;width:78px;height:48px;border-radius:50%;background:var(--ver);color:#fff;font:700 24px "Playfair Display",serif;box-shadow:inset 0 0 0 3px var(--ver),inset 0 0 0 5px #f0d48a}
+.logo .sc{font-size:36px;color:var(--ver)}
+nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}@media(hover:hover){nav a:not(.cta):hover{color:var(--ver);text-decoration:underline;text-underline-offset:7px}}nav .cta{min-height:48px;padding:0 22px}@media(max-width:1000px){nav{gap:17px}nav .cta{padding:0 18px}}
+html{scroll-padding-top:calc(var(--hh) - 1px)}
+.hero{--g:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2));background:var(--verc);position:relative}
+.esc{display:grid;grid-template-columns:46% 1fr;position:relative;overflow:clip;min-height:clamp(480px,calc(100svh - var(--hh) - 86px),900px)}
+.txt{padding:clamp(28px,4vw,56px) clamp(18px,2.4vw,36px) clamp(28px,4vw,56px) var(--g);align-self:center}
+.hero h1{font-size:clamp(45px,min(6.5vw,12.4svh),98px);line-height:.98;color:var(--vero);max-width:9.5ch}
+.hero .t p{font-size:clamp(18.5px,1.6vw,22px);line-height:1.45;margin:18px 0 24px;max-width:34ch}
+.bs{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.hero .bs .sol{flex:1 0 auto;max-width:max-content;display:grid;align-content:center;background:#f6dc97;color:#3d2b02;font-weight:700;font-size:17px;line-height:1.2;margin:0;padding:9px 16px;border-left:5px solid var(--oro);min-height:56px}
+.tela{position:relative;min-height:420px}
+.pano{position:absolute;inset:0;overflow:hidden;background:var(--ver)}
+.area{position:absolute;inset:0;container-type:size}
+.caja{--l:min(50vw,80vh);--l:min(95cqw,95cqh);--a:1;position:absolute;left:50%;top:50%;width:var(--l);height:calc(var(--l)*var(--a));translate:-50% -50%}
+.hilo{position:absolute;inset:-150%;background:linear-gradient(90deg,#ffffff14 50%,#0000 0),linear-gradient(#ffffff14 50%,#0000 0);background-size:calc(var(--l)/6) calc(var(--l)/6)}
+.pl{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);--d:var(--dd);width:calc(var(--d)*1%);aspect-ratio:1;translate:-50% -50%;will-change:transform}
+.pl::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,#03170d 74%,#03170d00);opacity:.5;transform:translate(3.5%,6%)}
+.pl img{position:relative;width:100%;height:100%;object-fit:contain}
+.tela .fej{right:12px;top:12px;bottom:auto;z-index:2}
+/* platos que ruedan hasta su hueco al bajar. Sin movimiento, están ya en su sitio */
+.rd{position:absolute;width:var(--d);aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:3;will-change:transform}
+.rd::before{content:"";position:absolute;inset:-7%;border-radius:50%;background:radial-gradient(closest-side,#03170d 76%,#03170d00);opacity:.34;transform:translate(2.5%,5%)}
+.rd img{position:relative;width:100%;height:100%;object-fit:contain;will-change:transform}
+.via{left:0;top:0;display:none}.viva .via{display:block}.viva .pl.va{visibility:hidden}
+.solo-m{display:none}
+.carta,.mar,.alm,.res,.vis{overflow-x:clip}
+.carta{position:relative;padding-bottom:clamp(20px,3vw,40px)}
+.carta .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:clamp(24px,4vw,60px)}
+.sala{position:relative;overflow:clip;margin-left:calc(-1*max(clamp(18px,4.5vw,60px),(100vw - 1240px)/2));min-height:100%}
+.sala img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.sala .fej{right:auto;left:max(clamp(18px,4.5vw,60px),calc((100vw - 1240px)/2))}
+.hoja{background:#fff;padding:12px;margin:clamp(36px,5vw,72px) 0;position:relative;z-index:2;box-shadow:0 24px 50px -22px #124a3066}
+.carta .nota{padding-top:20px}
+.hoja>div{border:2px solid var(--oro);outline:1px solid var(--oro);outline-offset:-7px;padding:clamp(24px,2.6vw,38px) clamp(20px,2.4vw,34px)}
+.hoja .sc{font-size:42px;color:var(--ver);text-align:center}
+.hoja h2{font-size:clamp(34px,3vw,42px);text-align:center;margin:2px 0 4px}
+.hoja .f{text-align:center;color:var(--mut)}
+.hoja h3{font-size:22px;color:var(--oroo);text-align:center;margin:18px 0 4px}.hoja li{text-align:center;padding:3px 0;line-height:1.35;font-size:18.5px}
+.pr2{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;border-top:1px solid var(--oro);padding-top:14px;text-align:center}.pr2 b{display:block;font:700 40px/1.1 "Playfair Display",serif;color:var(--ver)}.pr2 div+div{border-left:1px solid var(--oro)}.pr2 span{font-size:16px}
+.mar{background:var(--ver);color:#fff;padding-block:clamp(52px,7vw,96px);margin-top:clamp(20px,3vw,40px);margin-bottom:clamp(56px,7vw,104px)}.mar .w{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(28px,6vw,96px);align-items:center}.mar p{font-size:20px;margin:16px 0 24px;max-width:34ch}.mar li{font:600 clamp(32px,4vw,56px)/1.1 "Playfair Display",serif;padding:14px 0;border-top:1px solid #f0d48a88;color:#f9e6b3}.mar li:last-child{border-bottom:1px solid #f0d48a88}.mar .nm{grid-column:1/-1;font-size:16px;max-width:none;margin:8px 0 0}
+.nota{color:var(--mut);font-size:15.5px}
+.alm{padding-bottom:clamp(60px,8vw,120px)}
+.alm .w{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(28px,5vw,80px);align-items:start}
+.lis{position:relative}.lis .rd{--f:clamp(32px,4vw,56px);--d:clamp(180px,26vw,340px);left:calc(var(--hu,5.6)*var(--f) + var(--d)/2);top:50%}
+.combo .rd{--d:clamp(104px,13vw,168px);left:calc(var(--d)*.32);top:calc(var(--d)*-.5 + 2px)}
+.res{position:relative}.res>.rd{--d:clamp(170px,19vw,250px);left:34%;top:0}
+.vis .bs{position:relative}.vis .rd{--d:200px;left:calc(100% - 10px);top:40%}@media(min-width:861px) and (max-width:1120px){.vis .rd{display:none}}
+.pr{position:relative}
+.alm figure{position:relative;overflow:clip}.alm figure img{width:100%;aspect-ratio:4/4.3;object-fit:cover}
+.combo{background:var(--ver);color:#fff;padding:24px 28px;margin:-90px 0 0 clamp(20px,5vw,70px);position:relative}.combo b{font:600 26px "Playfair Display",serif}.combo i{float:right;font:700 40px/1 "Playfair Display",serif;color:#f6dc97}.combo p{margin-top:6px}
+.alm h2+p{font-size:20px;margin:14px 0 26px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--ver)}.tabs button{flex:none;border:0;background:none;min-height:50px;padding:0 18px;font-weight:700}.tabs [aria-selected=true]{background:var(--ver);color:#fff}
+.it{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:15px 0;border-bottom:1px solid var(--borde)}.it b{font:600 22px "Playfair Display",serif}.it i{font:700 22px "Playfair Display",serif;color:var(--oroo)}.it span{color:var(--mut);grid-column:1/-1}
+.res{background:var(--verc);padding-block:clamp(56px,8vw,110px)}.res .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,90px);align-items:center}.res .t p{font-size:20px;margin-top:16px;max-width:36ch}.res form{background:#fff;padding:clamp(20px,3vw,38px)}
+.vis{padding-block:clamp(56px,8vw,110px)}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.vis h2{margin-bottom:20px}.dir{font:600 clamp(25px,2.7vw,36px)/1.25 "Playfair Display",serif;margin-bottom:14px}.hoy td{font-weight:700;color:var(--ver)}
+footer{background:var(--verc);padding:26px 0;font-size:15.5px}footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.lis .rd{--d:clamp(150px,51vw,300px)}.res>.rd{--d:clamp(96px,34vw,200px);left:calc(100% - 52px)}.carta .w,.alm .w,.res .w,.vis .w,.mar .w{grid-template-columns:minmax(0,1fr)}.sala{margin-inline:calc(-1*clamp(18px,4.5vw,60px));min-height:0}.sala img{position:static;height:clamp(270px,46vw,400px);object-position:50% 62%}.sala .fej{bottom:auto;top:10px}.hoja{margin:-90px 0 0}}
+@media(max-width:860px){:root{--hh:68px}
+.esc{display:flex;flex-direction:column;min-height:calc(100svh - var(--hh) - 130px - env(safe-area-inset-bottom))}.txt{padding:22px var(--g) 20px;align-self:stretch}.tela{flex:1;min-height:min(74vw,400px,max(80svh,240px))}.caja{--a:.8;--l:min(90vw,60vh);--l:min(95cqw,120cqh)}.pl{--d:var(--dm)}.tela .fej{font-size:11.5px;padding:4px 8px;right:8px;top:8px}.fej .lg{display:none}
+.hero h1{font-size:clamp(36px,min(11.8vw,7.2svh),66px)}.hero .t p{margin:12px 0 18px}.bs .res-b{display:none}.bs{gap:10px}.bs .b{padding:0 14px}.hero .bs .sol{flex:1 1 130px;max-width:240px;font-size:16px;line-height:1.2;margin:0;padding:6px 12px}
+.solo-m{display:block}.pr .rd{--d:128px;left:calc(100% - 44px);top:52%}.pr .nota{max-width:calc(100% - 126px)}
+.vis .rd{--d:136px;left:calc(100% - 58px)}}
+@media(max-width:480px){.logo{gap:7px}.logo .sc{font-size:25px}.oval{width:58px;height:40px;font-size:20px}nav{gap:8px}nav .cta{padding:0 14px}}
+@media(max-width:350px){.logo .sc{font-size:20px}.oval{width:48px;height:36px;font-size:17px}header .w{gap:6px}nav{gap:6px}}
+</style>
+</head>
+<body>
+<div class="pitch"><div class="w"><span><b>Versión de pruebas</b>. No es la web del restaurante: aquí no se reserva de verdad</span></div></div>
+<header><div class="w"><a class="logo" href="#inicio" aria-label="Restaurante JM"><span class="oval">JM</span><span class="sc">Restaurante</span></a><nav aria-label="Principal"><a href="#menu">Menú del día</a><a href="#mar">Marisco</a><a href="#almuerzo">Almuerzos</a><a href="#visitanos">Horario</a><a class="lang" href="en/" hreflang="en" lang="en" aria-label="English">EN</a><a class="b cta" href="#grupos">Reservar</a></nav></div></header>
+<section class="hero" id="inicio"><div class="esc" id="esc">
+  <div class="txt">
+    <div class="t" id="tit"><h1>Cocina casera, cada día distinta</h1><p>Menú del día, almuerzos y marisco en el bar de toda la vida de Monteolivete.</p><div class="bs"><a class="b dup" href="#menu">Ver el menú de hoy</a><a class="b c res-b" href="#grupos">Reservar mesa</a><p class="sol">Solete de la Guía Repsol</p></div></div>
+  </div>
+  <div class="tela" id="tela"><div class="pano"><div class="area"><div class="caja"><div class="hilo" id="hilo"></div></div></div></div>
+    <div class="area"><div class="caja" id="caja">
+      <div class="pl" style="--x:19;--y:25;--dd:40;--dm:36"><img src="img/ensalada.webp" width="900" height="900" alt="Ensalada con tomate y lechuga, vista desde arriba" fetchpriority="high"></div>
+      <div class="pl" style="--x:80;--y:19;--dd:36;--dm:32"><img src="img/crema.webp" width="640" height="640" alt="Plato hondo de crema con semillas"></div>
+      <div class="pl va" style="--x:54;--y:54;--dd:46;--dm:41"><img src="img/pescado.webp" width="760" height="755" alt="Pescado a la plancha con verduras"></div>
+      <div class="pl" style="--x:17;--y:80;--dd:36;--dm:33"><img src="img/postre.webp" width="620" height="595" alt="Crepes con nata y fresas"></div>
+      <div class="pl" style="--x:87;--y:84;--dd:28;--dm:26"><img src="img/cafe.webp" width="460" height="465" alt="Taza de café con su plato"></div>
+    </div></div>
+    <span class="fej">Fotos de ejemplo<span class="lg">. Aquí irán vuestros platos</span></span></div>
+</div></section>
+<section class="carta" id="menu"><div class="rd via" id="via" aria-hidden="true"><img src="img/pescado.webp" width="760" height="755" alt=""></div><div class="w">
+  <figure class="sala"><img src="img/sala.webp" width="1700" height="1135" alt="Comedor de restaurante con las mesas puestas junto a un ventanal" loading="lazy"><figcaption class="fej">Foto de ejemplo<span class="lg">. Aquí irá una de vuestro local</span></figcaption></figure>
+  <article class="hoja" id="hoja"><div><p class="sc">Restaurante JM</p><h2>Menú del día</h2><p class="f" id="fmenu">El del viernes 16 de octubre, como ejemplo</p><div id="courses"></div><div class="pr2"><div><b data-pr="sala">14 €</b><span>en el restaurante</span></div><div><b data-pr="llevar">13 €</b><span>para llevar</span></div></div><p class="f" style="margin:16px 0 0">Entra la ensalada, y postre o café. La bebida va aparte.</p><p class="f" style="margin:6px 0 0">Si tienes alguna alergia, avísanos al pedir.</p></div></article>
+</div><div class="w pr" style="display:block"><div class="rd solo-m" aria-hidden="true"><img src="img/crema.webp" width="640" height="640" alt=""></div><p class="nota" id="pru">El menú se cambia desde el móvil en un minuto. <a href="panel/">Probar a cambiarlo</a></p></div></section>
+<section class="mar" id="mar"><div class="w"><div><h2>Del mar, lo que entra cada día</h2><p>Pregunta en la barra qué ha llegado hoy, o reserva y te lo guardamos.</p><a class="b c dup" href="#grupos">Reservar mesa</a></div><div class="lis"><ul><li>Caldereta</li><li>Tellinas</li><li>Zamburiñas</li><li>Pulpo</li></ul><div class="rd" data-l="1" aria-hidden="true"><img src="img/almejas.webp" width="760" height="758" alt=""></div></div><p class="nm dup">Platos que nombran vuestros clientes en sus reseñas. La carta y los precios los ponéis vosotros.</p></div></section>
+<section class="alm" id="almuerzo"><div class="w">
+  <div><figure><img src="img/bocadillo.webp" width="1100" height="733" alt="Bocadillo en barra con lechuga y tomate sobre una tabla de madera" loading="lazy"><span class="fej" style="top:10px;bottom:auto">Foto de ejemplo</span></figure><div class="combo"><div class="rd" aria-hidden="true"><img src="img/cafe.webp" width="460" height="465" alt=""></div><i>6,50 €</i><b>Almuerzo completo</b><p>Bocadillo a elegir, cacaus y olivas, bebida, y cremaet o café.</p></div></div>
+  <div><h2>Almuerzos como manda la tradición</h2><p>Bocadillos recién hechos, cacaus, olivas y cremaet.</p><div class="tabs" id="tabs" role="tablist" aria-label="Carta del almuerzo"></div><div id="items" role="tabpanel"></div><button type="button" class="alb" id="alb" aria-expanded="false">Ver alérgenos</button><p class="aln" hidden></p><p class="nota dup" style="margin-top:18px">Bocadillos y precios de ejemplo. Se cambian por los vuestros.</p></div>
+</div></section>
+<section class="res" id="grupos"><div class="rd" aria-hidden="true"><img src="img/postre.webp" width="620" height="595" alt=""></div><div class="w"><div class="t"><h2>Reserva tu mesa</h2><p>Comidas entre semana, celebraciones familiares o una caldereta para dos.</p><p>Te confirmamos la mesa por WhatsApp.</p></div>
+  <form id="f"><div class="fila" style="grid-template-columns:1fr 1fr"><label>Personas<input id="pax" type="number" inputmode="numeric" min="1" max="20" step="1" required value="4"></label><label>Día<input id="dia" type="date" required></label><label>Para<select id="tipo"><option>Comida</option><option>Almuerzo</option></select></label><label>Hora<select id="hora" required></select></label></div><div class="fila"><label>Nombre<input id="nombre" required autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" required autocomplete="tel"></label></div><details class="mc"><summary>Añadir un comentario</summary><label><span class="vh">Comentarios</span><textarea id="com" placeholder="Celebración, trona, mesa tranquila"></textarea></label></details><label class="tr" aria-hidden="true">Web<input id="trampa" tabindex="-1" autocomplete="off"></label><button class="b" type="submit" id="env">Pedir la reserva</button><div class="ok" role="status"></div><p class="pv" id="pv">Usamos tu nombre y tu teléfono solo para esta reserva, y los borramos a los 30 días.</p></form></div></section>
+<section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup" style="margin-top:14px">Horario de ejemplo.</p></div><div><h2>Dónde estamos</h2><p class="dir">Calle de Prueba, 1<br>Monteolivete, València</p><p>Teléfono: <a href="#" data-tel="+34000000000" style="font-weight:700">000 00 00 00</a></p><p class="bs" style="margin-top:22px;padding:0"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="#grupos">Reservar mesa</a><span class="rd" aria-hidden="true"><img src="img/ensalada.webp" width="900" height="900" alt=""></span></p></div></div></section>
+<div class="fija" data-oc="#f"><a class="b c" href="#menu">Menú de hoy</a><a class="b" href="#grupos">Reservar mesa</a></div>
+<footer><div class="w"><span>Restaurante JM. Monteolivete, València</span><span>Propuesta de diseño de Webarri · WhatsApp +34 627 264 723</span></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+/* hora de Valencia, esté donde esté quien mira la web */
+const mad=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid',hourCycle:'h23'}));
+const FES=['01-01','01-06','03-19','05-01','08-15','10-09','10-12','11-01','12-06','12-08','12-25'];
+const ahora=mad(),dsem=(ahora.getDay()+6)%7,horaN=ahora.getHours()+ahora.getMinutes()/60;
+const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,May=s=>s[0].toUpperCase()+s.slice(1);
+const eur=v=>v.toFixed(2).replace('.',',')+' €',hh=h=>`${Math.floor(h)%24}:${p2(Math.round(h%1*60))}`;
+/* H: 7 días desde lunes; cada día es una lista de tramos [abre,cierra] (cierra puede pasar de 24) */
+const estado=H=>{const ay=H[(dsem+6)%7];for(const[,b]of ay)if(b>24&&horaN<b-24)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
+ for(const[a,b]of H[dsem])if(horaN>=a&&horaN<b)return{ab:true,t:`Abierto hasta las ${hh(b)}`};
+ for(const[a]of H[dsem])if(horaN<a)return{ab:false,t:`Abre hoy a las ${hh(a)}`};
+ for(let i=1;i<8;i++){const d=H[(dsem+i)%7];if(d.length)return{ab:false,t:`Cerrado. Abre ${i===1?'mañana':'el '+DIAS[((dsem+i)%7+1)%7]} a las ${hh(d[0][0])}`}}return{ab:false,t:'Cerrado'}};
+const horario=(H,el)=>{const f=d=>d.length?d.map(([a,b])=>`${hh(a)} a ${hh(b)}`).join('<br>'):'Cerrado',D=i=>DIAS[(i+1)%7],fila=(n,t,c)=>`<tr${c?' class="hoy"':''}><td>${n}</td><td>${t}</td></tr>`;let o='';
+ if(el.classList.contains('junto')){o=fila('Hoy, '+D(dsem),f(H[dsem]),1);for(let i=0;i<7;){let j=i;while(j<6&&f(H[j+1])===f(H[i]))j++;o+=fila(May(D(i))+(j>i?(j===i+1?' y ':' a ')+D(j):''),f(H[i]));i=j+1}}
+ else o=H.map((d,i)=>fila(May(D(i))+(i===dsem?', hoy':''),f(d),i===dsem)).join('');el.innerHTML='<tbody>'+o+'</tbody>'};
+const calla=f=>{const o=f.querySelector('.ok');if(o)o.style.display='none'};
+const enviado=(f,txt)=>{f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');o.textContent=txt();o.style.display='block';o.scrollIntoView({block:'nearest'})});f.addEventListener('input',()=>calla(f))};
+/* primer y último día que se pueden elegir. Solo se tocan si cambian: reescribirlos borra la fecha a medio teclear */
+const tope=(e,a,b)=>{if(e.min!==a)e.min=a;if(b&&e.max!==b)e.max=b};
+/* un nombre lleva alguna letra; un teléfono, nueve cifras de aquí o el prefijo de otro país. telN lo devuelve limpio (+34600123123) o vacío */
+const nomOk=s=>/\p{L}/u.test(s),telN=s=>{s=s.trim();if(!/^(\+|00)?[\d\s().\-]+$/.test(s))return'';const c=s.replace(/\(0\)/,'').replace(/[\s().\-]/g,'').replace(/^00/,'+').replace(/^(?=34[6-9]\d{8}$)/,'+').replace(/^(?=[6-9]\d{8}$)/,'+34');return(/^\+34/.test(c)?/^\+34[6-9]\d{8}$/:/^\+[1-9]\d{7,14}$/).test(c)?c:''};
+/* comprueba el formulario al enviarlo: cada fallo se explica junto a su campo, en el idioma de la página, y no se borra nada. R: {campo: valor => aviso} */
+const valida=(f,R={})=>{f.noValidate=true;const G={nombre:v=>nomOk(v)?'':'Escribe tu nombre.',tel:v=>telN(v)?'':'Escribe un teléfono completo: nueve cifras, o con el prefijo si es de otro país.',...R};
+const fallo=e=>{const m=G[e.id]&&G[e.id](e.value),v=e.validity;if(m)return m;if(!e.willValidate||v.valid)return'';if(v.customError)return e.validationMessage;if(e.type==='date'){if(v.rangeUnderflow)return`Elige un día a partir del ${fecha(e.min)}.`;if(v.rangeOverflow)return`Elige un día hasta el ${fecha(e.max)}.`;return'Elige un día.'}return e.tagName==='SELECT'?'Elige una hora.':'Falta este dato.'};
+const mira=e=>{const m=fallo(e);let s=$('e-'+e.id);if(!m){s&&s.remove();e.removeAttribute('aria-invalid');return true}if(!s){s=document.createElement('small');s.className='err';s.id='e-'+e.id;(e.closest('label')||e.parentElement).append(s)}s.textContent=m;e.setAttribute('aria-invalid','true');return false};
+const campos=()=>[...f.elements].filter(e=>e.id&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName));
+f.addEventListener('submit',e=>{const mal=campos().filter(x=>!mira(x));if(!mal.length)return;e.preventDefault();e.stopImmediatePropagation();calla(f);mal[0].focus()},true);
+for(const t of['input','change'])f.addEventListener(t,()=>campos().forEach(x=>x.hasAttribute('aria-invalid')&&mira(x)));return i=>mira($(i))};
+const soloAbierto=(i,H)=>i.addEventListener('change',()=>{const v=i.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;i.setCustomValidity(c?'Ese día está cerrado. Elige otro.':'');if(c)i.reportValidity()});
+/* horas de una lista que valen ese día: dentro de un turno, «fin» horas antes de cerrar y «ya» horas después de ahora */
+const nh=t=>{const[h,m]=t.split(':');return +h+m/60},validas=(T,v,H,fin,ya)=>{const n=mad(),y=v===iso(n)?n.getHours()+n.getMinutes()/60+ya:-1,R=H[(new Date(v+'T12:00').getDay()+6)%7];return T.filter(t=>R.some(([a,b])=>nh(t)>=a&&nh(t)<=b-fin)&&nh(t)>=y)};
+const alVolver=f=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)f()});
+/* día y hora: la lista solo ofrece las horas de ese día; si la elegida deja de valer, se pide otra */
+const porHorario=(D,S,H,{fin=.5,ya=.5}={})=>{const T=[...S.options].map(o=>o.value);S.required=true;
+const pon=()=>{const v=D.value,L=v?validas(T,v,H,fin,ya):T,a=S.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;S.innerHTML=(L.includes(a)?'':'<option value="">Elige hora</option>')+L.map(t=>`<option>${t}</option>`).join('');S.value=L.includes(a)?a:'';D.setCustomValidity(c?'Ese día está cerrado. Elige otro.':L.length?'':'Para ese día ya no quedan horas. Elige otro.')};
+D.min=iso(ahora);D.addEventListener('change',()=>{pon();if(!D.validity.valid)D.reportValidity()});alVolver(pon);pon();return pon};
+/* sin selector de día: se ofrece el primer día con horas y la etiqueta dice cuál es */
+const proximo=(S,H,E,txt,{fin=.5,ya=.5,pronto}={})=>{const T=[...S.options].map(o=>o.value);const pon=()=>{const a=S.value;for(let i=0;i<8;i++){const d=mad();d.setDate(d.getDate()+i);const L=validas(T,iso(d),H,fin,ya);if(!L.length)continue;const y=!i&&pronto&&estado(H).ab;S.innerHTML=(y?`<option>${pronto}</option>`:'')+L.map(t=>`<option>${t}</option>`).join('');S.value=y&&(a===pronto||!L.includes(a))?pronto:L.includes(a)?a:L[0];S.dataset.dia=i===0?'hoy':i===1?'mañana':'el '+DIAS[d.getDay()];E.textContent=txt(S.dataset.dia);return}};alVolver(pon);pon()};
+const fecha=v=>v?v.split('-').reverse().join('/'):'';
+/* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
+const bajada=(H,E,pinta,monta,quita)=>{const mq=matchMedia('(prefers-reduced-motion:reduce)');let on=false,obj=0,act=-1,raf=0,t0=0;
+const paso=t=>{t0||(t0=t);const e=sal(cl((t-t0-150)/1000));act=act<0?obj:act+(obj-act)*.17;if(Math.abs(obj-act)<.0006)act=obj;pinta(act,e);raf=on&&(act!==obj||e<1)?requestAnimationFrame(paso):0};
+const lee=()=>{if(!on)return;const r=H.getBoundingClientRect(),v=r.height-E.offsetHeight;obj=cl((parseFloat(getComputedStyle(E).top)-r.top)/v);raf||(raf=requestAnimationFrame(paso))};
+const mide=()=>{const q=!mq.matches&&innerHeight>=520;if(q!==on){on=q;document.documentElement.classList.toggle('viva',q);if(!q){cancelAnimationFrame(raf);raf=0;quita()}}if(on)monta();lee()};
+addEventListener('scroll',lee,{passive:true});addEventListener('resize',mide);mq.addEventListener('change',mide);document.fonts&&document.fonts.ready.then(mide);mide()};
+/* fotos que no se ven al entrar: se piden cuando la página ya ha cargado */
+const cargado=f=>document.readyState==='complete'?f():addEventListener('load',f,{once:true});
+cargado(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}));
+/* botón que enseña u oculta los alérgenos de una lista */
+const alerg=(b,l,nota)=>{const n=b.nextElementSibling;n.textContent=nota;b.onclick=()=>{const v=l.classList.toggle('ver-al');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar alérgenos':'Ver alérgenos';n.hidden=!v}};
+/* Menú y reservas. Modos: muestra (todo se queda en este móvil), prueba (Google de verdad, sin avisar al local) y real. */
+const CX={"id": "jm-pruebas", "modo": "prueba", "url": "", "nombre": "Restaurante JM (pruebas)", "tel": "000 00 00 00", "caben": 24, "grupo": 20, "antes": 60, "vista": 60, "turnos": {"Comida": ["13:00", "13:30", "14:00", "14:30", "15:00", "15:30"], "Almuerzo": ["9:00", "9:30", "10:00", "10:30", "11:00", "11:30"]}, "semana": [["Comida", "Almuerzo"], ["Comida", "Almuerzo"], ["Comida", "Almuerzo"], ["Comida", "Almuerzo"], ["Comida", "Almuerzo"], ["Almuerzo"], []]},FALLO={datos:'Falta algún dato o no es correcto. Revísalo, por favor.',telefono:'Ese teléfono no parece correcto. Revísalo, por favor.',grupo:'Para un grupo tan grande, llámanos y lo preparamos.',cerrado:'Ese día no abrimos para eso. Elige otro.',tarde:'Esa hora ya no se puede pedir por aquí: hace falta una hora de antelación. Elige otra o llámanos.',lejos:'Aún no cogemos reservas para esa fecha.',lleno:'A esa hora ya no queda sitio. Prueba con otra.',muchas:'Ahora mismo no podemos coger más reservas por aquí. Llámanos, por favor.',robot:'No hemos podido enviarla desde este navegador. Llámanos, por favor.',cambio:'Esta reserva acaba de cambiar. Mira cómo está ahora.',menu:'Escribe al menos un primero, un segundo y el precio.',guardar:'Este navegador no ha podido guardarlo. No se ha perdido lo que has escrito: vuelve a probar.',clave:'clave',fallo:'No hemos podido conectar.',sinurl:'Esta versión todavía no está conectada a Google.'};
+const CAJA=CX.id+'-muestra',mira=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},
+/* guarda y comprueba que ha quedado guardado: sin eso no se dice que sí */
+mete=(k,v)=>{const s=JSON.stringify(v);try{localStorage.setItem(k,s);return localStorage.getItem(k)===s}catch{return false}},quita=k=>{try{localStorage.removeItem(k);return localStorage.getItem(k)===null}catch{return false}};
+/* precio positivo, con coma o punto y hasta dos decimales: devuelve «17.50», o vacío si no lo es */
+const precio=s=>{const m=String(s??'').replace(/[€\s]/g,'').replace(',','.');return/^\d{1,3}(\.\d{1,2})?$/.test(m)&&+m>0?m:''};
+const minu=h=>{const[a,b]=h.split(':');return a*60+ +b};
+/* ¿ya no se llega a esa hora? El margen se cuenta con los segundos, igual que en Google: a las 12:00:00 aún se pide para las 13:00; a las 12:00:01, no */
+const tarde=(dia,h)=>{const n=mad(),hoy=iso(n);return dia<hoy||dia===hoy&&minu(h)*60<n.getHours()*3600+n.getMinutes()*60+n.getSeconds()+CX.antes*60};
+const mas=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return iso(x)};
+/* en modo muestra hace de Google, con lo guardado en este móvil */
+const muestra=d=>{const hoy=iso(mad()),B=mira(CAJA,{menus:[],reservas:[],cierres:[]}),no=(e,m)=>({ok:false,error:e,...m});B.reservas=B.reservas.filter(r=>r.dia>=hoy);const viva=r=>r.estado!=='Cancelada',caben=(dia,hora)=>CX.caben-B.reservas.filter(r=>viva(r)&&r.dia===dia&&r.hora===hora).reduce((s,r)=>s+r.personas,0);
+const panel=()=>({ok:true,hoy,menus:B.menus,cierres:B.cierres,reservas:B.reservas});
+if(!d){const quedan={};for(const r of B.reservas)if(viva(r))(quedan[r.dia]??={})[r.hora]=caben(r.dia,r.hora);return{ok:true,hoy,menu:B.menus[0]||null,cierres:B.cierres,quedan}}
+if(d.accion==='panel')return panel();
+const dice=r=>({ok:true,recibida:viva(r),reserva:{estado:r.estado,dia:r.dia,hora:r.hora,para:r.para,personas:r.personas}});
+if(d.accion==='reservar'){const ya=B.reservas.find(r=>r.id===d.id);if(ya)return dice(ya);const q=caben(d.dia,d.hora),k=(new Date(d.dia+'T12:00').getDay()+6)%7;
+if(!/^\d{4}-\d\d-\d\d$/.test(d.dia)||!Number.isInteger(d.personas)||d.personas<1||!nomOk(d.nombre))return no('datos');if(!telN(d.telefono))return no('telefono');if(d.personas>CX.grupo)return no('grupo');
+if(!CX.semana[k].includes(d.para)||B.cierres.includes(d.dia))return no('cerrado');if(!CX.turnos[d.para].includes(d.hora))return no('datos');
+if(tarde(d.dia,d.hora))return no('tarde');if(d.dia>mas(hoy,CX.vista))return no('lejos');if(q<d.personas)return no('lleno',{quedan:Math.max(0,q)});
+B.reservas.push({id:d.id,dia:d.dia,hora:d.hora,para:d.para,personas:d.personas,nombre:d.nombre,telefono:d.telefono,comentarios:d.comentarios,estado:'Pendiente'});return mete(CAJA,B)?dice(B.reservas.at(-1)):no('guardar')}
+if(d.accion==='menu'){if(!d.menu.primeros.length||!d.menu.segundos.length||!precio(d.menu.sala)||d.menu.llevar&&!precio(d.menu.llevar))return no('menu');B.menus=[{...d.menu,fecha:hoy,publicado:new Date().toISOString()},...B.menus.filter(m=>m.fecha!==hoy)].slice(0,15)}
+if(d.accion==='estado'){const r=B.reservas.find(r=>r.id===d.id);if(!r)return no('datos');r.estado=d.estado}
+if(d.accion==='cierre')B.cierres=[...B.cierres.filter(x=>x!==d.dia),...(d.cerrado?[d.dia]:[])].sort();
+return mete(CAJA,B)?panel():no('guardar')};
+const pide=async d=>{if(CX.modo==='muestra')return muestra(d);if(!CX.url)return{ok:false,error:'sinurl'};const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(CX.url,d?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:c.signal}:{signal:c.signal});return await r.json()}catch{return{ok:false,error:'fallo'}}finally{clearTimeout(t)}};
+const M=[["Primeros",["Meloso de costillas","Crema de guisantes","Ensalada César","Tallarines a la marinera"]],["Segundos",["Revuelto de bacalao y espárragos","Pechuga de pollo rebozada con salsa de setas","Calamarcitos con ajos tiernos","Chuleta de pierna de cordero a la brasa"]],["Postres",["Piña natural","Helado de contesa","Pan de calatrava","Flan de frutas"]]];
+const platos=L=>$('courses').innerHTML=M.map(([t,l],i)=>[t,L?L[i]:l]).filter(x=>x[1].length).map(([t,l])=>`<h3>${t}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');platos();
+const diaL=v=>{const d=new Date(v+'T12:00');return`${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`},euros=v=>Number.isInteger(+v)?+v+' €':eur(+v),GU=CX.id+'-menu',TEL='000 00 00 00';
+let EST={cierres:[],quedan:{}},P=null,ULT=null;const esM=CX.modo==='muestra';
+const C={"Bocadillos":[["Blanco y negro","Longaniza, morcilla y habas","4,50","gluten"],["Chivito","Lomo, bacon, queso, lechuga y tomate","5,50","gluten y leche"],["Tortilla de patatas","Con o sin cebolla, recién hecha","4,00","gluten y huevo"],["Brascada","Ternera, cebolla y jamón","5,50","gluten"],["Pepito de ternera","Con pimientos verdes","5,00","gluten"]],"Para acompañar":[["Cacaus del collaret","Cacahuetes tostados","1,50","cacahuetes"],["Olivas partidas","Aliñadas en casa","1,50"]],"Bebidas":[["Cremaet","Ron, café, azúcar, canela y limón","2,50"],["Café o cortado","","1,40"],["Caña","","1,80","gluten"],["Vermut","","2,50"]]};
+const K=Object.keys(C);let cur=K[0];
+const draw=()=>{$('tabs').innerHTML=K.map(k=>`<button type="button" role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('');$('items').innerHTML=C[cur].map(([n,d,p,a])=>`<div class="it"><b>${esc(n)}</b><i>${p} €</i>${d?`<span>${esc(d)}</span>`:''}<small class="al">${a?`Contiene ${a}`:'Por confirmar'}</small></div>`).join('')};
+alerg($('alb'),$('items'),'Alérgenos de ejemplo. Los definitivos los da la cocina.');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;draw()}};
+$('tabs').onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;cur=K[(K.indexOf(cur)+k+K.length)%K.length];draw();$('tabs').querySelector('[aria-selected=true]').focus()};draw();
+const L=[7,17];const H=[[L],[L],[L],[L],[L],[[8,13]],[]];horario(H,$('hours'));$('dia').min=iso(ahora);$('dia').max=mas(iso(ahora),60);
+$('f').addEventListener('submit',()=>{horas();setTimeout(()=>{const o=$('f').querySelector('.ok');if(P&&!$('env').disabled&&o.textContent)o.style.display='block'})},true);const VA=valida($('f'),{pax:v=>+v>CX.grupo?FALLO.grupo:/^\d+$/.test(v)&&+v>0?'':'Escribe cuántas personas sois, de 1 a 20.'});
+/* horas que se pueden pedir. Si la elegida deja de valer se queda en «Elige hora» y se dice por qué: nunca se cambia sola */
+let vista=false,porque=['',''];
+/* la hora que se envió y quedó en duda se puede repetir aunque ya no se ofrezca: puede ser la suya */
+const mia=(v,x)=>P&&P.duda&&ULT&&ULT.dia===v&&(!x||ULT.hora===x);const horas=()=>{tope($('dia'),iso(mad()),mas(iso(mad()),CX.vista));const v=$('dia').value,sab=!!v&&new Date(v+'T12:00').getDay()===6,a=$('hora').value,cer=!!v&&(!H[(new Date(v+'T12:00').getDay()+6)%7].length||EST.cierres.includes(v)&&!mia(v));$('dia').setCustomValidity(cer?'Ese día está cerrado. Elige otro.':'');
+$('tipo').options[0].disabled=sab;if(sab)$('tipo').value='Almuerzo';const h=CX.turnos[$('tipo').value],q=EST.quedan[v]||{},n=mad();
+$('hora').innerHTML=h.map(x=>{const m=mia(v,x),ll=!m&&q[x]!==undefined&&q[x]<+$('pax').value,ta=!m&&v===iso(n)&&tarde(v,x);return`<option value="${x}"${ll||ta?' disabled':''}>${x}${ll?', completo':''}</option>`}).join('');const o=[...$('hora').options],hay=o.find(x=>!x.disabled),ya=o.find(x=>x.value===a&&!x.disabled),no=h.includes(a)&&!ya;if(ya)$('hora').value=a;else if(hay&&!vista)$('hora').value=hay.value;else{$('hora').insertAdjacentHTML('afterbegin','<option value="">Elige hora</option>');$('hora').value=''}
+const k=v+$('tipo').value,tar=no&&v===iso(n)&&tarde(v,a);if(no)porque=[k,tar?FALLO.tarde:FALLO.lleno];$('hora').setCustomValidity(cer||$('hora').value?'':!hay?(v===iso(n)?'Para hoy ya no quedan horas. Elige otro día.':'No queda sitio. Prueba con otro día.'):porque[0]===k?porque[1]:'');vista=true;if(no&&!cer)VA('hora');return cer};
+$('hora').addEventListener('change',()=>$('hora').setCustomValidity(''));
+$('tipo').onchange=$('pax').oninput=horas;$('dia').addEventListener('change',()=>{horas();if($('dia').value<'2000')return;VA('dia');if($('hora').validationMessage)VA('hora')});horas();
+/* menú y sitio libre: lo que haya publicado el restaurante */
+const PRE=[...document.querySelectorAll('[data-pr]')].map(b=>[b,b.textContent]),pintaMenu=r=>{const m=r.menu;if(!m){platos();for(const[b,t]of PRE){b.textContent=t;b.parentElement.hidden=false}$('fmenu').textContent='El del viernes 16 de octubre, como ejemplo';return}platos([m.primeros,m.segundos,m.postres]);
+for(const[b]of PRE){const v=precio(m[b.dataset.pr]);b.parentElement.hidden=!v;if(v)b.textContent=euros(v)}
+const cer=!H[(new Date(r.hoy+'T12:00').getDay()+6)%7].length||r.cierres.includes(r.hoy);$('fmenu').textContent=m.fecha===r.hoy?May(diaL(m.fecha)):(cer?'Hoy cerramos.':'El de hoy todavía no está.')+` Este es el del ${diaL(m.fecha)}`};
+const trae=async()=>{const r=await pide();if(r.ok){EST=r;pintaMenu(r);horas();if(CX.modo!=='muestra')mete(GU,r)}else if(CX.modo==='real'&&!mira(GU,null)){$('courses').innerHTML='';$('fmenu').textContent=`No hemos podido cargar el menú. Llámanos al ${TEL}.`}};
+if(CX.modo!=='muestra'){const g=mira(GU,null);if(g)pintaMenu({...g,hoy:iso(ahora)});else if(CX.modo==='real'){$('courses').innerHTML='';$('fmenu').textContent='Cargando el menú…'}}
+trae();addEventListener('pageshow',e=>{if(e.persisted)trae()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)trae()});if(CX.modo==='muestra')addEventListener('storage',e=>{if(!e.key||e.key===CAJA)trae()});
+/* Los platos acompañan al bajar: nunca paran la página ni tapan el texto. Con «reducir movimiento» se quedan en su sitio. */
+{const R=document.documentElement,CJ=$('caja'),HI=$('hilo'),VI=$('via'),HO=$('hoja'),pl=[...CJ.children],va=pl.findIndex(n=>n.matches('.va')),rd=[...document.querySelectorAll('.rd:not(.via)')],fo=[...document.querySelectorAll('.sala img,.alm figure img')],mq=matchMedia('(prefers-reduced-motion:reduce)');
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3,G=180/Math.PI;
+/* portada: de dónde llega cada plato al abrir (en % de su tamaño), giro, y cuánto se queda atrás al bajar */
+const V=[[-150,-40,-90,-.05],[130,-70,80,-.1],[0,150,60,0],[-150,60,90,.05],[150,60,-120,.1]];
+let on=false,W=0,A=0,S=0,t0=0,raf=0,D=[],F=[],P=null;
+const mide=()=>{if(!on)return;const y=scrollY,q=e=>{const c=e.getBoundingClientRect();return{x:c.left,y:c.top+y,w:c.width,h:c.height}};W=R.clientWidth;A=innerHeight;
+D=rd.map(n=>{const o=n.offsetParent;if(!o)return null;const c=q(o),x=c.x+o.clientLeft+n.offsetLeft,r=n.offsetWidth/2,i=+n.dataset.l||(x<W/2?-1:1);return{y:c.y+o.clientTop+n.offsetTop,r,i,d:(i>0?W-x:x)+r+14}});
+F=fo.map(n=>{const c=q(n.parentElement);return[c.y,c.h]});
+const c=q(CJ),a=pl[va],h=q(HO),o=q(VI.offsetParent),m=innerWidth<=900,d0=a.offsetWidth,d1=m?Math.min(150,W*.38):Math.min(250,W*.18);
+const p0=[c.x+a.offsetLeft-o.x,c.y+a.offsetTop-o.y,d0],p1=m?[W-d1*.5-14-o.x,h.y-d1*.5+3-o.y,d1]:[h.x-d1*.42-o.x,h.y+d1*.75-o.y,d1],p2=m?p1:[p1[0],h.y+h.h-d1*.62-o.y,d1];
+const s1=Math.max(120,p1[1]+o.y-A*(m?.42:.5)),s2=Math.max(s1+1,p2[1]+o.y-A*.55);VI.style.setProperty('--d',d1+'px');P={p0,p1,p2,s1,s2,d1,m};raf||(raf=requestAnimationFrame(pinta))};
+const pinta=t=>{t0||(t0=t);const Y=scrollY,T=(t-t0)/1000;S+=(Y-S)*.22;if(Math.abs(Y-S)<.4)S=Y;
+/* la mesa, al abrir y al irse */
+if(S<A*1.2)pl.forEach((n,i)=>{if(i===va)return;const[x,y,g,k]=V[i],u=1-sal(cl((T-.05-i*.08)/.75));n.style.transform=`translate3d(${x*u}%,calc(${y*u}% + ${S*k}px),0)`;n.firstElementChild.style.transform=`rotate(${g*u+S*k*.5}deg)`});
+if(S<A*1.2)HI.style.transform=`translate3d(0,${S*.05}px,0)`;
+/* el plato del centro sale de la mesa y baja contigo hasta el menú */
+if(P){const{p0,p1,p2,s1,s2,d1,m}=P,a=su(cl(S/s1)),ax=su(cl(S/s1*1.7)),b=cl((S-s1)/(s2-s1)),q=i=>p0[i]+(p1[i]-p0[i])*(i?a:ax)+(p2[i]-p1[i])*b,u=1-sal(cl((T-.2)/.75)),z=q(2)/d1;
+VI.style.transform=`translate3d(${q(0)}px,${q(1)+u*d1*1.4}px,0) scale(${z})`;VI.firstElementChild.style.transform=`rotate(${u*60+a*200+(m?cl((S-s1)/A)*70:b*(p2[1]-p1[1])/d1*2*G*.6)}deg)`}
+/* los demás ruedan desde el borde hasta su hueco; giran lo que ruedan */
+rd.forEach((n,k)=>{const d=D[k];if(!d)return;const v=(S+A-d.y)/A;if(v<-.4||v>1.5)return;const x=d.i*d.d*((1-sal(cl((v-.02)/.46)))+.3*cl(v-.72));n.style.transform=`translate3d(${x}px,0,0)`;n.firstElementChild.style.transform=`rotate(${x/d.r*G+v*24*d.i}deg)`});
+/* las fotos grandes se mueven un poco dentro de su marco */
+fo.forEach((n,k)=>{const[y,h]=F[k],v=(S+A-y)/(A+h);if(v>-.1&&v<1.1)n.style.transform=`translate3d(0,${(v-.5)*7}%,0) scale(1.09)`});
+raf=on&&(S!==Y||T<1.6)?requestAnimationFrame(pinta):0};
+const pon=()=>{on=!mq.matches;R.classList.toggle('viva',on);if(on){S=scrollY;mide()}else{cancelAnimationFrame(raf);raf=0;for(const n of[HI,...pl,...rd,...fo]){n.style.transform='';if(n.firstElementChild)n.firstElementChild.style.transform=''}}};
+addEventListener('scroll',()=>{if(on&&!raf)raf=requestAnimationFrame(pinta)},{passive:true});addEventListener('resize',mide);new ResizeObserver(mide).observe(document.body);mq.addEventListener('change',pon);document.fonts&&document.fonts.ready.then(mide);pon()}
+/* reserva. Mientras no se sepa qué fue de una solicitud se recuerda su identificador, y ningún dato del cliente: repetirla no la duplica.
+   P={id,deja,duda}: «id» es la última enviada; «deja», la que vendría a cambiar; «duda», que puede haber un envío sin respuesta. */
+if(esM)$('pv').textContent='Es una muestra: lo que escribas se queda en este navegador y al restaurante no le llega.';if(CX.modo==='real')$('pru').hidden=true;
+const F=$('f'),env=$('env'),caj=F.querySelector('.ok'),PIDE=env.textContent,ENV=CX.id+'-envio',NW=()=>window.name.startsWith(ENV),nid=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+/* si el navegador no deja guardar, el identificador va en el nombre de la pestaña, que aguanta una recarga */
+const lee=()=>{try{if(NW())return JSON.parse(window.name.slice(ENV.length))}catch{}return mira(ENV,null)},recuerda=p=>{P=p&&{...p,t:p.t||Date.now()};if(esM)return;const g=P?mete(ENV,P):quita(ENV);if(P&&!g)window.name=ENV+JSON.stringify(P);else if(NW())window.name=''},guarda=esM||mete(ENV+'-x',1);quita(ENV+'-x');
+if(!guarda)$('pv').append(` Este navegador no recuerda lo que envías. Si ya pediste mesa y no viste la respuesta, llámanos al ${TEL} antes de pedirla otra vez.`);
+const val=i=>$(i).value.trim(),datos=()=>({personas:+val('pax'),dia:val('dia'),hora:val('hora'),para:val('tipo'),nombre:val('nombre'),telefono:val('tel'),comentarios:val('com'),web:val('trampa')}),escrito=()=>!!(val('nombre')&&val('tel')&&val('hora')&&val('dia'));
+/* si se pulsó un botón del aviso, el foco pasa al aviso nuevo y no se pierde */
+let foco=false;caj.addEventListener('click',()=>{foco=true},true);env.addEventListener('click',()=>{foco=false});const ocupa=t=>{env.disabled=!!t;env.textContent=t||PIDE;for(const x of caj.querySelectorAll('button'))x.disabled=!!t};
+const dice=(tit,txt,mal,bot=[])=>{caj.innerHTML='<b></b> <span></span>';caj.firstChild.textContent=tit;caj.lastChild.textContent=txt;if(bot.length){const d=document.createElement('div');d.className='ac';bot.forEach(([t,f],i)=>{const x=document.createElement('button');x.type='button';x.className=i?'b c':'b';x.textContent=t;x.onclick=f;d.append(x)});caj.append(d)}caj.classList.toggle('mal',!!mal);caj.style.display='block'},baja=()=>{if(foco){caj.tabIndex=-1;caj.focus({preventScroll:true})}caj.scrollIntoView({block:'nearest'})};
+const mesa=(r,n)=>`Mesa para ${r.personas} el ${diaL(r.dia)} a las ${r.hora}${n?`, a nombre de ${n}`:''}.`,viva=r=>r.estado==='Pendiente'||r.estado==='Confirmada';
+let V=null,cambia=false;
+const otra=['Pedir otra reserva',()=>{recuerda(null);ULT=null;calla(F);horas();(val('nombre')?env:$('pax')).focus()}];
+/* cómo está, según el restaurante */
+const situa=(r,n,bot,nota='')=>{const[t,x]={Pendiente:['Reserva pedida.',(esM?'':' Está pendiente: te la confirmaremos por WhatsApp o por teléfono.')+(CX.modo==='real'?'':' Es una prueba: al restaurante no le llega.')],Confirmada:['Reserva confirmada.',' El restaurante ya la ha confirmado.'],Cancelada:['Reserva cancelada.',` Esta mesa ya no está guardada. Pide otra o llámanos al ${TEL}.`],Cambiada:['Reserva cambiada.',' La cambiaste por otra: esta ya no cuenta.']}[r.estado];dice(t,mesa(r,n)+x+nota,!viva(r),bot)};
+/* resuelta: el cliente ya ve lo que tiene el restaurante. La siguiente que pida será otra */
+const hecho=(r,n)=>{if(!viva(r)){situa(r,'',[otra]);return}recuerda(null);ULT=null;situa(r,n);if(esM){const a=document.createElement('a');a.href='panel/?reservas';a.textContent='Ver cómo la recibe el restaurante';caj.append(' ',a)}for(const i of['nombre','tel','com'])$(i).value='';document.querySelector('.mc').open=false;trae()};
+const duda=()=>dice(P.deja?'No hemos podido comprobar si recibimos el cambio.':'No hemos podido comprobar si recibimos tu solicitud.',`Comprueba su estado antes de volver a enviarla, o llámanos al ${TEL}.`+(guarda?'':' No cierres esta página sin comprobarlo.'),1,[['Comprobar estado',()=>comprueba()]]);
+const cambiar=['Cambiarla por lo nuevo',()=>{cambia=true;F.requestSubmit();cambia=false}],dejar=['Dejarla como estaba',async()=>{const p=P;if(p.deja){ocupa('Comprobando…');const r=await pide({accion:'descarta',id:p.id});ocupa();if(!r.ok){duda();return}if(r.existe)V=r.reserva}hecho(V);baja()}];
+/* lo que hay en el formulario no es lo que tiene el restaurante: se dice y decide el cliente */
+const QUE={dia:'el día',hora:'la hora',para:'el servicio',personas:'las personas',contacto:'el nombre, el teléfono o el comentario'},choca=(r,c=[],pre='')=>{V=r;const q=c.length?` No hemos aplicado lo que has cambiado: ${c.map(k=>QUE[k]).join(', ')}.`:'';
+if(r.estado==='Pendiente')dice(pre||'Ya tenemos tu solicitud anterior.',mesa(r)+' Está pendiente de confirmar.'+q,1,[cambiar,dejar]);else if(r.estado==='Confirmada')dice(pre||'Tu reserva anterior ya está confirmada.',mesa(r)+(pre?' El restaurante ya la ha confirmado.':'')+q+` Para cambiarla, llámanos al ${TEL}.`,1,[dejar]);else dice(r.estado==='Cambiada'?'Esa solicitud ya la cambiaste por otra.':'Tu solicitud anterior está cancelada.',mesa(r)+' Lo que has escrito ahora no está pedido.',1,[otra])};
+/* pregunta qué fue de la última. Si no hay nada escrito (tras recargar), un cambio a medias se da por no hecho */
+const comprueba=async ini=>{const p=P,con=!ini&&escrito(),d=con?datos():{};if(!ini)ocupa('Comprobando…');const r=await pide({accion:!con&&p.deja?'descarta':'consulta',id:p.id,...d});let a=null;if(r.ok&&!r.existe&&p.deja)a=await pide({accion:'consulta',id:p.deja,...d});if(!ini)ocupa();if(P!==p)return;
+if(!r.ok||a&&!a.ok)duda();
+else if(a&&a.existe){if(con){recuerda({...p,duda:1});choca(a.reserva,a.cambian)}else{recuerda({id:p.deja});situa(a.reserva,'',[otra],' El último cambio no nos ha llegado.')}}
+else if(!r.existe){if(ini&&Date.now()-p.t>36e5)recuerda(null);else recuerda({id:p.id,t:p.t,duda:1});dice('Tu solicitud no nos ha llegado.','No hay ninguna mesa pedida. Puedes volver a pedirla.',1)}
+else{recuerda({id:p.id});if(r.reserva.dia<iso(mad())){recuerda(null);calla(F)}else if(!con)situa(r.reserva,'',[otra]);else if(r.cambian.length)choca(r.reserva,r.cambian);else hecho(r.reserva,d.nombre)}
+if(!ini)baja()};
+F.addEventListener('input',()=>P||calla(F));F.addEventListener('submit',async e=>{e.preventDefault();if(env.disabled)return;
+const p0=P||!esM&&lee()||{id:nid()},nuevo=cambia&&!p0.deja,p=nuevo?{id:nid(),deja:p0.id}:{id:p0.id,deja:p0.deja},d=ULT=datos();recuerda({...p,duda:1});ocupa('Enviando…');
+const r=await pide({accion:'reservar',id:p.id,sustituye:p.deja,...d});ocupa();
+if(r.ok){recuerda({id:p.id});hecho(r.reserva,d.nombre)}
+else if(r.error==='distinta'){recuerda({id:p.id});choca(r.reserva,r.cambian)}
+else if(r.error==='cambio'&&p.deja){recuerda({id:p.deja});if(r.reserva)choca(r.reserva,[],'No hemos hecho el cambio.');else{recuerda(null);dice('No hemos hecho el cambio.',`Tu solicitud anterior ya no nos consta. Llámanos al ${TEL}.`,1)}}
+else if(r.error==='descartada'){recuerda(p.deja?{id:p.deja}:null);dice('No la hemos enviado.','Vuelve a pulsar el botón, por favor.',1)}
+else if(r.error==='fallo'||!FALLO[r.error])duda();
+else{/* rechazada: no está guardada. Si antes hubo un envío sin respuesta, se sigue recordando por si aún llega */ULT=null;recuerda(!nuevo&&p0.duda?p0:p.deja?{id:p.deja}:null);if(p.deja&&V)dice('No hemos hecho el cambio.',FALLO[r.error]+' Sigue en pie la que ya tenías: '+mesa(V),1,[cambiar,dejar]);else{caj.textContent=FALLO[r.error];caj.classList.add('mal');caj.style.display='block'}if(r.error==='lleno'||r.error==='cerrado')trae();else horas()}
+baja()});
+if(!esM&&(P=lee()))comprueba(1);
+}
+</script>
+<script>
+(()=>{const f=document.querySelector('.fija'),o=f&&f.dataset.oc&&document.querySelector(f.dataset.oc);if(o)new IntersectionObserver(([x])=>f.classList.toggle('no',x.isIntersecting),{rootMargin:'-120px 0px -90px'}).observe(o)})();
+/* mientras un panel está abierto, el resto de la página no se puede tocar ni con el teclado */
+window.encierra=(p,o,fuera=[])=>{for(const x of document.body.children)if(x!==p&&!fuera.includes(x)&&!/^(SCRIPT|STYLE)$/.test(x.tagName)&&!x.matches('.sm-panel,.sm-veil,[role=status]'))x.inert=o;
+p.onkeydown=o?e=>{if(e.key!=='Tab')return;const l=[...p.querySelectorAll('a[href],button:not(:disabled),input,select,textarea')].filter(x=>x.offsetParent),a=l[0],z=l[l.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}:null};
+(()=>{const nav=document.querySelector('header nav');if(!nav)return;const all=[...nav.querySelectorAll('a')],cta=all.find(a=>a.matches('.cta')),links=all.filter(a=>a!==cta&&!a.matches('.lang')),root=document.documentElement;
+const btn=document.createElement('button');btn.type='button';btn.className='sm-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sm-panel');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú';nav.appendChild(btn);
+const veil=document.createElement('div');veil.className='sm-veil';const p=document.createElement('aside');p.className='sm-panel';p.id='sm-panel';p.setAttribute('aria-label','Menú');p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.inert=true;
+p.innerHTML='<div class="sm-head"><span></span><button type="button" class="sm-x" aria-label="Cerrar menú">×</button></div><div class="sm-links"></div>';p.querySelector('span').textContent=document.title.split(' · ')[0];
+for(const a of links){const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();p.querySelector('.sm-links').appendChild(c)}
+if(cta){const c=document.createElement('a');c.className='sm-cta';c.href=cta.getAttribute('href');Object.assign(c.dataset,cta.dataset);c.textContent=cta.dataset.t||cta.textContent.trim();p.appendChild(c)}
+document.body.append(veil,p);const set=o=>{root.classList.toggle('sm-open',o);btn.setAttribute('aria-expanded',o);p.inert=!o;encierra(p,o);document.body.style.overflow=o?'hidden':'';(o?p.querySelector('.sm-x'):btn).focus({preventScroll:true})};
+btn.onclick=()=>set(true);veil.onclick=p.querySelector('.sm-x').onclick=()=>set(false);p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('sm-open'))set(false)});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&root.classList.contains('sm-open'))set(false)})})();
+
+for(const l of document.querySelectorAll('[data-mas]')){const b=document.createElement('button'),n=+(l.className.match(/corta(\d)/)||[0,99])[1];b.type='button';b.className='vermas';b.textContent=l.dataset.mas;b.onclick=()=>{l.classList.add('abierta');b.hidden=true;l.children[n]&&(l.children[n].querySelector('button')||l.children[n]).focus?.({preventScroll:true})};l.after(b);const v=()=>{b.hidden=l.classList.contains('abierta')||l.children.length<=n};new MutationObserver(v).observe(l,{childList:true});v()}
+</script>
+<script>
+/* Solo en las muestras: los botones de llamar no marcan, lo explican. No va en la web que se entrega. */
+(()=>{const en=document.documentElement.lang==='en',d=document.createElement('div');let t;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));translate:-50% 0;z-index:1100;width:max-content;max-width:min(430px,calc(100vw - 32px));padding:14px 18px;border-radius:8px;background:#161616;color:#fff;font:600 16px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px #0005;opacity:0;visibility:hidden;transition:opacity .2s';document.body.append(d);
+addEventListener('click',e=>{const a=e.target.closest('a[data-tel]');if(!a)return;e.preventDefault();const n=a.dataset.tel.replace(/^\+34/,'').replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/,'$1 $2 $3 $4');d.textContent=en?`On the real site this button calls ${n}. This is only a sample, so it does not call.`:`En la web real, este botón llama al ${n}. Aquí no llama, porque es una muestra.`;d.style.opacity=1;d.style.visibility='visible';clearTimeout(t);t=setTimeout(()=>{d.style.opacity=0;d.style.visibility='hidden'},5000)})})();
+</script>
+</body>
+</html>
