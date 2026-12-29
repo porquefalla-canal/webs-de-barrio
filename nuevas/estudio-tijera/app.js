@@ -78,7 +78,7 @@ $('aca').onclick=e=>{const b=e.target.closest('button');if(!b)return;Q.a=+b.data
 $('pide').addEventListener('click',()=>{const I=lleva();if(!I.length)return;S.sv=I;S.tono=COL[Q.c][2]?COL[Q.c][1].toLowerCase():'';S.largo=LAR[Q.l][3]?LAR[Q.l][1].toLowerCase():'';S.st=ACA[Q.a][0]==='rizo'?'sara':'any';S.time=null;cabe();draw()});$('otra').onclick=()=>irA('color');
 cabe();draw();pinta();valida($('f'));enviado($('f'),()=>{const d=DAYS.find(x=>iso(x)===S.day);return`Gracias, ${$('nombre').value.trim()}. En la web real tu cita del ${DIAS[d.getDay()]} ${d.getDate()} a las ${S.time} quedaría guardada y te llegaría un recordatorio. En esta prueba no se guarda nada.`});
 /* ---- la escena ---- */
-const R=document.documentElement,V=$('inicio'),cv=$('pelo'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;let M=null,An={t:null,c:null},p=0,pa=0,t0=0,sv_=1,cw=1,ch=1,V0=1,vert=false,pend=false,calma=0,onda=.72,rizo=0,forma=0,ult=0,ys=0,lento=0,nf=0,cal=1,tiempo=0,sA=1;
+const R=document.documentElement,V=$('inicio'),cv=$('pelo'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;let M=null,An={t:null,c:null},p=0,pa=0,t0=0,sv_=1,cw=1,ch=1,V0=1,vert=false,pend=false,calma=0,onda=.72,rizo=0,forma=0,ult=0,ys=0,lento=0,nf=0,cal=1,ant_=0,tope_=0,tiempo=0,sA=1;
 const r01=(a,b)=>Math.max(0,Math.min(1,(pa-a)/(b-a))),suv=t=>t*t*(3-2*t);
 const PASOS=[[-1,.105],[.17,.335],[.38,.595],[.64,.775],[.825,2]];
 const despierta=()=>{calma=0;if(!pend&&M){pend=true;requestAnimationFrame(paso)}};
@@ -86,7 +86,7 @@ const lee=()=>{const r=V.getBoundingClientRect(),L=r.height-V0;p=Math.max(0,Math
 let enCita=false;new IntersectionObserver(([e])=>{enCita=e.isIntersecting;lee()}).observe($('reservar'));
 const coloca=()=>{const a=cw/V0;vert=cw<=860||a<.86;if(vert)M.sitio(0,a*.94,1.28,2.42);else M.sitio(a*.46,Math.min(a*.40,.80),1.30,2.42)};
 const mide=()=>{cw=cv.clientWidth||innerWidth;ch=$('pega').clientHeight;const s=document.createElement('i');s.style.cssText='position:absolute;height:100svh;visibility:hidden';document.body.append(s);V0=s.offsetHeight||innerHeight;s.remove();if(M){const d=Math.min(devicePixelRatio||1,vert?2:1.75)*cal;cv.width=Math.round(cw*d);cv.height=Math.round(ch*d);coloca()}lee()};
-const paso=t=>{pend=false;if(!M||document.hidden)return;const dt=Math.min(.04,(t-t0)/1000||.016);t0=t;tiempo+=dt;pa+=(p-pa)*(1-Math.exp(-dt*10));
+const paso=t=>{pend=false;if(!M||document.hidden)return;const cr_=(t-t0)/1000||.016,dt=Math.min(.04,cr_);t0=t;tiempo+=dt;pa+=(p-pa)*(1-Math.exp(-dt*10));
  const ts=suv(r01(.12,.25)),cs=r01(.385,.56)*1.5,e={fondo:['#fdeaef','#f1bfcc'],exp:1.12,rizo:0};const col=i=>COL[i].slice(3,6).map(M.lin);
  if(An.t){An.t.k+=dt/1.5;if(An.t.k>=1)An.t=null}
  if(An.t){e.a=col(An.t.a);e.b=col(Q.c);e.ma=COL[An.t.a][6];e.mb=COL[Q.c][6];e.tinte=suv(An.t.k)}else{e.a=col(0);e.b=col(Q.c);e.ma=COL[0][6];e.mb=COL[Q.c][6];e.tinte=ts}
@@ -94,7 +94,7 @@ const paso=t=>{pend=false;if(!M||document.hidden)return;const dt=Math.min(.04,(t
  const A=ACA[Q.a],q=suv(r01(.60,.68)),qo=.72+(A[2]-.72)*q;onda+=(qo-onda)*(1-Math.exp(-dt*3.4));rizo+=(A[3]*q-rizo)*(1-Math.exp(-dt*3.4));forma+=((A[2]?q:0)-forma)*(1-Math.exp(-dt*3.4));e.forma=forma;e.onda=onda;e.rizo=rizo;
  /* las tijeras van justo donde está el corte y abren y cierran al avanzar */
  if(e.corte>0&&e.corte<1.42){const g=M.geo,u=e.corte*1.25*2-1,k=vert?.44:.54,y=g.Y0-g.alto*e.lar2*.985;e.tij={x:g.cx-u*g.hw+k*.52+(1-Math.min(1,e.corte*14))*1.2,y:y+.005,k,a:.07+.21*Math.abs(Math.sin(e.corte*15)),g:.03*Math.sin(e.corte*9)}}
- M.dibuja(e,dt,tiempo,Math.min(1,V0/ch));calma+=dt;lento+=dt;if(++nf>=40){const m=lento/nf;nf=lento=0;if(!window.__pinta&&m>.026&&M.densidad>.35){M.densidad*=.78}else if(!window.__pinta&&m>.030&&cal>.6){cal*=.82;mide()}}
+ M.dibuja(e,dt,tiempo,Math.min(1,V0/ch));calma+=dt;lento+=cr_>.25?dt:cr_;if(++nf>=40){const m=lento/nf;nf=lento=0;if(!window.__pinta&&m>.026&&M.densidad>.35&&!tope_){if(ant_&&m>ant_*.88){tope_=1;M.densidad=1}else{ant_=m;M.densidad*=.78}}else if(!window.__pinta&&m>.030&&cal>.6&&!tope_){cal*=.82;mide()}}
  const act=An.t||An.c||Math.abs(p-pa)>.0004;if(V.getBoundingClientRect().bottom>0&&(act||calma<9))despiertaYa()};
 const despiertaYa=()=>{if(!pend){pend=true;requestAnimationFrame(paso)}};
 cv.addEventListener('pointermove',e=>{if(!M||!M.asp)return;const r=cv.getBoundingClientRect(),x=((e.clientX-r.left)/cw*2-1)*(cw/V0),y=1-(e.clientY-r.top)/V0*2,H=M.mano,t=performance.now();if(H.t&&t-H.t<120){const d=Math.max(8,t-H.t)/1000;H.vx=Math.max(-5,Math.min(5,(x-H.x)/d));H.vy=Math.max(-5,Math.min(5,(y-H.y)/d))}H.x=x;H.y=y;H.t=t;H.on=1;despierta()},{passive:true});for(const n of['pointerleave','pointerup','pointercancel'])cv.addEventListener(n,()=>{if(M)M.mano.on=0});

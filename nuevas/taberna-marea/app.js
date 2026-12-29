@@ -107,7 +107,7 @@ dh();const VA=valida($('f'));$('dia').min=iso(ahora);alVolver(dh);$('dia').addEv
 enviado($('f'),()=>`Gracias, ${$('nombre').value.trim()}. En la web real, el restaurante recibiría tu mesa para ${$('pax').value} el ${fecha($('dia').value)} a las ${hora}${$('zona').selectedIndex?`, en ${$('zona').value.toLowerCase()}`:''}${$('com').value.trim()?` (${$('com').value.trim()})`:''}${AP.size?`, con esto apuntado: ${[...AP].join(', ')}`:''}, y te confirmaría por WhatsApp. En esta prueba no se envía nada.`);
 /* ---- la orilla ---- */
 const TRES=["Almejas a la marinera","Paella de marisco","Gambas al ajillo"],tres=()=>{$('tres').innerHTML=TRES.map((n,i)=>{const x=D.find(q=>q.n===n);return`<div class="et" id="et${i}"><b>${esc(n)}</b><span>${eu(x.p)}</span>${btn(n,'b').replace('para mi mesa','')}</div>`}).join('');etq()};
-const R=document.documentElement,V=$('inicio'),cv=$('mar');let M=null,cw=1,ch=1,V0=1,vert=false,p=0,pa=0,t0=0,tm=6,pend=false,cal=1,lento=0,nf=0,act=0,PL=[],enMesa=false;
+const R=document.documentElement,V=$('inicio'),cv=$('mar');let M=null,cw=1,ch=1,V0=1,vert=false,p=0,pa=0,t0=0,tm=6,pend=false,cal=1,ant_=0,tope_=0,mal_=0,lento=0,nf=0,act=0,PL=[],enMesa=false;
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),s3=t=>t*t*(3-2*t),tr=(a,b)=>s3(cl((pa-a)/(b-a)));
 const monta=()=>{const W=vert?3.4:7,h=W*V0/cw/2;if(vert){const x=-W*.255;PL=[[x,h*.55,.68,1.62,.2],[x,-.04,.74,1.62,-.1],[x-.02,-h*.61,.54,1.95,.15]]}else{const k=Math.min(1,cw/1280);PL=[[-2.25,.42,.80,1.62,.2],[-.05,.42,.98,1.62,-.1],[2.15,.42,.64,1.95,.15]];const a=h<1.9?.8:1;PL=PL.map(q=>[q[0],q[1],q[2]*a,q[3],q[4]])}};
 const cam=()=>{const W=(vert?3.4:7)*(1+.035*Math.cos(pa*7));return[0,0,W]};
@@ -116,10 +116,10 @@ const lee=()=>{const r=V.getBoundingClientRect(),L=r.height-V0;p=cl(-r.top/L);if
 new IntersectionObserver(([e])=>{enMesa=e.isIntersecting;lee()}).observe($('reservar'));
 const des=()=>{act=performance.now();sigue()},sigue=()=>{if(!pend&&M){pend=true;requestAnimationFrame(paso)}};
 const mide=()=>{const s=document.createElement('i');s.style.cssText='position:absolute;height:100svh;visibility:hidden';document.body.append(s);V0=s.offsetHeight||innerHeight;s.remove();cw=$('pega').clientWidth;ch=$('pega').clientHeight;vert=cw<=860||cw/V0<.86;if(M){const d=Math.min(devicePixelRatio||1,vert?1.7:1.35)*cal;cv.width=Math.round(cw*d);cv.height=Math.round(ch*d);monta();etq()}lee()};
-const paso=t=>{pend=false;if(!M||document.hidden)return;const q=t-act;if(q>900&&t-t0<31)return sigue();const dt=Math.min(.05,(t-t0)/1000||.016);t0=t;tm+=dt;pa+=(p-pa)*(1-Math.exp(-dt*8));
+const paso=t=>{pend=false;if(!M||document.hidden)return;const q=t-act;if(q>900&&t-t0<31)return sigue();const cr_=(t-t0)/1000||.016,dt=Math.min(.05,cr_);t0=t;tm+=dt;pa+=(p-pa)*(1-Math.exp(-dt*8));
  const W=cam(),h=W[2]*ch/cw/2,dir=vert?[.119,.993]:[-.944,.330],ex=Math.abs(dir[0])*W[2]/2+Math.abs(dir[1])*h,m0=vert?-h*.36:-.75,m1=ex+8.2,m2=-ex-(vert?.25:-.35);const su=tr(.05,.26),ba=tr(.42,.62),mar=m0+(m1-m0)*su+(m2-m1)*ba,dy=(ch-V0)/2*W[2]/cw;
  M.dibuja({dir,cam:[0,-dy,W[2]],mar,moj:pa>.30?ex+9:mar+.42,bla:pa>.82?-ex-1.6+(2*ex+5.2)*tr(.82,.985):-99,platos:pa>.43?PL:[],pa:s3(cl((pa-.43)/.07))},tm);
- lento+=dt;if(++nf>=30){const m=lento/nf;nf=lento=0;if(!window.__pinta&&q<900){if(m>.027&&cal>.42){cal*=.80;mide()}else if(m>.075)return quita()}}
+ lento+=cr_>.25?dt:cr_;if(++nf>=30){const m=lento/nf;nf=lento=0;if(!window.__pinta&&q<900){if(m>.027&&cal>.42&&!tope_){if(ant_&&m>ant_*.88){tope_=1;cal=Math.min(1,cal/.80)}else{ant_=m;cal*=.80}mide()}else if(m>.075&&++mal_>1)return quita()}}
  if(V.getBoundingClientRect().bottom>0)sigue()};
 const irA=id=>{const d=$(id);let y=d.getBoundingClientRect().top+scrollY-(id==='inicio'||id==='menu'?0:40);if(id==='menu'&&M){const r=V.getBoundingClientRect();y=r.top+scrollY+(r.height-V0)*.32}else if(id==='carta'&&M)y=d.getBoundingClientRect().top+scrollY-20;const l=quieto||Math.abs(y-scrollY)>innerHeight*2.6;scrollTo({top:y,behavior:l?'instant':'smooth'});const x=id==='menu'?$('p1'):d;x.tabIndex=-1;x.focus({preventScroll:true})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const i=a.getAttribute('href').slice(1);if(!$(i))return;e.preventDefault();irA(i)});
