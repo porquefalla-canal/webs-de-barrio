@@ -9,7 +9,7 @@ header{position:fixed;inset:0 0 auto;z-index:9;height:var(--cab);display:flex;al
 /* ---- el pan ---- */
 .viaje{height:620svh;position:relative}.pega{position:sticky;top:0;height:100lvh;overflow:clip;background:#ead6c4}.quieta img,#pan{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#pan{display:none}.vivo #pan{display:block}.funde{position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(#f4f3f100,var(--ma));opacity:var(--fu,0)}
 .ui{position:absolute;inset:0 0 auto;height:100svh;max-width:1440px;margin:auto;pointer-events:none}.ui>*{position:absolute;left:var(--m)}.ui a,.ui button,.ui label,.ui form{pointer-events:auto}
-.tit{top:50%;transform:translateY(-50%);max-width:min(44vw,640px)}h1{font-size:clamp(44px,5.6vw,88px);line-height:1}.bs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tit{top:50%;transform:translateY(-50%);max-width:min(44vw,640px)}h1{font-size:clamp(40px,4.65vw,78px);line-height:1}.bs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .nota-pan{bottom:9svh;max-width:21ch;font-size:clamp(23px,2.1vw,31px);line-height:1.25;font-weight:600;text-wrap:balance;background:var(--bl);padding:20px 24px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--az)}#n2{max-width:25ch}
 .tit,.nota-pan,.etq{transition:opacity .26s,visibility .26s}.no{opacity:0;visibility:hidden}
 /* la etiqueta esmaltada */

@@ -76,7 +76,7 @@ $('f').addEventListener('submit',turno,true);const VA=valida($('f'));draw();$('d
 $('f').addEventListener('submit',e=>{if(!hayCesta){e.preventDefault();e.stopImmediatePropagation();const o=$('f').querySelector('.ok');o.innerHTML='Tu encargo está vacío. <a href="#productos">Elige algo del mostrador</a>.';o.style.display='block'}});
 enviado($('f'),()=>`Gracias, ${$('nombre').value.trim()}. En la web real, la panadería recibiría este encargo por WhatsApp: ${lineas().map(([i,q])=>`${q} × ${nom(i)}`).join(', ')}. Para el ${fecha($('dia').value)}, de ${$('hora').value}${$('com').value.trim()?'. '+$('com').value.trim():''}. Total, ${$('tot').textContent}. En esta prueba no se envía nada.`);
 /* ---- la toma: una secuencia de fotogramas que avanza y retrocede con el dedo ---- */
-const ANCHA=false,R=document.documentElement,V=$('inicio'),cv=$('pan'),x=cv.getContext('2d',{alpha:false}),N=80,NX=13,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+const ANCHA=true,R=document.documentElement,V=$('inicio'),cv=$('pan'),x=cv.getContext('2d',{alpha:false}),N=80,NX=13,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData);
 let jg='',B=[],bm=new Map(),pide=new Set(),act=0,obj=0,vis=0,w=0,h=0,sv=1,t0=0,cola=0,modo='viaje',X={v:NX-1,de:null,a:null,k:1},dir=1,ses=0;
 const url=(t,i)=>`sec/${jg}-${t}${String(i).padStart(2,'0')}.webp`;
 /* se guardan los archivos comprimidos; solo se tienen abiertos los que rodean al que se ve, para no llenar la memoria del móvil */
