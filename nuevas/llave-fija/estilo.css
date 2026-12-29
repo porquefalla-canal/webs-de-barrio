@@ -34,3 +34,6 @@ header{position:fixed;inset:0 0 auto;z-index:9;height:var(--cab);display:flex;al
 /* sin animación */
 html:not(.vivo) :is(.viaje,.pega,.ui){height:auto;position:relative;overflow:visible}html:not(.vivo) .quieta img{height:100svh;inset:0 0 auto}html:not(.vivo) .pa{position:relative;inset:auto;transform:none;opacity:1;visibility:visible;padding:40px var(--m);width:auto}html:not(.vivo) #p0{min-height:100svh;align-content:center;padding-top:calc(var(--cab) + 8px)}html:not(.vivo) #p0>*{max-width:min(47vw,700px)}@media(max-width:860px){html:not(.vivo) #p0>*{max-width:none}html:not(.vivo) .sin{flex-wrap:wrap}html:not(.vivo) #p1 :is(h2,.sin,.res){padding-inline:0}html:not(.vivo) #p1>.b{margin:0}}html:not(.vivo) #p1{padding:40px var(--m)}@media(max-aspect-ratio:86/100){html:not(.vivo) .quieta img{inset:26svh 0 auto;height:62svh;-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 86%,transparent)}}html:not(.vivo) .tag{display:none}html:not(.vivo) .ancla{top:100svh!important}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+
+/* el lienzo no se ve hasta que tiene algo pintado */
+#gri{opacity:0}.pintado #gri{opacity:1}
