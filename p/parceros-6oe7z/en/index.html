@@ -137,7 +137,7 @@ footer div:first-child{height:44px;background:linear-gradient(var(--am) 50%,var(
 .piz .t{padding-right:clamp(100px,30vw,190px);min-height:clamp(170px,50vw,300px)}.piz .t .rd{--ar:.4831;--d:clamp(82px,24.5vw,146px);left:calc(100% - var(--d)*.44);top:calc(50% - 6px)}
 .carta>.rd{--d:clamp(126px,40vw,190px);left:calc(100% - var(--d)*.4);top:34px}.gr form .rd{--d:clamp(74px,22vw,120px);left:calc(100% - 22px - var(--d)*.5)}
 .vis .rd{--d:clamp(80px,27vw,150px);left:calc(100% - var(--d)*.54);top:50%}
-.hero .fej{font-size:11.5px;bottom:auto;top:8px;right:8px;left:auto}}
+.hero .fej{font-size:12.5px;bottom:auto;top:8px;right:8px;left:auto}}
 @media(min-width:861px) and (max-width:1120px){.vis .rd{display:none}}
 @media(max-width:480px){.gr .fila{grid-template-columns:1fr 1fr}.gr .b{padding:0 12px}.logo{font-size:26px}nav .cta{padding:0 13px;font-size:16px}.dic dl{grid-template-columns:1fr;gap:18px}.dic dt{font-size:27px}}
 
@@ -200,9 +200,11 @@ const alVolver=f=>document.addEventListener('visibilitychange',()=>{if(!document
 /* día y hora: la lista solo ofrece las horas de ese día; si la elegida deja de valer, se pide otra */
 const porHorario=(D,S,H,{fin=.5,ya=.5}={})=>{const T=[...S.options].map(o=>o.value);S.required=true;
 const pon=()=>{const v=D.value,L=v?validas(T,v,H,fin,ya):T,a=S.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;S.innerHTML=(L.includes(a)?'':'<option value="">Choose a time</option>')+L.map(t=>`<option>${t}</option>`).join('');S.value=L.includes(a)?a:'';D.setCustomValidity(c?'We are closed that day. Please choose another.':L.length?'':'No times left that day. Please choose another.')};
-D.min=iso(ahora);D.addEventListener('change',()=>{pon();if(!D.validity.valid)D.reportValidity()});alVolver(pon);pon();return pon};
+D.min=iso(ahora);D.addEventListener('change',()=>{pon();if(!D.validity.valid)D.reportValidity()});/* al enviar se vuelve a mirar: si la hora ha pasado con la página abierta, no sale */
+document.addEventListener('submit',e=>{if(e.target!==D.form)return;D.dispatchEvent(new Event('change'));if(!D.form.noValidate&&!(D.validity.valid&&S.validity.valid)){e.preventDefault();e.stopImmediatePropagation();D.form.reportValidity()}},true);alVolver(pon);pon();return pon};
 /* sin selector de día: se ofrece el primer día con horas y la etiqueta dice cuál es */
-const proximo=(S,H,E,txt,{fin=.5,ya=.5,pronto}={})=>{const T=[...S.options].map(o=>o.value);const pon=()=>{const a=S.value;for(let i=0;i<8;i++){const d=mad();d.setDate(d.getDate()+i);const L=validas(T,iso(d),H,fin,ya);if(!L.length)continue;const y=!i&&pronto&&estado(H).ab;S.innerHTML=(y?`<option>${pronto}</option>`:'')+L.map(t=>`<option>${t}</option>`).join('');S.value=y&&(a===pronto||!L.includes(a))?pronto:L.includes(a)?a:L[0];S.dataset.dia=i===0?'hoy':i===1?'mañana':'el '+DIAS[d.getDay()];E.textContent=txt(S.dataset.dia);return}};alVolver(pon);pon()};
+const proximo=(S,H,E,txt,{fin=.5,ya=.5,pronto}={})=>{const T=[...S.options].map(o=>o.value);const pon=()=>{const a=S.value;for(let i=0;i<8;i++){const d=mad();d.setDate(d.getDate()+i);const L=validas(T,iso(d),H,fin,ya);if(!L.length)continue;const y=!i&&pronto&&estado(H).ab;S.innerHTML=(y?`<option>${pronto}</option>`:'')+L.map(t=>`<option>${t}</option>`).join('');S.value=y&&(a===pronto||!L.includes(a))?pronto:L.includes(a)?a:L[0];S.dataset.dia=i===0?'hoy':i===1?'mañana':'el '+DIAS[d.getDay()];E.textContent=txt(S.dataset.dia);return}};
+document.addEventListener('submit',e=>{if(e.target!==S.form)return;const a=S.value,d=S.dataset.dia;pon();if(S.value===a&&S.dataset.dia===d)return;e.preventDefault();e.stopImmediatePropagation();const o=S.form.querySelector('.ok');o.textContent='That time has passed. We have set the next free one: check it and send again.';o.style.display='block';S.focus()},true);alVolver(pon);pon()};
 const fecha=v=>v?v.split('-').reverse().join('/'):'';
 /* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;

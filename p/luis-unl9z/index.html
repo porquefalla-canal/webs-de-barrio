@@ -132,7 +132,7 @@ footer .palo{height:22px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;just
 .barra{position:relative;order:0;left:0!important;top:0;margin:0;width:auto;height:22px;transform:none;border:0;border-block:4px solid #fff}
 .hero h1{font-size:clamp(34px,min(10.6vw,6.4svh),64px)}.hero h1+p{display:none}.lib{margin-top:clamp(10px,2svh,18px)}.lib strong{font-size:17px;margin-bottom:8px}.lib a{display:none}#pron button{flex:1 1 0;padding:0 8px;font-size:17px}
 .res .rd{--d:clamp(42px,11.6vw,66px);left:calc(100vw - 2*clamp(18px,4.5vw,60px) - var(--d)*1.1);top:44%}.vis>.rd{--d:clamp(118px,37vw,220px)}.vis{padding-bottom:clamp(76px,20vw,120px)}
-.hero .fej{bottom:auto;top:10px;right:10px;font-size:11.5px}}
+.hero .fej{bottom:auto;top:10px;right:10px;font-size:12.5px}}
 @media(min-width:861px) and (max-height:620px){.hero h1+p{display:none}.lib{margin-top:16px}}
 @media(max-width:480px){.logo{font-size:18px}nav .cta{padding:0 14px;font-size:16px}}
 .pan{--sbp:.1}
@@ -193,9 +193,11 @@ const alVolver=f=>document.addEventListener('visibilitychange',()=>{if(!document
 /* día y hora: la lista solo ofrece las horas de ese día; si la elegida deja de valer, se pide otra */
 const porHorario=(D,S,H,{fin=.5,ya=.5}={})=>{const T=[...S.options].map(o=>o.value);S.required=true;
 const pon=()=>{const v=D.value,L=v?validas(T,v,H,fin,ya):T,a=S.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;S.innerHTML=(L.includes(a)?'':'<option value="">Elige hora</option>')+L.map(t=>`<option>${t}</option>`).join('');S.value=L.includes(a)?a:'';D.setCustomValidity(c?'Ese día está cerrado. Elige otro.':L.length?'':'Para ese día ya no quedan horas. Elige otro.')};
-D.min=iso(ahora);D.addEventListener('change',()=>{pon();if(!D.validity.valid)D.reportValidity()});alVolver(pon);pon();return pon};
+D.min=iso(ahora);D.addEventListener('change',()=>{pon();if(!D.validity.valid)D.reportValidity()});/* al enviar se vuelve a mirar: si la hora ha pasado con la página abierta, no sale */
+document.addEventListener('submit',e=>{if(e.target!==D.form)return;D.dispatchEvent(new Event('change'));if(!D.form.noValidate&&!(D.validity.valid&&S.validity.valid)){e.preventDefault();e.stopImmediatePropagation();D.form.reportValidity()}},true);alVolver(pon);pon();return pon};
 /* sin selector de día: se ofrece el primer día con horas y la etiqueta dice cuál es */
-const proximo=(S,H,E,txt,{fin=.5,ya=.5,pronto}={})=>{const T=[...S.options].map(o=>o.value);const pon=()=>{const a=S.value;for(let i=0;i<8;i++){const d=mad();d.setDate(d.getDate()+i);const L=validas(T,iso(d),H,fin,ya);if(!L.length)continue;const y=!i&&pronto&&estado(H).ab;S.innerHTML=(y?`<option>${pronto}</option>`:'')+L.map(t=>`<option>${t}</option>`).join('');S.value=y&&(a===pronto||!L.includes(a))?pronto:L.includes(a)?a:L[0];S.dataset.dia=i===0?'hoy':i===1?'mañana':'el '+DIAS[d.getDay()];E.textContent=txt(S.dataset.dia);return}};alVolver(pon);pon()};
+const proximo=(S,H,E,txt,{fin=.5,ya=.5,pronto}={})=>{const T=[...S.options].map(o=>o.value);const pon=()=>{const a=S.value;for(let i=0;i<8;i++){const d=mad();d.setDate(d.getDate()+i);const L=validas(T,iso(d),H,fin,ya);if(!L.length)continue;const y=!i&&pronto&&estado(H).ab;S.innerHTML=(y?`<option>${pronto}</option>`:'')+L.map(t=>`<option>${t}</option>`).join('');S.value=y&&(a===pronto||!L.includes(a))?pronto:L.includes(a)?a:L[0];S.dataset.dia=i===0?'hoy':i===1?'mañana':'el '+DIAS[d.getDay()];E.textContent=txt(S.dataset.dia);return}};
+document.addEventListener('submit',e=>{if(e.target!==S.form)return;const a=S.value,d=S.dataset.dia;pon();if(S.value===a&&S.dataset.dia===d)return;e.preventDefault();e.stopImmediatePropagation();const o=S.form.querySelector('.ok');o.textContent='Esa hora ya ha pasado. Hemos puesto la siguiente libre: revísala y vuelve a enviar.';o.style.display='block';S.focus()},true);alVolver(pon);pon()};
 const fecha=v=>v?v.split('-').reverse().join('/'):'';
 /* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
@@ -214,7 +216,9 @@ const T=[[10,20],[10,20],[10,20],[10,21],[9,15]],HR={2:T[0],3:T[1],4:T[2],5:T[3]
 const hoy=new Date(ahora);hoy.setHours(0,0,0,0);const DAYS=[...Array(14)].map((_,i)=>{const d=new Date(hoy);d.setDate(d.getDate()+i);return d});
 const S={svc:"corte",day:null,time:null};
 const ocup=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%997;return h%4<1},abre=d=>FES.includes(iso(d).slice(5))?null:HR[d.getDay()];
-const libres=(d,svc)=>{const r=abre(d);if(!r)return[];const m=SV.find(x=>x.id===svc).m,o=[],lleno=t=>{for(let u=t;u<t+m;u+=30)if(ocup(iso(d)+hh(u/60)))return true;return false};for(let t=r[0]*60;t+m<=r[1]*60;t+=30){const l=hh(t/60);o.push([l,(iso(d)===iso(hoy)&&t<=horaN*60+20)||lleno(t)])}return o};
+/* la hora de ahora, no la de cuando se abrió la página */
+const hL=()=>{const n=mad();return iso(n)===iso(ahora)?n.getHours()+n.getMinutes()/60:99};
+const libres=(d,svc)=>{const r=abre(d);if(!r)return[];const m=SV.find(x=>x.id===svc).m,o=[],lleno=t=>{for(let u=t;u<t+m;u+=30)if(ocup(iso(d)+hh(u/60)))return true;return false};for(let t=r[0]*60;t+m<=r[1]*60;t+=30){const l=hh(t/60);o.push([l,(iso(d)===iso(hoy)&&t<=hL()*60+20)||lleno(t)])}return o};
 S.day=iso(DAYS.find(d=>libres(d,S.svc).some(x=>!x[1])));
 const cuando=d=>{const n=Math.round((d-hoy)/864e5);return n===0?'Hoy':n===1?'Mañana':May(DIAS[d.getDay()])+' '+d.getDate()};
 const atajos=()=>{const o=[];for(const d of DAYS)for(const[l,off]of libres(d,S.svc))if(!off&&o.length<2&&o.filter(x=>x[0]===d).length<1)o.push([d,l]);$('pron').innerHTML=o.map(([d,l])=>`<button type="button" data-d="${iso(d)}" data-t="${l}">${cuando(d)}, ${l}</button>`).join('')};
@@ -228,6 +232,8 @@ const draw=()=>{atajos();$('svc').innerHTML=SV.map(s=>`<button type="button" ari
 $('pasos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.svc){S.svc=D.svc;cabe()}if(D.day){S.day=D.day;S.time=null}if(D.t)S.time=D.t;document.querySelector('.cita .ok').style.display='none';draw()};
 $('pron').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.day=b.dataset.d;S.time=b.dataset.t;draw();$('reservar').scrollIntoView()};
 horario(H,$('hours'));draw();
+/* al enviar se mira otra vez: con la página abierta, esa hora puede haber pasado */
+document.addEventListener('submit',e=>{if(e.target!==$('f')||!(S.time&&!libres(DAYS.find(x=>iso(x)===S.day),S.svc).some(x=>x[0]===S.time&&!x[1])))return;S.time=null;draw();e.preventDefault();e.stopImmediatePropagation();const o=$('f').querySelector('.ok');o.textContent='Esa hora ya ha pasado. Elige otra.';o.style.display='block';o.scrollIntoView({block:'center'})},true);alVolver(()=>{if(S.time&&!libres(DAYS.find(x=>iso(x)===S.day),S.svc).some(x=>x[0]===S.time&&!x[1])){S.time=null;draw();}});
 valida($('f'));enviado($('f'),()=>{const d=DAYS.find(x=>iso(x)===S.day);return`Gracias, ${$('nombre').value.trim()}. En la web real tu cita del ${DIAS[d.getDay()]} ${d.getDate()} a las ${S.time} quedaría guardada y te llegaría un recordatorio por WhatsApp. En esta propuesta no se guarda nada.`});
 /* La escena viva: un solo lienzo detrás de toda la página, que baja con ella. La tarjeta gráfica pinta el material de cada sección, la luz que se mece, las fotos y lo que flota.
    Sin WebGL2, en un aparato que no pueda con ello o con «reducir movimiento» se ve la página de siempre, quieta.

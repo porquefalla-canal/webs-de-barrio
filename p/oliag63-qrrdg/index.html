@@ -132,7 +132,7 @@ h1,h2,.logo,.gran{font-family:"Sofia Sans Extra Condensed",Impact,sans-serif;fon
 @media(max-width:860px){.men .w,.enc .w{grid-template-columns:minmax(0,1fr)}.logo{font-size:30px}
 .esc{--y:calc((100% - var(--bar))*.8)}.tx{top:clamp(16px,3.4svh,36px);translate:none;width:auto;right:var(--g)}.gran{font-size:clamp(64px,min(23vw,14svh),150px)}
 .cos.x1{left:15%;--t:min(26vw,15svh)}.cos.x2{left:52%;--t:min(56vw,29svh)}.cos.x4{left:88%;--t:min(23vw,14svh)}.cos.x2 img{margin-bottom:-6svh}.ho{display:grid;grid-template-columns:repeat(2,max-content)}.ho a{padding:8px 14px;min-height:56px}
-.hero .fej{bottom:calc(var(--bar) + 8px);font-size:11.5px}}
+.hero .fej{bottom:calc(var(--bar) + 8px);font-size:12.5px}}
 .gl .cie,.gl .sol{display:none}
 .gl .hero .tab{box-shadow:none}
 </style>
@@ -192,9 +192,11 @@ const alVolver=f=>document.addEventListener('visibilitychange',()=>{if(!document
 /* día y hora: la lista solo ofrece las horas de ese día; si la elegida deja de valer, se pide otra */
 const porHorario=(D,S,H,{fin=.5,ya=.5}={})=>{const T=[...S.options].map(o=>o.value);S.required=true;
 const pon=()=>{const v=D.value,L=v?validas(T,v,H,fin,ya):T,a=S.value,c=v&&!H[(new Date(v+'T12:00').getDay()+6)%7].length;S.innerHTML=(L.includes(a)?'':'<option value="">Elige hora</option>')+L.map(t=>`<option>${t}</option>`).join('');S.value=L.includes(a)?a:'';D.setCustomValidity(c?'Ese día está cerrado. Elige otro.':L.length?'':'Para ese día ya no quedan horas. Elige otro.')};
-D.min=iso(ahora);D.addEventListener('change',()=>{pon();if(!D.validity.valid)D.reportValidity()});alVolver(pon);pon();return pon};
+D.min=iso(ahora);D.addEventListener('change',()=>{pon();if(!D.validity.valid)D.reportValidity()});/* al enviar se vuelve a mirar: si la hora ha pasado con la página abierta, no sale */
+document.addEventListener('submit',e=>{if(e.target!==D.form)return;D.dispatchEvent(new Event('change'));if(!D.form.noValidate&&!(D.validity.valid&&S.validity.valid)){e.preventDefault();e.stopImmediatePropagation();D.form.reportValidity()}},true);alVolver(pon);pon();return pon};
 /* sin selector de día: se ofrece el primer día con horas y la etiqueta dice cuál es */
-const proximo=(S,H,E,txt,{fin=.5,ya=.5,pronto}={})=>{const T=[...S.options].map(o=>o.value);const pon=()=>{const a=S.value;for(let i=0;i<8;i++){const d=mad();d.setDate(d.getDate()+i);const L=validas(T,iso(d),H,fin,ya);if(!L.length)continue;const y=!i&&pronto&&estado(H).ab;S.innerHTML=(y?`<option>${pronto}</option>`:'')+L.map(t=>`<option>${t}</option>`).join('');S.value=y&&(a===pronto||!L.includes(a))?pronto:L.includes(a)?a:L[0];S.dataset.dia=i===0?'hoy':i===1?'mañana':'el '+DIAS[d.getDay()];E.textContent=txt(S.dataset.dia);return}};alVolver(pon);pon()};
+const proximo=(S,H,E,txt,{fin=.5,ya=.5,pronto}={})=>{const T=[...S.options].map(o=>o.value);const pon=()=>{const a=S.value;for(let i=0;i<8;i++){const d=mad();d.setDate(d.getDate()+i);const L=validas(T,iso(d),H,fin,ya);if(!L.length)continue;const y=!i&&pronto&&estado(H).ab;S.innerHTML=(y?`<option>${pronto}</option>`:'')+L.map(t=>`<option>${t}</option>`).join('');S.value=y&&(a===pronto||!L.includes(a))?pronto:L.includes(a)?a:L[0];S.dataset.dia=i===0?'hoy':i===1?'mañana':'el '+DIAS[d.getDay()];E.textContent=txt(S.dataset.dia);return}};
+document.addEventListener('submit',e=>{if(e.target!==S.form)return;const a=S.value,d=S.dataset.dia;pon();if(S.value===a&&S.dataset.dia===d)return;e.preventDefault();e.stopImmediatePropagation();const o=S.form.querySelector('.ok');o.textContent='Esa hora ya ha pasado. Hemos puesto la siguiente libre: revísala y vuelve a enviar.';o.style.display='block';S.focus()},true);alVolver(pon);pon()};
 const fecha=v=>v?v.split('-').reverse().join('/'):'';
 /* portada que avanza al bajar: H alto, E fijo; pinta(p de 0 a 1, e de entrada), monta() al medir, quita() si no hay movimiento */
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tr=(p,a,b)=>cl((p-a)/(b-a)),su=t=>t*t*(3-2*t),sal=t=>1-(1-t)**3;
