@@ -92,7 +92,7 @@ body>:where(section,footer,figure,div:not([class]),.pitch,.hoyb){position:relati
 /* la sombra de la ventana también pasa por encima de los papeles y de las fotos que no pinta el lienzo */
 .sbp,.sbf{overflow:clip}.sbp:not(.pos),.sbf:not(.pos){position:relative!important;inset:auto!important}
 .sbp::after,.sbf::after{content:"";position:absolute;inset:-70px;background:var(--hojas,none) 0 0/var(--hl,1050px);opacity:var(--sbp,.05);pointer-events:none;z-index:1}.sbf::after{opacity:.2}
-.gl .sbp::after,.gl .sbf::after{animation:mece 15s ease-in-out infinite alternate}@keyframes mece{0%{transform:translate(-34px,-18px)}50%{transform:translate(8px,22px)}100%{transform:translate(36px,-10px)}}
+@keyframes mece{0%{transform:translate(-34px,-18px)}50%{transform:translate(8px,22px)}100%{transform:translate(36px,-10px)}}
 .mc summary{display:inline-block;font-weight:600;color:var(--ver);padding:9px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.mc label{margin-top:6px}
 .tr{position:absolute;left:-9999px}.ok.mal{background:#fde9e4;color:#7a1c0c}.ok a{font-weight:700}.ok .ac{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.ok .ac .b{flex:1 1 auto;padding:10px 16px;font-size:17px}.pv{font-size:15.5px;color:var(--mut)}
 :root{color-scheme:light;--hh:84px;--ver:#1c6a45;--vero:#124a30;--verc:#dcefe2;--oro:#c1912c;--oroo:#7d5a0c;--tinta:#142e20;--mut:#4c6656;--foco:#7d5a0c;--borde:#1c6a4533;--rc:3px;--smp:#dcefe2;--smi:#142e20;--smc:#1c6a45}

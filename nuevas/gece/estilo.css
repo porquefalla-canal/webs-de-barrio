@@ -87,3 +87,5 @@ html:not(.gl) .grua{display:block;padding:0;position:relative}html:not(.gl) .gru
 @media(min-width:761px) and (min-aspect-ratio:43/50){html:not(.gl) .placa{top:auto;bottom:calc(100% - 100svh + 32svh);}}@media(min-width:761px) and (min-aspect-ratio:43/50) and (max-aspect-ratio:6/5){html:not(.gl) .placa{bottom:calc(100% - 100svh + 22px)}}@media(min-width:761px) and (min-aspect-ratio:6/5) and (max-aspect-ratio:7/5){html:not(.gl) .placa{bottom:calc(100% - 100svh + 36svh)}}
 html:not(.gl) .pinta{padding:0;display:block}html:not(.gl) .escribe{padding:0;display:block}html:not(.gl) #tuyo .caja{width:100%;border-radius:0;padding-inline:max(var(--m),50vw - 420px)}html:not(.gl) .escribe .caja{border-top:2px solid var(--lin)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* en móviles muy altos asomaba el borde del rótulo de la tienda detrás del logo */
+@media(max-width:760px) and (max-aspect-ratio:12/25){.gl #inicio::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:#050505;z-index:-1}}

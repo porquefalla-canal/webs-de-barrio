@@ -112,7 +112,7 @@ body>:where(section,footer,figure,div:not([class]),.pitch,.hoyb){position:relati
 /* la sombra de la ventana también pasa por encima de los papeles y de las fotos que no pinta el lienzo */
 .sbp,.sbf{overflow:clip}.sbp:not(.pos),.sbf:not(.pos){position:relative!important;inset:auto!important}
 .sbp::after,.sbf::after{content:"";position:absolute;inset:-70px;background:var(--hojas,none) 0 0/var(--hl,1050px);opacity:var(--sbp,.05);pointer-events:none;z-index:1}.sbf::after{opacity:.2}
-.gl .sbp::after,.gl .sbf::after{animation:mece 15s ease-in-out infinite alternate}@keyframes mece{0%{transform:translate(-34px,-18px)}50%{transform:translate(8px,22px)}100%{transform:translate(36px,-10px)}}
+@keyframes mece{0%{transform:translate(-34px,-18px)}50%{transform:translate(8px,22px)}100%{transform:translate(36px,-10px)}}
 :root{--pri:#1a3fc4;--prio:#122e96;--tinta:#0e1a44;--mut:#46517a;--borde:#0e1a4430;--linea:#1a3fc455;--foco:#0e1a44;--rc:4px;--cab:#fff;--smp:#1a3fc4;--smi:#fff;--smc:#fff;--smct:#1a3fc4;--tab:#e4ebff;--pieb:#0e1a44;--piet:#fff}
 body{font-family:"Sofia Sans",system-ui,sans-serif;font-size:18.5px}
 h1,h2,.logo,.gran{font-family:"Sofia Sans Extra Condensed",Impact,sans-serif;font-weight:900;line-height:.86;letter-spacing:-.012em}h2{font-size:clamp(50px,7vw,104px)}h3{font-weight:800;letter-spacing:-.015em}

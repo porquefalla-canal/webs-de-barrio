@@ -111,7 +111,7 @@ body>:where(section,footer,figure,div:not([class]),.pitch,.hoyb){position:relati
 /* la sombra de la ventana también pasa por encima de los papeles y de las fotos que no pinta el lienzo */
 .sbp,.sbf{overflow:clip}.sbp:not(.pos),.sbf:not(.pos){position:relative!important;inset:auto!important}
 .sbp::after,.sbf::after{content:"";position:absolute;inset:-70px;background:var(--hojas,none) 0 0/var(--hl,1050px);opacity:var(--sbp,.05);pointer-events:none;z-index:1}.sbf::after{opacity:.2}
-.gl .sbp::after,.gl .sbf::after{animation:mece 15s ease-in-out infinite alternate}@keyframes mece{0%{transform:translate(-34px,-18px)}50%{transform:translate(8px,22px)}100%{transform:translate(36px,-10px)}}
+@keyframes mece{0%{transform:translate(-34px,-18px)}50%{transform:translate(8px,22px)}100%{transform:translate(36px,-10px)}}
 :root{--pri:#063a4a;--prio:#0b5266;--tur:#35c3cc;--ama:#ffd21f;--tinta:#062d3a;--mut:#3f6570;--borde:#062d3a30;--linea:#062d3a44;--foco:#062d3a;--rc:12px;--cab:#35c3cc;--smb:#ffffff40;--smp:#35c3cc;--smi:#062d3a;--smc:#ffd21f;--smct:#062d3a;--tab:#fff;--pieb:#063a4a;--piet:#fff}
 body{font-family:Rubik,system-ui,sans-serif}
 h1,h2,.logo,.km{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.045em}h2{font-size:clamp(29px,4.1vw,58px)}h3{font-weight:700;letter-spacing:-.015em}

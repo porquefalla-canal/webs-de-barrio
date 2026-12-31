@@ -92,7 +92,7 @@ body>:where(section,footer,figure,div:not([class]),.pitch,.hoyb){position:relati
 /* la sombra de la ventana también pasa por encima de los papeles y de las fotos que no pinta el lienzo */
 .sbp,.sbf{overflow:clip}.sbp:not(.pos),.sbf:not(.pos){position:relative!important;inset:auto!important}
 .sbp::after,.sbf::after{content:"";position:absolute;inset:-70px;background:var(--hojas,none) 0 0/var(--hl,1050px);opacity:var(--sbp,.05);pointer-events:none;z-index:1}.sbf::after{opacity:.2}
-.gl .sbp::after,.gl .sbf::after{animation:mece 15s ease-in-out infinite alternate}@keyframes mece{0%{transform:translate(-34px,-18px)}50%{transform:translate(8px,22px)}100%{transform:translate(36px,-10px)}}
+@keyframes mece{0%{transform:translate(-34px,-18px)}50%{transform:translate(8px,22px)}100%{transform:translate(36px,-10px)}}
 :root{color-scheme:light;--agua:#bfe9e6;--aguac:#e6f7f5;--mar:#006a73;--maro:#00474e;--coral:#ff6a4d;--tinta:#06323a;--mut:#3f6870;--foco:#d23c1f;--borde:#006a7333;--rc:12px;--smp:#bfe9e6;--smi:#06323a;--smc:#006a73;--hh:76px;--g:clamp(18px,4.5vw,60px);--iz:max(var(--g),calc(50vw - 620px))}
 html{scroll-padding-top:var(--hh)}
 body{font-family:Epilogue,system-ui,sans-serif;color:var(--tinta);background:#fff}
@@ -162,6 +162,8 @@ footer{background:var(--agua);padding:26px 0;font-size:15px}footer .w{display:fl
 .mar .dia .w>div>*,.mar .dia .cs li,.mar .dia h3{will-change:opacity}
 .fija.tres{grid-template-columns:.85fr .85fr 1.5fr;gap:8px}.fija.tres .b{font-size:clamp(15px,4.3vw,18px);padding-inline:4px}
 @media(max-width:860px){.dia .rd{display:none!important}}
+/* la sombra del plato va dibujada debajo: con filter, Safari la recorta en un rectángulo */
+.pl img{filter:none;position:relative}.pl::before{content:"";position:absolute;left:1%;right:1%;top:38%;bottom:-15%;border-radius:50%;background:radial-gradient(closest-side,#5a2f15b3 0 52%,#5a2f1566 76%,#5a2f1500)}
 </style>
 </head>
 <body>

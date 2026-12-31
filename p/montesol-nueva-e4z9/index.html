@@ -91,7 +91,7 @@ body>:where(section,footer,figure,div:not([class]),.pitch,.hoyb){position:relati
 /* la sombra de la ventana también pasa por encima de los papeles y de las fotos que no pinta el lienzo */
 .sbp,.sbf{overflow:clip}.sbp:not(.pos),.sbf:not(.pos){position:relative!important;inset:auto!important}
 .sbp::after,.sbf::after{content:"";position:absolute;inset:-70px;background:var(--hojas,none) 0 0/var(--hl,1050px);opacity:var(--sbp,.05);pointer-events:none;z-index:1}.sbf::after{opacity:.2}
-.gl .sbp::after,.gl .sbf::after{animation:mece 15s ease-in-out infinite alternate}@keyframes mece{0%{transform:translate(-34px,-18px)}50%{transform:translate(8px,22px)}100%{transform:translate(36px,-10px)}}
+@keyframes mece{0%{transform:translate(-34px,-18px)}50%{transform:translate(8px,22px)}100%{transform:translate(36px,-10px)}}
 :root{color-scheme:light;--mal:#7c3f66;--malo:#5c2a4a;--lil:#ead3e4;--lilc:#f8eef5;--oro:#d9a93f;--oroc:#fbe9bd;--tinta:#35182b;--mut:#6d5163;--foco:#7c3f66;--borde:#7c3f6633;--rc:8px;--smp:#ead3e4;--smi:#35182b;--smc:#7c3f66;--hh:80px}
 body{font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta);background:#fff}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.012em}h2{font-size:clamp(38px,5.2vw,72px)}
