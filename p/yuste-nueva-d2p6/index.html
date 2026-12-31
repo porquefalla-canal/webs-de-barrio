@@ -170,7 +170,7 @@ html:not(.vivo) .viaje,html:not(.vivo) .pega,html:not(.vivo) .viaje .ui{height:a
 <section class="res" id="reservar"><img src="img/local.webp" width="1800" height="1205" alt="Interior de una taberna de madera" loading="lazy"><span class="fej">Foto de ejemplo. Aquí irá una de vuestro bar</span><div class="w"><form id="f"><h2>Reserva tu mesa</h2><div class="fila"><label>Personas<select id="pers"></select></label><label>Día<input id="dia" type="date" required></label><label>Hora<select id="hora"><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label><label>Nombre<input id="nombre" required autocomplete="name"></label></div><button class="b" type="submit">Enviar reserva por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
 <section class="s vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">C/ de l'Escultor Josep Capuz, 15<br>46006 València</p><p>4,3 en Google, con 231 reseñas.</p><p>Teléfono: <a href="#" data-tel="+34960507808">960 50 78 08</a></p><p class="bs"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bar%20Yuste%2C%20C/%20de%20l%27Escultor%20Josep%20Capuz%2C%2015%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="#" data-tel="+34960507808">Llamar</a></p></div></div></section>
 <div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="+34960507808">Llamar</a><a class="b" href="#reservar">Reservar mesa</a></div>
-<footer><div class="w"><span>Bar Yuste. C/ de l'Escultor Josep Capuz, 15, València</span><span>Propuesta de diseño por Gece Studio · WhatsApp +34 627 264 723</span></div></footer>
+<footer><div class="w"><span>Bar Yuste. C/ de l'Escultor Josep Capuz, 15, València</span><span>Propuesta de diseño por <a href="../../">Gece Studio</a> · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -488,5 +488,9 @@ const paso=t=>{pend=false;if(!M||document.hidden)return;const cr_=(t-t0)/1000||.
 const quita=()=>{M=null;R.classList.remove('vivo');$('p0').classList.remove('no');$('p1').classList.remove('no')};
 if(!Q.matches){R.classList.add('vivo');M=Tique(cv,{pierde:quita});if(M){if('scrollRestoration'in history)history.scrollRestoration='manual';M.escribe(datos());N=window.__yu.n;mide();pa=p;des()}else quita()}
 addEventListener('scroll',lee,{passive:true});let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if($('pega').clientWidth!==cw||!M)mide();else lee()},90)});document.addEventListener('visibilitychange',des)}
-</script></body>
+</script><script>
+/* el nombre lleva al menos una letra */
+{const n=document.getElementById('nombre');if(n){const v=()=>n.setCustomValidity(n.value.trim()&&!/\p{L}/u.test(n.value)?(document.documentElement.lang==='en'?'Write your name.':'Escribe tu nombre.'):'');n.addEventListener('input',v);v()}}
+</script>
+</body>
 </html>

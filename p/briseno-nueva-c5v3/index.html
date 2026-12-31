@@ -156,7 +156,7 @@ html:not(.vivo) .viaje,html:not(.vivo) .pega,html:not(.vivo) .viaje .ui{height:a
 <section class="s ped" id="pedir"><div class="w"><div><h2>Para llevar o para quedarte</h2><p class="i">Escríbenos y te lo tenemos a tu hora.</p></div><form id="f"><div class="cual" role="group" aria-label="Cómo lo quieres"><label><input type="radio" name="c" value="llevar" checked><span>Para llevar</span></label><label><input type="radio" name="c" value="mesa"><span>Quiero mesa</span></label></div><label><span id="lq">Qué te preparamos</span><input id="que" required placeholder="Dos baleadas especiales"></label><div class="fila" style="grid-template-columns:1fr 1fr"><label>Día<input id="dia" type="date" required></label><label>Hora<select id="hora"></select></label></div><label>Nombre<input id="nombre" required autocomplete="name"></label><button class="b" type="submit">Enviar por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
 <section class="s vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de la Senyera<br>46006 València</p><p>4,8 en Google, con 136 reseñas.</p><p>Teléfono: <a href="#" data-tel="+34656767717">656 76 77 17</a></p><p class="bs"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mes%C3%B3n%20Brise%C3%B1o%2C%20Carrer%20de%20la%20Senyera%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="#" data-tel="+34656767717">Llamar</a></p></div></div></section>
 <div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="+34656767717">Llamar</a><a class="b" href="#pedir">Pedir o reservar</a></div>
-<footer><div class="w"><span>Mesón Briseño. Carrer de la Senyera, València</span><span>Propuesta de diseño por Gece Studio · WhatsApp +34 627 264 723</span></div></footer>
+<footer><div class="w"><span>Mesón Briseño. Carrer de la Senyera, València</span><span>Propuesta de diseño por <a href="../../">Gece Studio</a> · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -465,5 +465,9 @@ const quita=()=>{M=null;R.classList.remove('vivo');$('p1').classList.remove('nov
 if(!Q.matches){R.classList.add('vivo');M=Globo(cv,{pierde:quita});if(M){if('scrollRestoration'in history)history.scrollRestoration='manual';km(0);mide();pa=p;M.carga('img/',()=>{R.classList.add('pintado');des()})}else quita()}else quita();
 $('pes').onclick=()=>{const c=$('que'),n=document.querySelector('#re h3 span').textContent,f=$('f').c;f.value='llevar';for(const r of f)if(r.checked){const a=c.value;r.onchange();c.value=a}c.value=c.value.trim()?c.value.trim().replace(/[.,\s]*$/,'')+', '+n.toLowerCase():n;scrollTo({top:$('pedir').getBoundingClientRect().top+scrollY-60,behavior:'instant'});c.focus({preventScroll:true})};
 addEventListener('scroll',lee,{passive:true});let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if($('pega').clientWidth!==cw||!M)mide();else lee()},90)});document.addEventListener('visibilitychange',des)}
-</script></body>
+</script><script>
+/* el nombre lleva al menos una letra */
+{const n=document.getElementById('nombre');if(n){const v=()=>n.setCustomValidity(n.value.trim()&&!/\p{L}/u.test(n.value)?(document.documentElement.lang==='en'?'Write your name.':'Escribe tu nombre.'):'');n.addEventListener('input',v);v()}}
+</script>
+</body>
 </html>

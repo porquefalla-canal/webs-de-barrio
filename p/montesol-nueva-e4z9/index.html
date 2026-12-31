@@ -155,7 +155,7 @@ html:not(.vivo) .viaje,html:not(.vivo) .pega,html:not(.vivo) .viaje .ui{height:a
 <section class="his" id="historia"><div class="w"><div class="n" aria-hidden="true">1966</div><div><h2>Una vida haciendo pasteles</h2><p>Abrimos en 1966 en la calle Escultor José Capuz. Desde entonces hacemos las tartas, los bollos y los pasteles de las familias del barrio.</p><p>Y los envolvemos en el papel del árbol en flor que todo el mundo reconoce.</p></div></div></section>
 <section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota" style="margin-top:14px">Horario tomado de Google Maps. El de jueves y viernes está por confirmar.</p></div><div><h2>Dónde estamos</h2><p class="dir">C/ de l'Escultor Josep Capuz, 16<br>46006 València</p><p>Teléfono: <a href="#" data-tel="+34963338448">963 33 84 48</a></p><div class="nav"><b>En Navidad</b>24 de diciembre, de 8:00 a 16:00.<br>25 de diciembre, de 10:00 a 13:00.</div><p class="bs" style="margin-top:22px;padding:0"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pasteler%C3%ADa%20Montesol%2C%20Carrer%20de%20l%27Escultor%20Josep%20Capuz%2016%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="#encargos">Hacer un encargo</a></p></div></div></section>
 <div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="+34963338448">Llamar</a><a class="b" href="#encargos">Encargar</a></div>
-<footer><div class="w"><span>Pastelería Montesol. Artesanal desde 1966</span><span>Propuesta de diseño por Gece Studio · WhatsApp +34 627 264 723</span></div></footer>
+<footer><div class="w"><span>Pastelería Montesol. Artesanal desde 1966</span><span>Propuesta de diseño por <a href="../../">Gece Studio</a> · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -460,5 +460,9 @@ const paso=t=>{pend=false;if(!M||document.hidden)return;const cr_=(t-t0)/1000||.
 const quita=()=>{M=null;R.classList.remove('vivo');$('p0').classList.remove('nov');$('p1').classList.remove('nov')};
 if(!Q.matches){R.classList.add('vivo');M=Tarta(cv,{pierde:quita});if(M){if('scrollRestoration'in history)history.scrollRestoration='manual';txt=$('men').value.trim();M.escribe(txt,FU);mide();pa=p;document.fonts.load(FU.replace('%',80),txt||'A').then(()=>{M&&M.escribe(txt,FU);des()});des()}else quita()}else quita();
 addEventListener('scroll',lee,{passive:true});let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if($('pega').clientWidth!==cw||!M)mide();else lee()},90)});document.addEventListener('visibilitychange',des)}
-</script></body>
+</script><script>
+/* el nombre lleva al menos una letra */
+{const n=document.getElementById('nombre');if(n){const v=()=>n.setCustomValidity(n.value.trim()&&!/\p{L}/u.test(n.value)?(document.documentElement.lang==='en'?'Write your name.':'Escribe tu nombre.'):'');n.addEventListener('input',v);v()}}
+</script>
+</body>
 </html>

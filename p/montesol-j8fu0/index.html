@@ -148,7 +148,7 @@ footer{padding:26px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6
 <section class="his" id="historia"><div class="w"><div class="n" aria-hidden="true">1966</div><div><h2>Una vida haciendo pasteles</h2><p>Abrimos en 1966 en la calle Escultor José Capuz. Desde entonces hacemos las tartas, los bollos y los pasteles de las familias del barrio.</p><p>Y los envolvemos en el papel del árbol en flor que todo el mundo reconoce.</p></div></div></section>
 <section class="vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota" style="margin-top:14px">Horario tomado de Google Maps. El de jueves y viernes está por confirmar.</p></div><div><h2>Dónde estamos</h2><p class="dir">C/ de l'Escultor Josep Capuz, 16<br>46006 València</p><p>Teléfono: <a href="#" data-tel="+34963338448">963 33 84 48</a></p><div class="nav"><b>En Navidad</b>24 de diciembre, de 8:00 a 16:00.<br>25 de diciembre, de 10:00 a 13:00.</div><p class="bs" style="margin-top:22px;padding:0"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pasteler%C3%ADa%20Montesol%2C%20Carrer%20de%20l%27Escultor%20Josep%20Capuz%2016%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="#encargos">Hacer un encargo</a></p></div></div></section>
 <div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="+34963338448">Llamar</a><a class="b" href="#encargos">Encargar</a></div>
-<footer><div class="w"><span>Pastelería Montesol. Artesanal desde 1966</span><span>Propuesta de diseño por Gece Studio · WhatsApp +34 627 264 723</span></div></footer>
+<footer><div class="w"><span>Pastelería Montesol. Artesanal desde 1966</span><span>Propuesta de diseño por <a href="../../">Gece Studio</a> · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -400,6 +400,10 @@ for(const l of document.querySelectorAll('[data-mas]')){const b=document.createE
 /* Solo en las muestras: los botones de llamar no marcan, lo explican. No va en la web que se entrega. */
 (()=>{const en=document.documentElement.lang==='en',d=document.createElement('div');let t;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));translate:-50% 0;z-index:1100;width:max-content;max-width:min(430px,calc(100vw - 32px));padding:14px 18px;border-radius:8px;background:#161616;color:#fff;font:600 16px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px #0005;opacity:0;visibility:hidden;transition:opacity .2s';document.body.append(d);
 addEventListener('click',e=>{const a=e.target.closest('a[data-tel]');if(!a)return;e.preventDefault();const n=a.dataset.tel.replace(/^\+34/,'').replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/,'$1 $2 $3 $4');d.textContent=en?`On the real site this button calls ${n}. This is only a sample, so it does not call.`:`En la web real, este botón llama al ${n}. Aquí no llama, porque es una muestra.`;d.style.opacity=1;d.style.visibility='visible';clearTimeout(t);t=setTimeout(()=>{d.style.opacity=0;d.style.visibility='hidden'},5000)})})();
+</script>
+<script>
+/* el nombre lleva al menos una letra */
+{const n=document.getElementById('nombre');if(n){const v=()=>n.setCustomValidity(n.value.trim()&&!/\p{L}/u.test(n.value)?(document.documentElement.lang==='en'?'Write your name.':'Escribe tu nombre.'):'');n.addEventListener('input',v);v()}}
 </script>
 </body>
 </html>

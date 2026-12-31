@@ -145,7 +145,7 @@ header{color:#fff}.logo{font-size:31px}header .cta{background:var(--oro);color:v
 <section class="s res" id="reservar"><div class="w"><div><h2>Hay sitio para todos</h2><p class="i">Mesas largas para cumpleaños, comidas de empresa y familias grandes.</p></div><form id="f"><div class="fila"><label>Personas<select id="pers"></select></label><label>Día<input id="dia" type="date" required></label><label>Hora<select id="hora"><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label><label>Nombre<input id="nombre" required autocomplete="name"></label></div><button class="b" type="submit">Enviar reserva por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
 <section class="s vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de Lluís Oliag, 71<br>46006 València</p><p>4,3 en Google, con 116 reseñas.</p><p>Teléfono: <a href="#" data-tel="+34605667539">605 66 75 39</a></p><p class="bs"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurante%20El%20Escorial%2C%20Carrer%20de%20Llu%C3%ADs%20Oliag%2C%2071%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="#" data-tel="+34605667539">Llamar</a></p></div></div></section>
 <div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="+34605667539">Llamar</a><a class="b" href="#reservar">Reservar mesa</a></div>
-<footer><div class="w"><span>Restaurante El Escorial. Carrer de Lluís Oliag, 71, València</span><span>Propuesta de diseño por Gece Studio · WhatsApp +34 627 264 723</span></div></footer>
+<footer><div class="w"><span>Restaurante El Escorial. Carrer de Lluís Oliag, 71, València</span><span>Propuesta de diseño por <a href="../../">Gece Studio</a> · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -404,6 +404,10 @@ for(const l of document.querySelectorAll('[data-mas]')){const b=document.createE
 /* Solo en las muestras: los botones de llamar no marcan, lo explican. No va en la web que se entrega. */
 (()=>{const en=document.documentElement.lang==='en',d=document.createElement('div');let t;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));translate:-50% 0;z-index:1100;width:max-content;max-width:min(430px,calc(100vw - 32px));padding:14px 18px;border-radius:8px;background:#161616;color:#fff;font:600 16px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px #0005;opacity:0;visibility:hidden;transition:opacity .2s';document.body.append(d);
 addEventListener('click',e=>{const a=e.target.closest('a[data-tel]');if(!a)return;e.preventDefault();const n=a.dataset.tel.replace(/^\+34/,'').replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/,'$1 $2 $3 $4');d.textContent=en?`On the real site this button calls ${n}. This is only a sample, so it does not call.`:`En la web real, este botón llama al ${n}. Aquí no llama, porque es una muestra.`;d.style.opacity=1;d.style.visibility='visible';clearTimeout(t);t=setTimeout(()=>{d.style.opacity=0;d.style.visibility='hidden'},5000)})})();
+</script>
+<script>
+/* el nombre lleva al menos una letra */
+{const n=document.getElementById('nombre');if(n){const v=()=>n.setCustomValidity(n.value.trim()&&!/\p{L}/u.test(n.value)?(document.documentElement.lang==='en'?'Write your name.':'Escribe tu nombre.'):'');n.addEventListener('input',v);v()}}
 </script>
 </body>
 </html>

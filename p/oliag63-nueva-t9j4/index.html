@@ -159,7 +159,7 @@ html:not(.vivo) .viaje,html:not(.vivo) .pega,html:not(.vivo) .viaje .ui{height:a
 <section class="s enc" id="encargar"><div class="w"><div><h2>El almuerzo, listo cuando llegues</h2><p class="i">Pídelo antes de salir y lo tienes hecho a la hora que digas.</p></div><form id="f"><label>Bocadillo<select id="boc"></select></label><div class="fila" style="grid-template-columns:1fr 1fr"><label>¿Cuántos?<select id="cua"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label><span id="lh">Para las</span><select id="hora"></select></label></div><label>Nombre<input id="nombre" required autocomplete="name"></label><button class="b" type="submit" id="env">Encargar por WhatsApp</button><div class="ok" role="status"></div></form></div></section>
 <section class="s vis" id="visitanos"><div class="w"><div><h2>Horario</h2><table id="hours" class="junto"></table><p class="nota dup">Horario de ejemplo. Se pone el vuestro.</p></div><div><h2>Dónde estamos</h2><p class="dir">Carrer de Lluís Oliag, 63<br>46006 València</p><p>4,3 en Google, con 205 reseñas.</p><p>Teléfono: <a href="#" data-tel="+34963340756">963 34 07 56</a></p><p class="bs"><a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bar%20Luis%20Oliag%2063%2C%20Carrer%20de%20Llu%C3%ADs%20Oliag%2C%2063%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener">Cómo llegar</a><a class="b c dup" href="#" data-tel="+34963340756">Llamar</a></p></div></div></section>
 <div class="fija" data-oc="#f"><a class="b c" href="#" data-tel="+34963340756">Llamar</a><a class="b" href="#encargar">Encargar almuerzo</a></div>
-<footer><div class="w"><span>Bar Luis Oliag 63. Carrer de Lluís Oliag, 63, València</span><span>Propuesta de diseño por Gece Studio · WhatsApp +34 627 264 723</span></div></footer>
+<footer><div class="w"><span>Bar Luis Oliag 63. Carrer de Lluís Oliag, 63, València</span><span>Propuesta de diseño por <a href="../../">Gece Studio</a> · WhatsApp +34 627 264 723</span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -467,5 +467,9 @@ cv.addEventListener('click',e=>{if(!E0||pa<.70)return;const r=cv.getBoundingClie
 const quita=()=>{M=null;R.classList.remove('vivo');$('p0').classList.remove('nov');$('p1').classList.remove('nov');$('p1').classList.add('fin');man=man??10;pon(man)};
 if(!Q.matches){R.classList.add('vivo');M=Reloj(cv,{pierde:quita});if(M){if('scrollRestoration'in history)history.scrollRestoration='manual';const a="800 %px 'Sofia Sans Extra Condensed'",b="700 %px 'Sofia Sans'";M.esfera(a,b);mide();pa=p;ho=deh(p);Promise.all([document.fonts.load(a.replace('%',60),'12'),document.fonts.load(b.replace('%',40),'Bar')]).then(()=>{M&&M.esfera(a,b);des()});des()}else quita()}else quita();
 addEventListener('scroll',lee,{passive:true});let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if($('pega').clientWidth!==cw||!M)mide();else lee()},90)});document.addEventListener('visibilitychange',des)}
-</script></body>
+</script><script>
+/* el nombre lleva al menos una letra */
+{const n=document.getElementById('nombre');if(n){const v=()=>n.setCustomValidity(n.value.trim()&&!/\p{L}/u.test(n.value)?(document.documentElement.lang==='en'?'Write your name.':'Escribe tu nombre.'):'');n.addEventListener('input',v);v()}}
+</script>
+</body>
 </html>
