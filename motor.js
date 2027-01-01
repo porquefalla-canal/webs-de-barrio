@@ -82,7 +82,7 @@ else if(uK==6){ /* rótulo */
 else if(uK==7){ /* interior cálido del local de Gece: la luz sale de la propia frase */
  vec3 p=w;float x=clamp(p.x,uP.x,uP.y);vec3 d=vec3(x,uP.z,uP.w)-p;float r=dot(d,d);float g=max(dot(normalize(N+vec3(1e-5)),normalize(d)),0.)*.8+.2;c=uCol*(.9+.2*ru(p.xy*.4+p.z).r)*vec3(1.,.63,.34)*uEm*g/(r*1.5+.16);}
 else if(uK==8){ /* letra encendida */
- vec4 t=texture(uA,u);float m=t.r,g=t.g;c=vec3(1.,.92,.78)*m*uEm*3.4;al=clamp(m+g*.0,0.,1.);o=vec4(uSal==1?sqrt(clamp(c/8.,0.,1.)):sale(c),uSal==1?m:m);if(m<.004&&g<.004)discard;if(uP.x>.5){vec3 k=vec3(1.,.50,.17)*g*g*uEm*.55;o=vec4(uSal==1?sqrt(clamp(k/8.,0.,1.)):pow(k/(1.+k),vec3(1./2.2))*.8,0.);}return;}
+ vec4 t=texture(uA,u);float m=t.r,g=t.g;c=vec3(1.,.90,.72)*m*uEm*3.0;al=clamp(m+g*.0,0.,1.);o=vec4(uSal==1?sqrt(clamp(c/8.,0.,1.)):sale(c),uSal==1?m:m);if(m<.004&&g<.004)discard;if(uP.x>.5){vec3 k=vec3(1.,.42,.11)*g*g*uEm*.16;o=vec4(uSal==1?sqrt(clamp(k/8.,0.,1.)):pow(k/(1.+k),vec3(1./2.2))*.8,0.);}return;}
 else if(uK==9){float r=length(u-.5)*2.;float g=pow(max(1.-r,0.),2.6);vec3 k=uCol*g*uEm;o=vec4(uSal==1?sqrt(clamp(k/8.,0.,1.)):pow(k/(1.+k),vec3(1./2.2)),0.);return;}
 else if(uK==10){ /* chapa microperforada: la luz de dentro escribe */
  vec2 P=u*uTam;float g=uP.y;vec2 s=P/g,id=floor(s);float th=h2(id),fw=max(fwidth(s.x),fwidth(s.y)),fa=smoothstep(.75,.30,fw);vec2 ce=(id+.5)*g/uTam;vec3 t=th<uP.x?texture(uA,ce).rgb:texture(uB,ce).rgb;float d=length(fract(s)-.5),pt=mix(.42,smoothstep(.41+fw*.5,.37-fw*.5,d),fa);
