@@ -293,7 +293,7 @@ horario([[],[T[0]],[T[1]],[T[2]],[T[3]],[T[4]],[]],$('hours'));draw();
 /* al enviar se mira otra vez: con la página abierta, esa hora puede haber pasado */
 document.addEventListener('submit',e=>{if(e.target!==$('f')||!(S.time&&!libres(DAYS.find(x=>iso(x)===S.day),S.svc,S.st).some(x=>x[0]===S.time&&!x[1])))return;S.time=null;draw();e.preventDefault();e.stopImmediatePropagation();const o=$('f').querySelector('.ok');o.textContent='Esa hora ya ha pasado. Elige otra.';o.style.display='block';o.scrollIntoView({block:'center'})},true);alVolver(()=>{if(S.time&&!libres(DAYS.find(x=>iso(x)===S.day),S.svc,S.st).some(x=>x[0]===S.time&&!x[1])){S.time=null;draw();}});
 valida($('f'));
-enviado($('f'),()=>{const d=DAYS.find(x=>iso(x)===S.day);return`Gracias, ${$('nombre').value.trim()}. En la web real tu cita del ${DIAS[d.getDay()]} ${d.getDate()} a las ${S.time} quedaría guardada y te llegaría un recordatorio. En esta demo no se guarda nada.`});
+enviado($('f'),()=>{const d=DAYS.find(x=>iso(x)===S.day);return`Gracias, ${$('nombre').value.trim()}. En la web real, el salón recibiría tu petición para el ${DIAS[d.getDay()]} ${d.getDate()} a las ${S.time} por WhatsApp y te la confirmaría. En esta demo no se envía nada.`});
 /* La escena viva: un solo lienzo detrás de toda la página, que baja con ella. La tarjeta gráfica pinta el material de cada sección, la luz que se mece, las fotos y lo que flota.
    Sin WebGL2, en un aparato que no pueda con ello o con «reducir movimiento» se ve la página de siempre, quieta.
    luz: hojas, bambu, palma, flor, persiana, canizo, ventana, visillo o lampara · aire: [qué flota, cuántos, tamaño, color, color]

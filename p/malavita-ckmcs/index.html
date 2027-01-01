@@ -234,7 +234,7 @@ horario(H,$('hours'));
 /* al enviar se mira otra vez: con la página abierta, esa hora puede haber pasado */
 document.addEventListener('submit',e=>{if(e.target!==$('f')||!(S.t&&!libres(dd()).includes(S.t)))return;S.t=null;pinta();e.preventDefault();e.stopImmediatePropagation();const o=$('f').querySelector('.ok');o.textContent='Esa hora ya ha pasado. Elige otra.';o.style.display='block';o.scrollIntoView({block:'center'})},true);alVolver(()=>{if(S.t&&!libres(dd()).includes(S.t)){S.t=null;pinta();}});
 $('f').addEventListener('submit',e=>{if(!S.t){e.preventDefault();e.stopImmediatePropagation();const o=$('f').querySelector('.ok');o.textContent='Elige primero una hora libre.';o.style.display='block';$('slots').scrollIntoView({block:'center'});foco('slots','button')}});
-valida($('f'));enviado($('f'),()=>`En la web real, la cita quedaría guardada y te llegaría la confirmación por WhatsApp: ${$('resu').textContent}, a nombre de ${$('nombre').value.trim()}. En esta propuesta no se envía nada.`);
+valida($('f'));enviado($('f'),()=>`En la web real, la cita se pediría en la agenda que ya usa la barbería, o por WhatsApp: ${$('resu').textContent}, a nombre de ${$('nombre').value.trim()}. En esta propuesta no se envía nada.`);
 /* La escena viva: un solo lienzo detrás de toda la página, que baja con ella. La tarjeta gráfica pinta el material de cada sección, la luz que se mece, las fotos y lo que flota.
    Sin WebGL2, en un aparato que no pueda con ello o con «reducir movimiento» se ve la página de siempre, quieta.
    luz: hojas, bambu, palma, flor, persiana, canizo, ventana, visillo o lampara · aire: [qué flota, cuántos, tamaño, color, color]

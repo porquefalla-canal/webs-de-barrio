@@ -298,7 +298,7 @@ tono(0);$('lac').onclick=e=>{const b=e.target.closest('button');if(b){tono(+b.da
 $('cb').onclick=()=>{laca=LA[li][0].toLowerCase();if(!sel.some(conC)){sel=['semi'];rato=Math.max(rato,45)}lista();$('cita').scrollIntoView()};
 /* al enviar se mira otra vez: con la página abierta, esa hora puede haber pasado */
 document.addEventListener('submit',e=>{if(e.target!==$('cita')||!(hora!==null&&!libres().includes(hora)))return;hora=null;cita();e.preventDefault();e.stopImmediatePropagation();const o=$('cita').querySelector('.ok');o.textContent='Esa hora ya ha pasado. Elige otra.';o.style.display='block';o.scrollIntoView({block:'center'})},true);alVolver(()=>{if(hora!==null&&!libres().includes(hora)){hora=null;cita();}});
-valida($('cita'));enviado($('cita'),()=>`Esto es una demostración: no se reserva nada. En la web real, el centro recibiría la cita al momento: ${nomT()}, el ${fecha(iso(DD[dia]))} a las ${hh(hora)}, a nombre de ${$('nombre').value.trim()}.`);
+valida($('cita'));enviado($('cita'),()=>`Esto es una demostración: no se reserva nada. En la web real, el centro recibiría tu petición por WhatsApp y te la confirmaría: ${nomT()}, el ${fecha(iso(DD[dia]))} a las ${hh(hora)}, a nombre de ${$('nombre').value.trim()}.`);
 /* La escena viva: un solo lienzo detrás de toda la página, que baja con ella. La tarjeta gráfica pinta el material de cada sección, la luz que se mece, las fotos y lo que flota.
    Sin WebGL2, en un aparato que no pueda con ello o con «reducir movimiento» se ve la página de siempre, quieta.
    luz: hojas, bambu, palma, flor, persiana, canizo, ventana, visillo o lampara · aire: [qué flota, cuántos, tamaño, color, color]
